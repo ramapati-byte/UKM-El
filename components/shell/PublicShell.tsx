@@ -86,7 +86,7 @@ export default function PublicShell({
                   heroOverlay ? "text-amber-300/90" : "text-slate-400 dark:text-slate-500"
                 }`}
               >
-                STMIK El Rahma Yogyakarta
+                Badan Eksekutif Mahasiswa
               </span>
             </div>
           </Link>

@@ -33,43 +33,43 @@ interface RawWorkshop {
 
 const FEATURES = [
   {
-    title: "Keanggotaan & Rekrutmen Digital",
+    title: "Program Akademik",
     description:
-      "Open recruitment dengan form kustom per UKM, pipeline seleksi bertahap (daftar → verifikasi → seleksi → pengumuman), database anggota aktif, dan kartu anggota QR resmi.",
-    icon: "bi-person-badge",
+      "Workshop, seminar, dan pendampingan akademik untuk meningkatkan kompetensi mahasiswa di berbagai bidang.",
+    icon: "bi-mortarboard",
     accent: "text-sky-600 dark:text-sky-400",
     iconBg: "bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400",
   },
   {
-    title: "Administrasi & Surat-menyurat",
+    title: "Pengabdian Masyarakat",
     description:
-      "Buat, ajukan, dan arsipkan surat organisasi dengan nomor otomatis, alur persetujuan digital, dan pencarian arsip. Tanpa bolak-balik fisik, tanpa berkas menumpuk.",
-    icon: "bi-file-earmark-text",
+      "Kegiatan sosial dan pemberdayaan masyarakat untuk mengasah kepekaan sosial mahasiswa.",
+    icon: "bi-heart-pulse",
     accent: "text-emerald-600 dark:text-emerald-400",
     iconBg: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400",
   },
   {
-    title: "Keuangan & Program Kerja",
+    title: "Kewirausahaan Mahasiswa",
     description:
-      "Catat kas UKM, ajukan anggaran kegiatan, pantau realisasi proker per periode, dan ekspor laporan LPJ langsung dari sistem — tanpa spreadsheet berhamburan.",
-    icon: "bi-graph-up-arrow",
+      "Program pengembangan ide bisnis, pelatihan enterpreneurship, dan inkubasi usaha untuk mendukung kemandirian mahasiswa.",
+    icon: "bi-briefcase",
     accent: "text-amber-600 dark:text-amber-400",
     iconBg: "bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400",
   },
 ];
 
 const UKM_CATEGORIES = [
-  { name: "Ketua UKM & Pengurus", icon: "bi-person-gear", count: "Dashboard & Approval", desc: "Kelola struktur org, approve event, pantau proker, dan buat laporan LPJ langsung dari sistem." },
-  { name: "Pengurus Inti & Divisi", icon: "bi-people-fill", count: "Administrasi Harian", desc: "Urus keanggotaan, surat, kas UKM, inventaris, dan rekrutmen anggota baru dalam satu tempat." },
-  { name: "Mahasiswa & Anggota", icon: "bi-mortarboard", count: "Portal Anggota", desc: "Ikuti event, unduh tiket QR, kumpulkan e-sertifikat, dan akses kartu anggota digital kapan saja." },
-  { name: "Kemahasiswaan / Admin", icon: "bi-shield-check", count: "Pusat Kontrol", desc: "Pantau semua UKM, verifikasi organisasi, audit log aktivitas, dan lihat peringkat kinerja ormawa." },
+  { name: "Ketua UKM & Pengurus", icon: "bi-person-gear", count: "Dashboard & Approval", desc: "Kelola struktur organisasi, persetujuan event, pantau proker, dan susun laporan LPJ." },
+  { name: "Pengurus Inti & Divisi", icon: "bi-people-fill", count: "Administrasi Harian", desc: "Urus keanggotaan, surat-menyurat, kas UKM, inventaris, dan rekrutmen anggota baru." },
+  { name: "Mahasiswa & Anggota", icon: "bi-mortarboard", count: "Portal Anggota", desc: "Ikuti event, unduh tiket QR, kumpulkan e-sertifikat, dan akses kartu anggota digital." },
+  { name: "Kemahasiswaan / Admin", icon: "bi-shield-check", count: "Pusat Kontrol", desc: "Pantau seluruh UKM, verifikasi organisasi, audit log aktivitas, dan peringkat kinerja." },
 ];
 
 const MISI = [
-  "Mengembangkan potensi kepemimpinan mahasiswa melalui tata kelola organisasi modern.",
-  "Membangun kolaborasi strategis lintas UKM, komunitas akademik, dan alumni kampus.",
-  "Menyelenggarakan kegiatan inovatif berskala regional dan nasional secara berkala.",
-  "Mendigitalisasi birokrasi perizinan, pendanaan, dan sertifikasi kegiatan kampus.",
+  "Mengembangkan potensi mahasiswa melalui berbagai program kreatif",
+  "Memperkuat jaringan dan kolaborasi dengan berbagai pihak",
+  "Menjadi representasi aspirasi mahasiswa yang profesional",
+  "Menyelenggarakan kegiatan yang bermanfaat untuk kampus dan masyarakat",
 ];
 
 function mapToEventEntity(w: RawWorkshop): EventEntity {
@@ -143,42 +143,42 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-28 sm:pb-32 relative z-10 w-full">
           <div className="max-w-2xl space-y-5">
             <p className="text-sm sm:text-base font-medium text-slate-200 tracking-wide">
-              Selamat Datang di Portal Resmi
+              Badan Eksekutif Mahasiswa
             </p>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.12]">
               BEM{" "}
               <span className="relative inline-block pb-1">
-                EL RAHMA
+                El Rahma
                 <span
                   className="absolute left-0 bottom-0 w-full h-1.5 bg-[#e06d2c] rounded-full"
                   aria-hidden="true"
                 />
               </span>
-              <span className="block mt-2 text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-100">
-                Jago IT, Qur&apos;ani &amp; Memberi Arti
+              <span className="block mt-2 text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-100">
+                Wadah Kreativitas &amp; Inovasi
               </span>
             </h1>
 
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
-              Portal terpadu organisasi mahasiswa STMIK El Rahma Yogyakarta — menghubungkan kegiatan UKM, rekrutmen anggota digital, administrasi surat, hingga e-sertifikat dalam satu ekosistem.
+              Badan Eksekutif Mahasiswa yang berkomitmen mengembangkan potensi mahasiswa melalui berbagai program kreatif, inovatif, dan bermanfaat untuk kemajuan bersama.
             </p>
 
             <div className="pt-3 flex flex-wrap items-center gap-3.5">
-              <a
-                href="#who-we-are"
-                className="inline-flex items-center gap-2 rounded-full bg-[#e06d2c] hover:bg-[#c85d22] text-white font-bold text-sm px-7 py-3.5 shadow-lg shadow-orange-950/30 transition-all active:scale-95"
-              >
-                Kenali Kami
-              </a>
-
               <Link
                 href="/events"
-                className="inline-flex items-center gap-2 rounded-full bg-white/12 hover:bg-white/20 text-white border border-white/25 backdrop-blur-md font-semibold text-sm px-6 py-3.5 transition-all"
+                className="inline-flex items-center gap-2 rounded-full bg-[#e06d2c] hover:bg-[#c85d22] text-white font-bold text-sm px-7 py-3.5 shadow-lg shadow-orange-950/30 transition-all active:scale-95"
               >
                 <i className="bi bi-calendar-event" aria-hidden="true" />
-                Katalog Event
+                Ikuti Kegiatan
               </Link>
+
+              <a
+                href="#tentang-bem"
+                className="inline-flex items-center gap-2 rounded-full bg-white/12 hover:bg-white/20 text-white border border-white/25 backdrop-blur-md font-semibold text-sm px-6 py-3.5 transition-all"
+              >
+                Jelajahi BEM Kami
+              </a>
 
               <Link
                 href="/ukm"
@@ -204,57 +204,42 @@ export default function Home() {
       </section>
 
       {/* =========================================================================
-          WHO WE ARE SECTION (WARM CREAM EDITORIAL — FH UI × EL RAHMA)
+          TENTANG BEM EL RAHMA (WARM CREAM EDITORIAL — FH UI VIBE)
           ========================================================================= */}
       <section
-        id="who-we-are"
+        id="tentang-bem"
         className="w-full bg-[#faf6ef] dark:bg-slate-950 pt-6 pb-14 sm:pb-18"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <div className="space-y-2">
             <h2 className="text-3xl sm:text-4xl font-black text-[#112240] dark:text-slate-100 tracking-tight">
-              Who We Are
+              Tentang BEM El Rahma
             </h2>
             <p className="text-sm sm:text-base font-semibold text-[#e06d2c]">
-              Mengenal lebih dekat BEM &amp; Ormawa STMIK El Rahma Yogyakarta
+              Wadah pengembangan mahasiswa yang unggul
             </p>
           </div>
 
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto">
-            Berlandaskan semangat <strong className="text-[#112240] dark:text-white">&ldquo;Jago IT, Qur&apos;ani, Technopreneur&rdquo;</strong>, Badan Eksekutif Mahasiswa (BEM) STMIK El Rahma hadir sebagai motor kolaborasi lintas UKM dan himpunan mahasiswa untuk melahirkan talenta digital yang mandiri, berakhlak, dan berdampak bagi masyarakat.
+            BEM El Rahma merupakan organisasi mahasiswa yang menjadi wadah pengembangan diri, kreativitas, dan kepemimpinan mahasiswa untuk mencapai visi bersama.
           </p>
 
-          {/* 3 Pillars of STMIK El Rahma */}
+          {/* 3 Program Unggulan Preview Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 text-left">
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/70 dark:border-slate-800 shadow-2xs">
-              <div className="w-10 h-10 rounded-xl bg-[#112240] text-amber-300 flex items-center justify-center text-lg mb-3">
-                <i className="bi bi-cpu-fill" aria-hidden="true" />
+            {FEATURES.map((f, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/70 dark:border-slate-800 shadow-2xs"
+              >
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-3 ${f.iconBg}`}>
+                  <i className={`bi ${f.icon}`} aria-hidden="true" />
+                </div>
+                <h3 className="font-bold text-sm text-[#112240] dark:text-slate-100">{f.title}</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                  {f.description}
+                </p>
               </div>
-              <h3 className="font-bold text-sm text-[#112240] dark:text-slate-100">Unggul Aplikasi IT</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                Digitalisasi penuh tata kelola kegiatan, presensi QR, hingga penerbitan e-sertifikat otomatis.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/70 dark:border-slate-800 shadow-2xs">
-              <div className="w-10 h-10 rounded-xl bg-[#e06d2c]/15 text-[#e06d2c] flex items-center justify-center text-lg mb-3">
-                <i className="bi bi-heart-pulse-fill" aria-hidden="true" />
-              </div>
-              <h3 className="font-bold text-sm text-[#112240] dark:text-slate-100">Karakter Qur&apos;ani</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                Menumbuhkan kepemimpinan mahasiswa yang berintegritas, amanah, dan aktif mengabdi untuk sesama.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/70 dark:border-slate-800 shadow-2xs">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center text-lg mb-3">
-                <i className="bi bi-rocket-takeoff-fill" aria-hidden="true" />
-              </div>
-              <h3 className="font-bold text-sm text-[#112240] dark:text-slate-100">Jiwa Technopreneur</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                Mendorong kreativitas, kemandirian finansial UKM, dan inovasi karya teknologi mahasiswa.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -301,12 +286,15 @@ export default function Home() {
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
             <div>
-              <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest">
-                Agenda Kampus
+              <span className="text-xs font-bold text-[#e06d2c] uppercase tracking-widest">
+                Katalog Event Terbaru
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight mt-1">
-                Kegiatan &amp; Workshop Mendatang
+                Daftar Event yang Sedang Buka Registrasi
               </h2>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Jangan lewatkan kesempatan untuk berkembang. Daftar event yang sedang buka registrasi sekarang!
+              </p>
             </div>
 
             <Link
@@ -348,15 +336,15 @@ export default function Home() {
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
             <div>
-              <span className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-widest">
-                Fitur Utama Platform
+              <span className="text-xs font-bold text-[#e06d2c] uppercase tracking-widest">
+                Program Unggulan
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight mt-1">
-                Lebih dari Sekadar Portal Event
+                Program Unggulan BEM El Rahma
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md">
-              Platform pengelolaan organisasi mahasiswa terpadu — dari rekrutmen anggota baru hingga laporan LPJ akhir masa jabatan.
+              Berbagai program unggulan yang diselenggarakan BEM El Rahma untuk pengembangan diri dan kontribusi sosial mahasiswa.
             </p>
           </div>
 
@@ -429,22 +417,22 @@ export default function Home() {
             {/* Left: About BEM & Photo */}
             <div className="lg:col-span-5 space-y-5">
               <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">
-                Profil Organisasi
+                Visi &amp; Misi BEM El Rahma
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Tentang BEM El Rahma
+                Wadah Pengembangan Mahasiswa yang Unggul
               </h2>
               <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                Badan Eksekutif Mahasiswa (BEM) El Rahma merupakan lembaga eksekutif tertinggi mahasiswa yang menjadi episentrum kolaborasi, kepemimpinan, dan aksi sosial nyata di lingkungan kampus maupun masyarakat luas.
+                BEM El Rahma merupakan organisasi mahasiswa yang menjadi wadah pengembangan diri, kreativitas, dan kepemimpinan mahasiswa untuk mencapai visi bersama menuju kampus yang lebih baik.
               </p>
 
               <div className="pt-2 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-white/10 text-rose-400 flex items-center justify-center text-lg">
-                  <i className="bi bi-shield-check" aria-hidden="true" />
+                <div className="w-10 h-10 rounded-xl bg-white/10 text-[#e06d2c] flex items-center justify-center text-lg">
+                  <i className="bi bi-geo-alt-fill" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-100">Inklusif &amp; Berintegritas</p>
-                  <p className="text-[11px] text-slate-400">Menjembatani aspirasi mahasiswa dengan pimpinan kampus</p>
+                  <p className="text-xs font-bold text-slate-100">Sekretariat BEM STIKOM El Rahma</p>
+                  <p className="text-[11px] text-slate-400">Jl. DR. Sumeru No. 21G, Kebon Kalapa, Bogor Tengah, Kota Bogor 16125</p>
                 </div>
               </div>
             </div>
@@ -452,14 +440,14 @@ export default function Home() {
             {/* Right: Visi & Misi Items */}
             <div className="lg:col-span-7 space-y-4">
               <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-                <span className="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Visi Utama</span>
+                <span className="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Visi Kami</span>
                 <p className="text-xs sm:text-sm text-slate-200 mt-1 font-medium leading-relaxed">
-                  Menjadi wadah pergerakan dan akselerasi potensi mahasiswa yang berkarakter, solutif, adaptif terhadap perkembangan teknologi, dan berjiwa sosial tinggi.
+                  Menjadi wadah pengembangan mahasiswa yang unggul, inovatif, dan berkontribusi positif untuk kemajuan kampus dan masyarakat.
                 </p>
               </div>
 
               <div className="space-y-2.5">
-                <span className="text-[11px] font-bold text-rose-300 uppercase tracking-wider block">Empat Misi Penggerak</span>
+                <span className="text-[11px] font-bold text-amber-300 uppercase tracking-wider block">Misi Kami</span>
                 {MISI.map((m, i) => (
                   <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
                     <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-amber-500 to-rose-500 text-white flex items-center justify-center shrink-0 text-xs font-black mt-0.5">
@@ -481,13 +469,13 @@ export default function Home() {
         <section className="rounded-3xl bg-gradient-to-r from-[#0f1e36] via-[#162d50] to-[#1e3a5f] text-white p-8 sm:p-12 shadow-xl border border-[#e06d2c]/30 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left max-w-xl">
             <span className="text-xs font-bold uppercase tracking-widest text-[#e06d2c]">
-              Ekosistem Digital Kampus
+              Hubungi Kami — bemstikomelrahma25@gmail.com
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Kelola Organisasi Mahasiswa Lebih Efisien
+              BEM El Rahma — Wadah Kreativitas &amp; Inovasi
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Dirancang untuk Ketua UKM, Pengurus Inti, dan Kemahasiswaan STMIK El Rahma yang ingin meninggalkan cara lama: grup WhatsApp sebagai arsip, spreadsheet yang berhamburan, dan berkas surat yang menumpuk.
+              Sekretariat BEM STIKOM El Rahma, Jl. DR. Sumeru No. 21G, Kebon Kalapa, Kec. Bogor Tengah, Kota Bogor, Jawa Barat 16125. Mari bergabung dan berkontribusi bersama kami.
             </p>
           </div>
 
