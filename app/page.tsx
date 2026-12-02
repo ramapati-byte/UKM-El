@@ -122,150 +122,138 @@ export default function Home() {
   }, []);
 
   return (
-    <PublicShell brandTitle="BEM El Rahma">
+    <PublicShell brandTitle="BEM EL RAHMA" heroOverlay>
       {/* =========================================================================
-          HERO SECTION (NATURAL PROPORTIONS, NO RIGID 100vh OVERFLOW)
+          HERO SECTION — BEM FH UI VIBE × STMIK EL RAHMA YOGYAKARTA
           ========================================================================= */}
-      <section className="relative w-full py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-rose-50/40 via-white to-slate-50/60 dark:from-slate-900/80 dark:via-slate-950 dark:to-slate-950 border-b border-rose-100/70 dark:border-slate-800/80 overflow-hidden">
-        {/* Subtle Ambient Glow */}
-        <div className="absolute top-0 right-1/4 -mt-10 w-96 h-96 bg-gradient-to-br from-amber-300/20 via-rose-300/15 to-transparent rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-10 w-80 h-80 bg-rose-400/10 rounded-full blur-2xl pointer-events-none" />
+      <section className="relative w-full min-h-[78vh] sm:min-h-[82vh] flex items-center overflow-hidden bg-[#0f1e36]">
+        {/* Full-bleed Campus Photo Background */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/sunat_bareng.jpeg"
+          alt="Kegiatan & Kampus STMIK El Rahma Yogyakarta"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-105"
+        />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Column: Headline & Action Calls */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              {/* Official Portal Badge */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-slate-900/95 border border-rose-200/80 dark:border-rose-900/50 shadow-2xs backdrop-blur-md">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500" />
-                </span>
-                <span className="text-xs font-bold bg-gradient-to-r from-rose-600 via-amber-600 to-indigo-600 bg-clip-text text-transparent uppercase tracking-wider">
-                  Sistem Manajemen Ormawa — Kampus El Rahma
-                </span>
+        {/* Deep Slate-Navy Architectural Overlay (FH UI style) */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0b182e]/90 via-[#13294b]/78 to-[#0f1e36]/65" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0b182e]/85 via-transparent to-[#0b182e]/40" />
+
+        {/* Hero Copy */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-28 sm:pb-32 relative z-10 w-full">
+          <div className="max-w-2xl space-y-5">
+            <p className="text-sm sm:text-base font-medium text-slate-200 tracking-wide">
+              Selamat Datang di Portal Resmi
+            </p>
+
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.12]">
+              BEM{" "}
+              <span className="relative inline-block pb-1">
+                EL RAHMA
+                <span
+                  className="absolute left-0 bottom-0 w-full h-1.5 bg-[#e06d2c] rounded-full"
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="block mt-2 text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-100">
+                Jago IT, Qur&apos;ani &amp; Memberi Arti
+              </span>
+            </h1>
+
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+              Portal terpadu organisasi mahasiswa STMIK El Rahma Yogyakarta — menghubungkan kegiatan UKM, rekrutmen anggota digital, administrasi surat, hingga e-sertifikat dalam satu ekosistem.
+            </p>
+
+            <div className="pt-3 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#who-we-are"
+                className="inline-flex items-center gap-2 rounded-full bg-[#e06d2c] hover:bg-[#c85d22] text-white font-bold text-sm px-7 py-3.5 shadow-lg shadow-orange-950/30 transition-all active:scale-95"
+              >
+                Kenali Kami
+              </a>
+
+              <Link
+                href="/events"
+                className="inline-flex items-center gap-2 rounded-full bg-white/12 hover:bg-white/20 text-white border border-white/25 backdrop-blur-md font-semibold text-sm px-6 py-3.5 transition-all"
+              >
+                <i className="bi bi-calendar-event" aria-hidden="true" />
+                Katalog Event
+              </Link>
+
+              <Link
+                href="/ukm"
+                className="inline-flex items-center gap-2 rounded-full text-amber-300 hover:text-white hover:bg-white/10 font-semibold text-sm px-5 py-3.5 transition-all"
+              >
+                <i className="bi bi-buildings" aria-hidden="true" />
+                Direktori UKM
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Signature Curved Arch Bottom Divider (FH UI Style) */}
+        <div className="absolute bottom-0 inset-x-0 z-10 pointer-events-none leading-none">
+          <svg
+            viewBox="0 0 1440 90"
+            preserveAspectRatio="none"
+            className="w-full h-12 sm:h-16 md:h-20 fill-[#faf6ef] dark:fill-slate-950"
+          >
+            <path d="M0,72 Q720,-20 1440,72 L1440,90 L0,90 Z" />
+          </svg>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          WHO WE ARE SECTION (WARM CREAM EDITORIAL — FH UI × EL RAHMA)
+          ========================================================================= */}
+      <section
+        id="who-we-are"
+        className="w-full bg-[#faf6ef] dark:bg-slate-950 pt-6 pb-14 sm:pb-18"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+          <div className="space-y-2">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#112240] dark:text-slate-100 tracking-tight">
+              Who We Are
+            </h2>
+            <p className="text-sm sm:text-base font-semibold text-[#e06d2c]">
+              Mengenal lebih dekat BEM &amp; Ormawa STMIK El Rahma Yogyakarta
+            </p>
+          </div>
+
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto">
+            Berlandaskan semangat <strong className="text-[#112240] dark:text-white">&ldquo;Jago IT, Qur&apos;ani, Technopreneur&rdquo;</strong>, Badan Eksekutif Mahasiswa (BEM) STMIK El Rahma hadir sebagai motor kolaborasi lintas UKM dan himpunan mahasiswa untuk melahirkan talenta digital yang mandiri, berakhlak, dan berdampak bagi masyarakat.
+          </p>
+
+          {/* 3 Pillars of STMIK El Rahma */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 text-left">
+            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/70 dark:border-slate-800 shadow-2xs">
+              <div className="w-10 h-10 rounded-xl bg-[#112240] text-amber-300 flex items-center justify-center text-lg mb-3">
+                <i className="bi bi-cpu-fill" aria-hidden="true" />
               </div>
-
-              {/* Inspiring Headline */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-slate-100 leading-[1.14]">
-                Satu Platform untuk{" "}
-                <span className="bg-gradient-to-r from-amber-500 via-rose-500 to-indigo-600 bg-clip-text text-transparent">
-                  Semua UKM
-                </span>
-                <br className="hidden sm:inline" /> &amp; Ormawa Kampus
-              </h1>
-
-              <p className="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
-                Kelola keanggotaan, keuangan, surat-menyurat, dan kegiatan seluruh organisasi mahasiswa dalam satu sistem terpadu. Dari rekrutmen anggota baru hingga laporan LPJ — semua digital, semua terintegrasi.
+              <h3 className="font-bold text-sm text-[#112240] dark:text-slate-100">Unggul Aplikasi IT</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                Digitalisasi penuh tata kelola kegiatan, presensi QR, hingga penerbitan e-sertifikat otomatis.
               </p>
-
-              {/* Vibrant Action Button Row */}
-              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
-                <Link href="/login">
-                  <Button
-                    variant="sunrise"
-                    size="lg"
-                    icon="bi-speedometer2"
-                    className="rounded-2xl px-6 py-3 font-bold shadow-md shadow-rose-500/15"
-                  >
-                    Masuk ke Dashboard
-                  </Button>
-                </Link>
-
-                <Link href="/ukm">
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    icon="bi-buildings"
-                    className="rounded-2xl px-6 py-3 bg-white/90 dark:bg-slate-900/90 font-bold border-slate-300 dark:border-slate-700"
-                  >
-                    Daftarkan UKM
-                  </Button>
-                </Link>
-
-                <Link href="/events">
-                  <Button
-                    variant="ghost"
-                    size="lg"
-                    icon="bi-calendar-event"
-                    className="rounded-2xl px-5 py-3 font-bold text-slate-700 dark:text-slate-300 hover:text-rose-600"
-                  >
-                    Lihat Event Publik
-                  </Button>
-                </Link>
-              </div>
-
-              {/* Live Trust Metrics Row */}
-              <div className="pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-6 border-t border-rose-100/80 dark:border-slate-800 text-xs">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
-                    <i className="bi bi-shield-check text-base" aria-hidden="true" />
-                  </div>
-                  <div className="text-left">
-                    <p className="font-extrabold text-slate-900 dark:text-slate-100 leading-none">100% Terverifikasi</p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">Resmi BEM &amp; Kampus</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold">
-                    <i className="bi bi-qr-code-scan text-base" aria-hidden="true" />
-                  </div>
-                  <div className="text-left">
-                    <p className="font-extrabold text-slate-900 dark:text-slate-100 leading-none">Paperless &amp; QR</p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">Tiket &amp; E-Sertifikat</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
-                    <i className="bi bi-people-fill text-base" aria-hidden="true" />
-                  </div>
-                  <div className="text-left">
-                    <p className="font-extrabold text-slate-900 dark:text-slate-100 leading-none">Multi-Organisasi</p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">UKM, HIMA &amp; Komunitas</p>
-                  </div>
-                </div>
-              </div>
             </div>
 
-            {/* Right Column: Authentic Campus Life Photo Showcase */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-md">
-                {/* Floating Tactile Badges */}
-                <div className="absolute top-4 right-4 z-20 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-rose-200/80 dark:border-slate-700 shadow-sm flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Presensi QR Cerdas</span>
-                </div>
-
-                <div className="absolute -bottom-3 -left-3 z-20 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-lg flex items-center gap-2">
-                  <i className="bi bi-patch-check-fill text-sm" aria-hidden="true" />
-                  <span className="text-xs font-extrabold">E-Sertifikat Resmi</span>
-                </div>
-
-                {/* Main Showcase Image Frame */}
-                <div className="relative rounded-3xl overflow-hidden border border-rose-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl shadow-rose-500/5 group">
-                  <div className="relative h-72 sm:h-80 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/sunat_bareng.jpeg"
-                      alt="Dokumentasi Kegiatan Pengabdian BEM El Rahma"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent pointer-events-none" />
-                  </div>
-
-                  <div className="absolute bottom-0 inset-x-0 p-5 text-white">
-                    <div className="flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">
-                      <i className="bi bi-award-fill" aria-hidden="true" />
-                      <span>Aksi Nyata BEM El Rahma</span>
-                    </div>
-                    <p className="text-sm font-semibold text-slate-100 leading-snug">
-                      Kegiatan sosial pengabdian masyarakat &amp; program kolaborasi aktif mahasiswa kampus.
-                    </p>
-                  </div>
-                </div>
+            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/70 dark:border-slate-800 shadow-2xs">
+              <div className="w-10 h-10 rounded-xl bg-[#e06d2c]/15 text-[#e06d2c] flex items-center justify-center text-lg mb-3">
+                <i className="bi bi-heart-pulse-fill" aria-hidden="true" />
               </div>
+              <h3 className="font-bold text-sm text-[#112240] dark:text-slate-100">Karakter Qur&apos;ani</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                Menumbuhkan kepemimpinan mahasiswa yang berintegritas, amanah, dan aktif mengabdi untuk sesama.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/70 dark:border-slate-800 shadow-2xs">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center text-lg mb-3">
+                <i className="bi bi-rocket-takeoff-fill" aria-hidden="true" />
+              </div>
+              <h3 className="font-bold text-sm text-[#112240] dark:text-slate-100">Jiwa Technopreneur</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                Mendorong kreativitas, kemandirian finansial UKM, dan inovasi karya teknologi mahasiswa.
+              </p>
             </div>
           </div>
         </div>
@@ -274,31 +262,31 @@ export default function Home() {
       {/* =========================================================================
           CAMPUS KEY METRICS STRIP
           ========================================================================= */}
-      <section className="border-b border-slate-200/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/50 py-5">
+      <section className="border-y border-amber-200/60 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           <div>
-            <p className="text-2xl sm:text-3xl font-black bg-gradient-to-r from-rose-600 to-amber-600 bg-clip-text text-transparent">
+            <p className="text-2xl sm:text-3xl font-black text-[#112240] dark:text-white">
               13 Modul
             </p>
             <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Manajemen UKM Lengkap</p>
           </div>
           <div>
-            <p className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-slate-100">
+            <p className="text-2xl sm:text-3xl font-black text-[#e06d2c]">
               10+ Ormawa
             </p>
             <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">UKM &amp; HIMA Terintegrasi</p>
           </div>
           <div>
-            <p className="text-2xl sm:text-3xl font-black bg-gradient-to-r from-amber-500 to-rose-600 bg-clip-text text-transparent">
+            <p className="text-2xl sm:text-3xl font-black text-[#112240] dark:text-white">
               Rekrutmen QR
             </p>
-            <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Anggota Digital &amp; Paperless</p>
+            <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Kartu Anggota Digital</p>
           </div>
           <div>
-            <p className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-slate-100">
+            <p className="text-2xl sm:text-3xl font-black text-[#e06d2c]">
               LPJ Otomatis
             </p>
-            <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Surat &amp; Administrasi Digital</p>
+            <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Surat &amp; Keuangan Digital</p>
           </div>
         </div>
       </section>
@@ -490,25 +478,28 @@ export default function Home() {
         {/* =======================================================================
             CALL TO ACTION BANNER (GABUNG SEKARANG)
             ======================================================================= */}
-        <section className="rounded-3xl bg-gradient-to-r from-amber-500 via-rose-500 to-indigo-600 text-white p-8 sm:p-12 shadow-xl shadow-rose-500/10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <section className="rounded-3xl bg-gradient-to-r from-[#0f1e36] via-[#162d50] to-[#1e3a5f] text-white p-8 sm:p-12 shadow-xl border border-[#e06d2c]/30 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left max-w-xl">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#e06d2c]">
+              Ekosistem Digital Kampus
+            </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Kelola Organisasi Mahasiswa Lebih Efisien
             </h2>
-            <p className="text-xs sm:text-sm text-rose-100 leading-relaxed">
-              Dirancang untuk Ketua UKM, Pengurus Inti, dan Kemahasiswaan yang ingin meninggalkan cara lama: grup WhatsApp sebagai arsip, spreadsheet yang berhamburan, dan berkas surat yang menumpuk. Mulai digitalisasi pengelolaan UKM Anda hari ini.
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Dirancang untuk Ketua UKM, Pengurus Inti, dan Kemahasiswaan STMIK El Rahma yang ingin meninggalkan cara lama: grup WhatsApp sebagai arsip, spreadsheet yang berhamburan, dan berkas surat yang menumpuk.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link href="/register">
               <Button
-                variant="outline"
+                variant="primary"
                 size="lg"
                 icon="bi-buildings"
-                className="bg-white text-slate-900 hover:bg-slate-100 font-bold border-transparent rounded-2xl shadow-md"
+                className="bg-[#e06d2c] hover:bg-[#c85d22] text-white font-bold border-transparent rounded-full px-6 shadow-md"
               >
-                Daftarkan UKM Saya
+                Daftarkan Akun
               </Button>
             </Link>
 
@@ -517,7 +508,7 @@ export default function Home() {
                 variant="ghost"
                 size="lg"
                 icon="bi-box-arrow-in-right"
-                className="text-white hover:bg-white/20 font-bold rounded-2xl"
+                className="text-white border border-white/25 hover:bg-white/15 font-bold rounded-full px-6"
               >
                 Masuk Dashboard
               </Button>
