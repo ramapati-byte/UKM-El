@@ -58,13 +58,6 @@ const FEATURES = [
   },
 ];
 
-const UKM_CATEGORIES = [
-  { name: "Ketua UKM & Pengurus", icon: "bi-person-gear", count: "Dashboard & Approval", desc: "Kelola struktur organisasi, persetujuan event, pantau proker, dan susun laporan LPJ." },
-  { name: "Pengurus Inti & Divisi", icon: "bi-people-fill", count: "Administrasi Harian", desc: "Urus keanggotaan, surat-menyurat, kas UKM, inventaris, dan rekrutmen anggota baru." },
-  { name: "Mahasiswa & Anggota", icon: "bi-mortarboard", count: "Portal Anggota", desc: "Ikuti event, unduh tiket QR, kumpulkan e-sertifikat, dan akses kartu anggota digital." },
-  { name: "Kemahasiswaan / Admin", icon: "bi-shield-check", count: "Pusat Kontrol", desc: "Pantau seluruh UKM, verifikasi organisasi, audit log aktivitas, dan peringkat kinerja." },
-];
-
 const MISI = [
   "Mengembangkan potensi mahasiswa melalui berbagai program kreatif",
   "Memperkuat jaringan dan kolaborasi dengan berbagai pihak",
@@ -245,38 +238,6 @@ export default function Home() {
       </section>
 
       {/* =========================================================================
-          CAMPUS KEY METRICS STRIP
-          ========================================================================= */}
-      <section className="border-y border-amber-200/60 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-          <div>
-            <p className="text-2xl sm:text-3xl font-black text-[#112240] dark:text-white">
-              13 Modul
-            </p>
-            <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Manajemen UKM Lengkap</p>
-          </div>
-          <div>
-            <p className="text-2xl sm:text-3xl font-black text-[#e06d2c]">
-              10+ Ormawa
-            </p>
-            <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">UKM &amp; HIMA Terintegrasi</p>
-          </div>
-          <div>
-            <p className="text-2xl sm:text-3xl font-black text-[#112240] dark:text-white">
-              Rekrutmen QR
-            </p>
-            <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Kartu Anggota Digital</p>
-          </div>
-          <div>
-            <p className="text-2xl sm:text-3xl font-black text-[#e06d2c]">
-              LPJ Otomatis
-            </p>
-            <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Surat &amp; Keuangan Digital</p>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
           MAIN CONTENT CONTAINER
           ========================================================================= */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 space-y-20 pb-28">
@@ -359,47 +320,6 @@ export default function Home() {
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
                   {feature.description}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        {/* =======================================================================
-            DIREKTORI UKM & ORMAWA SPOTLIGHT
-            ======================================================================= */}
-        <section className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-            <div>
-              <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest">
-                Untuk Siapa Platform Ini?
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight mt-1">
-                Dirancang untuk Semua Pemangku Ormawa
-              </h2>
-            </div>
-
-            <Link
-              href="/ukm"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-rose-600 hover:text-rose-700 dark:text-rose-400 transition-colors group"
-            >
-              <span>Lihat Seluruh UKM</span>
-              <i className="bi bi-arrow-right transition-transform group-hover:translate-x-1" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {UKM_CATEGORIES.map((cat, idx) => (
-              <Card key={idx} hoverable className="rounded-2xl p-5 space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center text-lg">
-                  <i className={`bi ${cat.icon}`} aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">{cat.name}</h3>
-                  <p className="text-xs text-rose-600 dark:text-rose-400 font-semibold mt-0.5">{cat.count}</p>
-                </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  {cat.desc}
                 </p>
               </Card>
             ))}
