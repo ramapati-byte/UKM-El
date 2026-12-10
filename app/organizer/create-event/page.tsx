@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import api from "../../../lib/api";
+import { clearSession, getStoredUser, subscribeSessionChange } from "../../../lib/session";
 import DashboardLayout from "../../../components/DashboardLayout";
 import ConflictCallout from "@/components/events/ConflictCallout";
 import RoomSelect from "@/components/events/RoomSelect";
@@ -95,14 +96,8 @@ export default function CreateEventPage() {
   };
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const storedUser = localStorage.getItem("user");
-      setUser(
-        storedUser
-          ? JSON.parse(storedUser)
-          : { id: 2, name: "BEM El Rahma", email: "bem@elrahma.ac.id", role: "penyelenggara" }
-      );
-    }
+    setUser(getStoredUser());
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   const handleEventChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -187,8 +182,8 @@ export default function CreateEventPage() {
   };
 
   const handleLogout = () => {
-    localStorage.clear();
-    window.location.href = "/login";
+    clearSession();
+    window.location.replace("/login/admin");
   };
 
   if (success) {

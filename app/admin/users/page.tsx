@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import api from "@/lib/api";
+import { clearSession, getStoredUser, subscribeSessionChange } from "@/lib/session";
 import DashboardLayout from "@/components/DashboardLayout";
 import Card, {
   CardBody,
@@ -99,31 +100,19 @@ export default function ManageUsersPage() {
   };
 
   useEffect(() => {
-    const storedUser =
-      typeof window !== "undefined" ? localStorage.getItem("user") : null;
-    setUser(
-      storedUser
-        ? JSON.parse(storedUser)
-        : {
-            id: 1,
-            name: "Super Admin",
-            nama_lengkap: "Super Admin",
-            email: "superadmin@elrahma.ac.id",
-            role: "superadmin",
-          }
-    );
+    setUser(getStoredUser());
     fetchUsers();
     ukmService
       .list({ status: "all", limit: 200 })
       .then((res) => setUkms(res.data ?? []))
       .catch(() => setUkms([]));
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   const handleLogout = () => {
+    clearSession();
     if (typeof window !== "undefined") {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      window.location.href = "/login";
+      window.location.replace("/login/admin");
     }
   };
 

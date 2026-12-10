@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import api from "@/lib/api";
+import { clearSession, getStoredUser, subscribeSessionChange } from "@/lib/session";
 import DashboardLayout from "@/components/DashboardLayout";
 import StatCard from "@/components/ui/StatCard";
 import Card, {
@@ -58,19 +59,9 @@ export default function OrganizerDashboard() {
   );
 
   useEffect(() => {
-    const storedUser =
-      typeof window !== "undefined" ? localStorage.getItem("user") : null;
-    setUser(
-      storedUser
-        ? JSON.parse(storedUser)
-        : {
-            user_id: 2,
-            name: "BEM El Rahma",
-            email: "bem@elrahma.ac.id",
-            role: "penyelenggara",
-          }
-    );
+    setUser(getStoredUser() as UserData | null);
     fetchStats();
+    return subscribeSessionChange(() => setUser(getStoredUser() as UserData | null));
   }, []);
 
   const fetchStats = async () => {
@@ -136,10 +127,9 @@ export default function OrganizerDashboard() {
     }).format(num);
 
   const handleLogout = () => {
+    clearSession();
     if (typeof window !== "undefined") {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      window.location.href = "/login";
+      window.location.replace("/login/admin");
     }
   };
 

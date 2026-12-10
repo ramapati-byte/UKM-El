@@ -414,6 +414,18 @@ function handle(config: AxiosRequestConfig): MockResult {
   if (path === "/auth/login" || path === "/auth/google") {
     return ok({ token: "demo-token-2026", user: loginUser(body), message: "Login berhasil (mode demo)." });
   }
+  if (path === "/auth/me") {
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem("user");
+        if (stored) return ok({ user: JSON.parse(stored) });
+      } catch {}
+    }
+    return ok({ user: ME });
+  }
+  if (path === "/auth/logout") {
+    return ok({ message: "Logout berhasil (mode demo)." });
+  }
   if (path.startsWith("/auth/register")) {
     return ok({ message: "Registrasi berhasil (mode demo). Silakan login.", token: "demo-token-2026", user: loginUser(body) });
   }

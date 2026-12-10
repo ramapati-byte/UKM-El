@@ -11,6 +11,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import LoadingSkeleton from "@/components/ui/LoadingSkeleton";
 import Button from "@/components/ui/Button";
 import EventCard from "@/components/events/EventCard";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import type { EventEntity } from "@/types/event";
 
 interface RawWorkshop {
@@ -97,6 +98,12 @@ function mapToEventEntity(w: RawWorkshop): EventEntity {
 export default function Home() {
   const [workshops, setWorkshops] = useState<EventEntity[]>([]);
   const [loading, setLoading] = useState(true);
+  const [heroMounted, setHeroMounted] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setHeroMounted(true), 60);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const fetchWorkshops = async () => {
@@ -135,16 +142,26 @@ export default function Home() {
         {/* Hero Copy */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-28 sm:pb-32 relative z-10 w-full">
           <div className="max-w-2xl space-y-5">
-            <p className="text-sm sm:text-base font-medium text-slate-200 tracking-wide">
+            <p
+              className={`text-sm sm:text-base font-medium text-slate-200 tracking-wide transition-all duration-700 ease-out ${
+                heroMounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
+            >
               Badan Eksekutif Mahasiswa
             </p>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.12]">
+            <h1
+              className={`text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.12] transition-all duration-700 delay-150 ease-out ${
+                heroMounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+              }`}
+            >
               BEM{" "}
               <span className="relative inline-block pb-1">
                 El Rahma
                 <span
-                  className="absolute left-0 bottom-0 w-full h-1.5 bg-[#e06d2c] rounded-full"
+                  className={`absolute left-0 bottom-0 h-1.5 bg-[#e06d2c] rounded-full transition-all duration-700 delay-300 ease-out ${
+                    heroMounted ? "w-full" : "w-0"
+                  }`}
                   aria-hidden="true"
                 />
               </span>
@@ -153,11 +170,19 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+            <p
+              className={`text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl transition-all duration-700 delay-300 ease-out ${
+                heroMounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+              }`}
+            >
               Badan Eksekutif Mahasiswa yang berkomitmen mengembangkan potensi mahasiswa melalui berbagai program kreatif, inovatif, dan bermanfaat untuk kemajuan bersama.
             </p>
 
-            <div className="pt-3 flex flex-wrap items-center gap-3.5">
+            <div
+              className={`pt-3 flex flex-wrap items-center gap-3.5 transition-all duration-700 delay-500 ease-out ${
+                heroMounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+              }`}
+            >
               <Link
                 href="/events"
                 className="inline-flex items-center gap-2 rounded-full bg-[#e06d2c] hover:bg-[#c85d22] text-white font-bold text-sm px-7 py-3.5 shadow-lg shadow-orange-950/30 transition-all active:scale-95"
@@ -213,25 +238,26 @@ export default function Home() {
             </p>
           </div>
 
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto">
-            BEM El Rahma merupakan organisasi mahasiswa yang menjadi wadah pengembangan diri, kreativitas, dan kepemimpinan mahasiswa untuk mencapai visi bersama.
-          </p>
+          <ScrollReveal delay={100} threshold={0.25}>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto">
+              BEM El Rahma merupakan organisasi mahasiswa yang menjadi wadah pengembangan diri, kreativitas, dan kepemimpinan mahasiswa untuk mencapai visi bersama.
+            </p>
+          </ScrollReveal>
 
           {/* 3 Program Unggulan Preview Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 text-left">
             {FEATURES.map((f, idx) => (
-              <div
-                key={idx}
-                className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/70 dark:border-slate-800 shadow-2xs"
-              >
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-3 ${f.iconBg}`}>
-                  <i className={`bi ${f.icon}`} aria-hidden="true" />
+              <ScrollReveal key={idx} delay={idx * 120} threshold={0.2}>
+                <div className="p-5 h-full rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/70 dark:border-slate-800 shadow-2xs hover:shadow-md transition-shadow">
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-3 ${f.iconBg}`}>
+                    <i className={`bi ${f.icon}`} aria-hidden="true" />
+                  </div>
+                  <h3 className="font-bold text-sm text-[#112240] dark:text-slate-100">{f.title}</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                    {f.description}
+                  </p>
                 </div>
-                <h3 className="font-bold text-sm text-[#112240] dark:text-slate-100">{f.title}</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                  {f.description}
-                </p>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -244,7 +270,8 @@ export default function Home() {
         {/* =======================================================================
             AGENDA TERKINI / EVENT SHOWCASE (USING EVENTCARD)
             ======================================================================= */}
-        <section className="space-y-6">
+        <ScrollReveal>
+          <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
             <div>
               <span className="text-xs font-bold text-[#e06d2c] uppercase tracking-widest">
@@ -289,12 +316,14 @@ export default function Home() {
               ))}
             </div>
           )}
-        </section>
+          </section>
+        </ScrollReveal>
 
         {/* =======================================================================
             PROGRAM UNGGULAN (FEATURES)
             ======================================================================= */}
-        <section className="space-y-6">
+        <ScrollReveal>
+          <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
             <div>
               <span className="text-xs font-bold text-[#e06d2c] uppercase tracking-widest">
@@ -324,12 +353,14 @@ export default function Home() {
               </Card>
             ))}
           </div>
-        </section>
+          </section>
+        </ScrollReveal>
 
         {/* =======================================================================
             TENTANG BEM EL RAHMA & VISI MISI
             ======================================================================= */}
-        <section className="rounded-3xl bg-slate-900 text-white p-8 sm:p-12 border border-slate-800 shadow-xl relative overflow-hidden">
+        <ScrollReveal>
+          <section className="rounded-3xl bg-slate-900 text-white p-8 sm:p-12 border border-slate-800 shadow-xl relative overflow-hidden">
           {/* Subtle Ambient Glow */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -381,12 +412,14 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
+          </section>
+        </ScrollReveal>
 
         {/* =======================================================================
             CALL TO ACTION BANNER (GABUNG SEKARANG)
             ======================================================================= */}
-        <section className="rounded-3xl bg-gradient-to-r from-[#0f1e36] via-[#162d50] to-[#1e3a5f] text-white p-8 sm:p-12 shadow-xl border border-[#e06d2c]/30 flex flex-col md:flex-row items-center justify-between gap-6">
+        <ScrollReveal>
+          <section className="rounded-3xl bg-gradient-to-r from-[#0f1e36] via-[#162d50] to-[#1e3a5f] text-white p-8 sm:p-12 shadow-xl border border-[#e06d2c]/30 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left max-w-xl">
             <span className="text-xs font-bold uppercase tracking-widest text-[#e06d2c]">
               Hubungi Kami — bemstikomelrahma25@gmail.com
@@ -422,7 +455,8 @@ export default function Home() {
               </Button>
             </Link>
           </div>
-        </section>
+          </section>
+        </ScrollReveal>
       </div>
     </PublicShell>
   );

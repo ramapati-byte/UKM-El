@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import api from "../../../lib/api";
+import { clearSession, getStoredUser, subscribeSessionChange } from "../../../lib/session";
 import DashboardLayout from "../../../components/DashboardLayout";
 import StatCard from "../../../components/ui/StatCard";
 import Card, { CardBody } from "../../../components/ui/Card";
@@ -31,14 +32,8 @@ export default function KelolaPendaftarPage() {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const storedUser = localStorage.getItem("user");
-      setUser(
-        storedUser
-          ? JSON.parse(storedUser)
-          : { name: "BEM El Rahma", email: "bem@elrahma.ac.id", role: "penyelenggara" }
-      );
-    }
+    setUser(getStoredUser());
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   const fetchEvents = async () => {
@@ -64,8 +59,8 @@ export default function KelolaPendaftarPage() {
   }, []);
 
   const handleLogout = () => {
-    localStorage.clear();
-    window.location.href = "/login";
+    clearSession();
+    window.location.replace("/login/admin");
   };
 
   const filteredEvents = events.filter((e) =>

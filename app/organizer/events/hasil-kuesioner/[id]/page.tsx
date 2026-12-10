@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import api from "../../../../../lib/api";
+import { getStoredUser, subscribeSessionChange } from "../../../../../lib/session";
 import DashboardLayout from "../../../../../components/DashboardLayout";
 import Card, {
   CardBody,
@@ -43,14 +44,8 @@ export default function HasilKuesionerPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const storedUser = localStorage.getItem("user");
-      setUser(
-        storedUser
-          ? JSON.parse(storedUser)
-          : { id: 2, name: "BEM El Rahma", email: "bem@elrahma.ac.id", role: "penyelenggara" }
-      );
-    }
+    setUser(getStoredUser());
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   useEffect(() => {

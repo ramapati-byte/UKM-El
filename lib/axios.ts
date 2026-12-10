@@ -2,6 +2,7 @@ import axios from 'axios';
 import { isMockEnabled } from './env';
 import { mockApiAdapter } from './mock-api';
 import { getActiveUkId, getActiveUkSlug, isMultiTenantEnabled } from './tenant';
+import { clearSession, getLoginPathByPath, getStoredToken, isProtectedPath } from './session';
 
 // Helper untuk mendapatkan URL API (untuk axios request)
 export const getDynamicApiUrl = () => {
@@ -52,7 +53,7 @@ api.interceptors.request.use((config) => {
 
   if (typeof window !== 'undefined') {
     // Tambahkan token otentikasi
-    const token = localStorage.getItem('token');
+    const token = getStoredToken();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -66,12 +67,32 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Interceptor respons untuk menangani error multi-tenant
+let isRedirectingOn401 = false;
+
+// Interceptor respons untuk menangani sesi kadaluarsa / 401 & error multi-tenant
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    // Jika error terkait tenant/isolasi, bisa ditambahkan handling di sini
-    // Contoh: error.status === 403 && error.message.includes('UKM')
+    const status = error?.response?.status;
+    const requestUrl = String(error?.config?.url || '');
+
+    const isAuthEndpoint =
+      requestUrl.includes('/auth/login') ||
+      requestUrl.includes('/auth/google') ||
+      requestUrl.includes('/auth/register');
+
+    if (typeof window !== 'undefined' && status === 401 && !isAuthEndpoint) {
+      const hadToken = Boolean(getStoredToken() || error?.config?.headers?.Authorization);
+      clearSession();
+      const currentPath = window.location.pathname;
+      if (isProtectedPath(currentPath) && !isRedirectingOn401) {
+        isRedirectingOn401 = true;
+        const baseLogin = getLoginPathByPath(currentPath);
+        const loginUrl = hadToken ? `${baseLogin}?reason=session_expired` : baseLogin;
+        window.location.replace(loginUrl);
+      }
+    }
+
     return Promise.reject(error);
   }
 );

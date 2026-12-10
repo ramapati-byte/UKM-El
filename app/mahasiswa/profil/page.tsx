@@ -4,6 +4,7 @@ import { getBackendBaseUrl, resolveUploadUrl } from "@/lib/axios";
 import { useEffect, useState, useRef } from "react";
 import MahasiswaLayout from "../../../components/MahasiswaLayout";
 import api from "../../../lib/api";
+import { updateStoredUser } from "../../../lib/session";
 import Swal from "sweetalert2";
 import Card, { CardBody, CardFooter, CardHeader, CardTitle } from "../../../components/ui/Card";
 import Input from "../../../components/ui/Input";
@@ -88,17 +89,10 @@ export default function ProfilPage() {
       }
       if (fotoFile) fd.append("foto_mahasiswa", fotoFile);
 
-      const token = localStorage.getItem("token");
-      const response = await fetch(`${getBackendBaseUrl()}/api/mahasiswa/profil`, {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: fd,
+      const res = await api.put("/mahasiswa/profil", fd, {
+        headers: { "Content-Type": "multipart/form-data" },
       });
-
-      const resData = await response.json();
-      if (!response.ok) throw new Error(resData.message || "Gagal memperbarui profil");
+      const resData = res.data;
 
       const newFoto = resData.foto_mahasiswa;
       setProfile((prev: any) => ({
@@ -107,16 +101,12 @@ export default function ProfilPage() {
         nama_lengkap: form.nama_lengkap,
         foto_mahasiswa: newFoto,
       }));
-      const stored = localStorage.getItem("user");
-      if (stored) {
-        const user = JSON.parse(stored);
-        user.name = form.nama_lengkap;
-        user.nim = form.nim;
-        if (newFoto) {
-          user.foto_mahasiswa = newFoto;
-        }
-        localStorage.setItem("user", JSON.stringify(user));
-      }
+      updateStoredUser({
+        name: form.nama_lengkap,
+        nama_lengkap: form.nama_lengkap,
+        nim: form.nim,
+        ...(newFoto ? { foto_mahasiswa: newFoto } : {}),
+      });
 
       Swal.fire({
         icon: "success",

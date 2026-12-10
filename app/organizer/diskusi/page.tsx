@@ -5,6 +5,7 @@ import { useEffect, useState, useRef } from "react";
 import Swal from "sweetalert2";
 import DashboardLayout from "@/components/DashboardLayout";
 import api from "@/lib/api";
+import { clearSession, getStoredUser, subscribeSessionChange, type SessionUser } from "@/lib/session";
 import Card, {
   CardBody,
   CardHeader,
@@ -32,15 +33,6 @@ interface Material {
   deskripsi: string | null;
   nama_file: string;
   uploaded_at: string;
-}
-
-interface SessionUser {
-  id?: number;
-  user_id?: number;
-  name?: string;
-  email?: string;
-  role?: string;
-  [key: string]: unknown;
 }
 
 interface ChatMessage {
@@ -85,14 +77,8 @@ export default function OrganizerDiskusiPage() {
   const [uploadLoading, setUploadLoading] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("user");
-      setUser(
-        stored
-          ? JSON.parse(stored)
-          : { id: 2, name: "BEM El Rahma", email: "bem@elrahma.ac.id", role: "penyelenggara" }
-      );
-    }
+    setUser(getStoredUser());
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   // Load organizer events
@@ -237,8 +223,8 @@ export default function OrganizerDiskusiPage() {
   const selectedEvent = events.find(e => e.id.toString() === selectedEventId);
 
   const handleLogout = () => {
-    localStorage.clear();
-    window.location.href = "/login";
+    clearSession();
+    window.location.replace("/login/admin");
   };
 
   if (loading) {

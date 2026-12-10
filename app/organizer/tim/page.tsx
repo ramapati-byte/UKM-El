@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import api from "../../../lib/api";
+import { clearSession, getStoredUser, subscribeSessionChange } from "../../../lib/session";
 import DashboardLayout from "../../../components/DashboardLayout";
 import Swal from "sweetalert2";
 import StatCard from "@/components/ui/StatCard";
@@ -79,14 +80,8 @@ export default function KelolaTimPage() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const storedUser = localStorage.getItem("user");
-      setUser(
-        storedUser
-          ? JSON.parse(storedUser)
-          : { id: 2, name: "BEM El Rahma", email: "bem@elrahma.ac.id", role: "penyelenggara" }
-      );
-    }
+    setUser(getStoredUser());
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   const fetchData = async () => {
@@ -111,8 +106,8 @@ export default function KelolaTimPage() {
   }, []);
 
   const handleLogout = () => {
-    localStorage.clear();
-    window.location.href = "/login";
+    clearSession();
+    window.location.replace("/login/admin");
   };
 
   // Debounce Search Mahasiswa

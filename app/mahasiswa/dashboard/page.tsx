@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import MahasiswaLayout from "../../../components/MahasiswaLayout";
 import api from "../../../lib/api";
+import { getStoredUser, subscribeSessionChange } from "../../../lib/session";
 import StatCard from "../../../components/ui/StatCard";
 import Card, { CardBody, CardHeader, CardTitle } from "../../../components/ui/Card";
 import Badge from "../../../components/ui/Badge";
@@ -17,14 +18,8 @@ export default function MahasiswaDashboard() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("user");
-      setUser(
-        stored
-          ? JSON.parse(stored)
-          : { id: 1, name: "Ahmad Fauzi", email: "ahmad.fauzi@elrahma.ac.id", role: "mahasiswa" }
-      );
-    }
+    setUser(getStoredUser());
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   useEffect(() => {

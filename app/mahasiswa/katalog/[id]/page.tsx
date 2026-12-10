@@ -7,6 +7,7 @@ import Link from "next/link";
 import Swal from "sweetalert2";
 import MahasiswaLayout from "../../../../components/MahasiswaLayout";
 import api from "../../../../lib/api";
+import { getStoredUser, subscribeSessionChange } from "../../../../lib/session";
 import Card, { CardBody } from "../../../../components/ui/Card";
 import Badge from "../../../../components/ui/Badge";
 import Button from "../../../../components/ui/Button";
@@ -38,14 +39,8 @@ export default function DetailEventPage() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("user");
-      if (stored) {
-        setUser(JSON.parse(stored));
-      } else {
-        setUser({ name: "Mahasiswa El Rahma", email: "mahasiswa@elrahma.ac.id", role: "mahasiswa" });
-      }
-    }
+    setUser(getStoredUser());
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   useEffect(() => {

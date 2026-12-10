@@ -4,6 +4,7 @@ import { getBackendBaseUrl } from "@/lib/axios";
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import api from "../../../../../lib/api";
+import { getStoredUser, subscribeSessionChange } from "../../../../../lib/session";
 import DashboardLayout from "../../../../../components/DashboardLayout";
 import Swal from "sweetalert2";
 import Card, { CardBody } from "@/components/ui/Card";
@@ -51,14 +52,8 @@ export default function KelolaAdsonPage() {
   });
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const storedUser = localStorage.getItem("user");
-      setUser(
-        storedUser
-          ? JSON.parse(storedUser)
-          : { id: 2, name: "BEM El Rahma", email: "bem@elrahma.ac.id", role: "penyelenggara" }
-      );
-    }
+    setUser(getStoredUser());
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   const fetchData = async () => {

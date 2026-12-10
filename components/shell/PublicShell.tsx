@@ -2,10 +2,18 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Footer from "./Footer";
 import { getStoredTheme, toggleTheme, type ThemeMode } from "../../lib/theme";
+import {
+  getDashboardPathByRole,
+  getStoredToken,
+  getStoredUser,
+  subscribeSessionChange,
+  verifySession,
+  type SessionUser,
+} from "../../lib/session";
 
 interface PublicShellProps {
   children: React.ReactNode;
@@ -20,18 +28,28 @@ export default function PublicShell({
   brandLogo = "/logo-bem.png",
   heroOverlay = false,
 }: PublicShellProps) {
-  const [theme, setTheme] = useState<ThemeMode>(() => getStoredTheme());
-  const [user] = useState<{ name: string; role: string } | null>(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("user");
-      if (stored) {
-        try {
-          return JSON.parse(stored);
-        } catch {}
-      }
+  const [theme, setTheme] = useState<ThemeMode>("light");
+  const [user, setUser] = useState<SessionUser | null>(null);
+
+  useEffect(() => {
+    setTheme(getStoredTheme());
+
+    const syncUser = () => {
+      const token = getStoredToken();
+      const stored = getStoredUser();
+      setUser(token && stored ? stored : null);
+    };
+
+    syncUser();
+
+    if (getStoredToken()) {
+      verifySession().then((verified) => {
+        setUser(verified);
+      });
     }
-    return null;
-  });
+
+    return subscribeSessionChange(syncUser);
+  }, []);
 
   const handleToggleTheme = () => {
     const next = toggleTheme();
@@ -40,9 +58,7 @@ export default function PublicShell({
 
   const getDashboardHref = () => {
     if (!user) return "/login";
-    if (user.role === "superadmin") return "/admin/dashboard";
-    if (user.role === "penyelenggara") return "/organizer/dashboard";
-    return "/mahasiswa/dashboard";
+    return getDashboardPathByRole(user.role);
   };
 
   return (

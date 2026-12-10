@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import AppShell from "./shell/AppShell";
 import type { NavSection } from "../lib/navigation";
 import api from "../lib/api";
+import { getStoredToken, getStoredUser } from "../lib/session";
 
 const PAGE_TITLES: Record<string, string> = {
   "/mahasiswa/dashboard": "Dashboard",
@@ -34,7 +35,9 @@ export default function MahasiswaLayout({ children }: { children: React.ReactNod
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (!localStorage.getItem("user")) return;
+    const token = getStoredToken();
+    const user = getStoredUser();
+    if (!token || user?.role !== "mahasiswa") return;
 
     api
       .get("/mahasiswa/panitia-events")

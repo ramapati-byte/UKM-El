@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import api from "@/lib/api";
+import { clearSession, getStoredUser, subscribeSessionChange } from "@/lib/session";
 import DashboardLayout from "@/components/DashboardLayout";
 import Pagination from "@/components/ui/Pagination";
 
@@ -62,12 +63,8 @@ export default function KelolaEventPage() {
   }, [openDropdownId]);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const storedUser = localStorage.getItem("user");
-      if (storedUser) {
-        setUser(JSON.parse(storedUser));
-      }
-    }
+    setUser(getStoredUser());
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   const fetchEvents = async () => {
@@ -112,8 +109,8 @@ export default function KelolaEventPage() {
   ];
 
   const handleLogout = () => {
-    localStorage.clear();
-    window.location.href = "/login";
+    clearSession();
+    window.location.replace("/login/admin");
   };
 
   const formatTanggal = (dateString: string) => {

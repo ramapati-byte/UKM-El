@@ -4,6 +4,7 @@ import { getBackendBaseUrl, resolveUploadUrl } from "@/lib/axios";
 import { useEffect, useState, useRef } from "react";
 import MahasiswaLayout from "../../../components/MahasiswaLayout";
 import api from "../../../lib/api";
+import { getStoredUser, subscribeSessionChange } from "../../../lib/session";
 import AktivitasTabs from "../../../components/AktivitasTabs";
 import Card, { CardBody } from "../../../components/ui/Card";
 import Badge from "../../../components/ui/Badge";
@@ -26,14 +27,8 @@ export default function DiskusiPage() {
   const [loadingMaterials, setLoadingMaterials] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("user");
-      setUser(
-        stored
-          ? JSON.parse(stored)
-          : { id: 1, name: "Ahmad Fauzi", email: "ahmad.fauzi@elrahma.ac.id", role: "mahasiswa" }
-      );
-    }
+    setUser(getStoredUser());
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   useEffect(() => {

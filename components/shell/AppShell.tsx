@@ -2,15 +2,29 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import Footer from "./Footer";
 import LegacyBanner from "../migration/LegacyBanner";
 import { getNavByRole, type NavSection } from "../../lib/navigation";
 import { OrgProvider } from "../org/OrgContext";
+import api from "../../lib/axios";
+import {
+  clearSession,
+  getDashboardPathByRole,
+  getLoginPathByPath,
+  getLoginPathByRole,
+  getStoredToken,
+  getStoredUser,
+  isProtectedPath,
+  isRoleAllowedForPath,
+  subscribeSessionChange,
+  verifySession,
+  type SessionUser,
+} from "../../lib/session";
 
 export interface BreadcrumbItem {
   label: string;
@@ -38,31 +52,88 @@ export default function AppShell({
   role,
   brandTitle = "BEM El Rahma",
 }: AppShellProps) {
-  const [user] = useState<{
-    name: string;
-    email: string;
-    role: string;
-  } | null>(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("user");
-      if (stored) {
-        try {
-          return JSON.parse(stored);
-        } catch {}
-      }
-    }
-    return {
-      name: "Pengurus UKM",
-      email: "pengurus@elrahma.ac.id",
-      role: "penyelenggara",
-    };
-  });
+  const pathname = usePathname();
+  const router = useRouter();
+  const protectedRoute = isProtectedPath(pathname);
 
+  const [user, setUser] = useState<SessionUser | null>(null);
+  const [authChecked, setAuthChecked] = useState<boolean>(!protectedRoute);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const pathname = usePathname();
 
-  // Role ditentukan dari segmen URL atau fallback
+  useEffect(() => {
+    let active = true;
+
+    const evaluateSession = async (shouldVerifyServer: boolean) => {
+      const token = getStoredToken();
+      const stored = getStoredUser();
+
+      if (!protectedRoute) {
+        if (active) {
+          setUser(stored);
+          setAuthChecked(true);
+        }
+        return;
+      }
+
+      if (!token || !stored) {
+        clearSession();
+        if (active) {
+          setUser(null);
+          setAuthChecked(false);
+        }
+        router.replace(getLoginPathByPath(pathname));
+        return;
+      }
+
+      if (!isRoleAllowedForPath(stored.role, pathname)) {
+        if (active) {
+          setAuthChecked(false);
+        }
+        router.replace(getDashboardPathByRole(stored.role));
+        return;
+      }
+
+      if (active) {
+        setUser(stored);
+        setAuthChecked(true);
+      }
+
+      if (shouldVerifyServer) {
+        const verified = await verifySession();
+        if (!active) return;
+
+        if (!verified) {
+          clearSession();
+          setUser(null);
+          setAuthChecked(false);
+          router.replace(`${getLoginPathByPath(pathname)}?reason=session_expired`);
+          return;
+        }
+
+        if (!isRoleAllowedForPath(verified.role, pathname)) {
+          setAuthChecked(false);
+          router.replace(getDashboardPathByRole(verified.role));
+          return;
+        }
+
+        setUser(verified);
+      }
+    };
+
+    evaluateSession(true);
+
+    const unsubscribe = subscribeSessionChange(() => {
+      evaluateSession(false);
+    });
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, [pathname, protectedRoute, router]);
+
+  // Role ditentukan dari segmen URL atau user terautentikasi
   const urlRole = pathname.startsWith("/admin")
     ? "superadmin"
     : pathname.startsWith("/organizer")
@@ -71,15 +142,31 @@ export default function AppShell({
         ? "mahasiswa"
         : null;
 
-  const activeRole = urlRole || role || user?.role || "penyelenggara";
+  const activeRole = user?.role || urlRole || role || "penyelenggara";
   const sections = navSections || getNavByRole(activeRole);
 
   const handleLogout = () => {
+    const loginTarget = getLoginPathByRole(user?.role || urlRole || role);
+    api.post("/auth/logout").catch(() => {});
+    clearSession();
     if (typeof window !== "undefined") {
-      localStorage.clear();
-      window.location.href = "/login";
+      window.location.replace(loginTarget);
     }
   };
+
+  // Tampilkan loading guard sebelum sesi terverifikasi di rute terproteksi
+  if (protectedRoute && !authChecked) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-6">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <div className="w-10 h-10 rounded-full border-3 border-indigo-200 dark:border-indigo-900 border-t-indigo-600 animate-spin" />
+          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            Memverifikasi sesi Anda...
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   // Primary links untuk Mobile Bottom Navigation (ambil 4-5 item pertama dari menu)
   const mobileBottomItems = sections.flatMap((s) => s.items).slice(0, 5);

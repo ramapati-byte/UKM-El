@@ -3,13 +3,19 @@
 import { GoogleOAuthProvider, useGoogleLogin } from "@react-oauth/google";
 import api from "../../lib/axios";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Swal from "sweetalert2";
 import Card, { CardBody } from "../../components/ui/Card";
 import Input from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
 import Callout from "../../components/ui/Callout";
+import {
+  getDashboardPathByRole,
+  getStoredToken,
+  setSession,
+  verifySession,
+} from "../../lib/session";
 
 interface ApiError {
   response?: { data?: { message?: string } };
@@ -23,11 +29,28 @@ interface GoogleResponse {
 function LoginContent() {
   const router = useRouter();
   const [error, setError] = useState("");
+  const [sessionNotice, setSessionNotice] = useState("");
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     identifier: "",
     password: "",
   });
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("reason") === "session_expired") {
+        setSessionNotice("Sesi Anda telah berakhir atau tidak valid. Silakan masuk kembali.");
+      }
+      if (getStoredToken()) {
+        verifySession().then((verified) => {
+          if (verified) {
+            router.replace(getDashboardPathByRole(verified.role));
+          }
+        });
+      }
+    }
+  }, [router]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -44,8 +67,7 @@ function LoginContent() {
         password: formData.password,
         type: "mahasiswa",
       });
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(res.data.user));
+      setSession(res.data.token, res.data.user);
       Swal.fire({
         icon: "success",
         title: "Login Berhasil",
@@ -70,8 +92,7 @@ function LoginContent() {
         token: tokenToUse,
         action: "login",
       });
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(res.data.user));
+      setSession(res.data.token, res.data.user);
       Swal.fire({
         icon: "success",
         title: "Login Berhasil",
@@ -115,6 +136,11 @@ function LoginContent() {
 
         <Card>
           <CardBody className="space-y-5">
+            {sessionNotice && !error && (
+              <Callout variant="warning" title="Sesi Berakhir">
+                {sessionNotice}
+              </Callout>
+            )}
             {error && (
               <Callout variant="danger" title="Login Gagal">
                 {error}

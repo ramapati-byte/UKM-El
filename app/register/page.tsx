@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import axios from "axios";
@@ -11,6 +11,12 @@ import Card, { CardBody } from "@/components/ui/Card";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import Callout from "@/components/ui/Callout";
+import {
+  getDashboardPathByRole,
+  getStoredToken,
+  setSession,
+  verifySession,
+} from "@/lib/session";
 
 interface ApiError {
   response?: { data?: { message?: string } };
@@ -34,6 +40,16 @@ function RegisterContent() {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (getStoredToken()) {
+      verifySession().then((verified) => {
+        if (verified) {
+          router.replace(getDashboardPathByRole(verified.role));
+        }
+      });
+    }
+  }, [router]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -106,8 +122,7 @@ function RegisterContent() {
         token: tokenToUse,
         action: "register",
       });
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(res.data.user));
+      setSession(res.data.token, res.data.user);
       Swal.fire({
         icon: "success",
         title: "Registrasi Berhasil",

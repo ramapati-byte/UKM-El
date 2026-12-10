@@ -2,12 +2,18 @@
 
 import api from "../../../lib/axios";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Card, { CardBody } from "../../../components/ui/Card";
 import Input from "../../../components/ui/Input";
 import Button from "../../../components/ui/Button";
 import Callout from "../../../components/ui/Callout";
+import {
+  getDashboardPathByRole,
+  getStoredToken,
+  setSession,
+  verifySession,
+} from "../../../lib/session";
 
 interface ApiError {
   response?: { data?: { message?: string } };
@@ -16,11 +22,31 @@ interface ApiError {
 export default function AdminLoginPage() {
   const router = useRouter();
   const [error, setError] = useState("");
+  const [sessionNotice, setSessionNotice] = useState("");
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     identifier: "",
     password: "",
   });
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("reason") === "session_expired") {
+        setSessionNotice("Sesi Anda telah berakhir atau tidak valid. Silakan masuk kembali.");
+      }
+      if (getStoredToken()) {
+        verifySession().then((verified) => {
+          if (
+            verified &&
+            (verified.role === "superadmin" || verified.role === "penyelenggara")
+          ) {
+            router.replace(getDashboardPathByRole(verified.role));
+          }
+        });
+      }
+    }
+  }, [router]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -37,8 +63,7 @@ export default function AdminLoginPage() {
         password: formData.password,
         type: "user", // backend expects type 'user' for penyelenggara/superadmin
       });
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(res.data.user));
+      setSession(res.data.token, res.data.user);
 
       if (res.data.user.role === "superadmin") {
         router.push("/admin/dashboard");
@@ -75,6 +100,11 @@ export default function AdminLoginPage() {
 
         <Card>
           <CardBody className="space-y-5">
+            {sessionNotice && !error && (
+              <Callout variant="warning" title="Sesi Berakhir">
+                {sessionNotice}
+              </Callout>
+            )}
             {error && (
               <Callout variant="danger" title="Login Gagal">
                 {error}

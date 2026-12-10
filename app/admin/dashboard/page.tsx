@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import DashboardLayout from "@/components/DashboardLayout";
 import api from "@/lib/api";
+import { clearSession, getStoredUser, subscribeSessionChange } from "@/lib/session";
 import StatCard from "@/components/ui/StatCard";
 import Callout from "@/components/ui/Callout";
 import Button from "@/components/ui/Button";
@@ -37,20 +38,9 @@ export default function AdminDashboard() {
   const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
-    const storedUser =
-      typeof window !== "undefined" ? localStorage.getItem("user") : null;
-    setUser(
-      storedUser
-        ? JSON.parse(storedUser)
-        : {
-            id: 1,
-            name: "Super Admin",
-            nama_lengkap: "Super Admin",
-            email: "superadmin@elrahma.ac.id",
-            role: "superadmin",
-          }
-    );
+    setUser(getStoredUser());
     fetchStats();
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   const fetchStats = async () => {
@@ -108,10 +98,9 @@ export default function AdminDashboard() {
   };
 
   const handleLogout = () => {
+    clearSession();
     if (typeof window !== "undefined") {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      window.location.href = "/login";
+      window.location.replace("/login/admin");
     }
   };
 

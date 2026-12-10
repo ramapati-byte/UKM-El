@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import Link from "next/link";
 import api from "../../../../../lib/api";
+import { clearSession, getStoredUser, subscribeSessionChange } from "../../../../../lib/session";
 import DashboardLayout from "../../../../../components/DashboardLayout";
 import Swal from "sweetalert2";
 import StatCard from "../../../../../components/ui/StatCard";
@@ -70,14 +71,8 @@ export default function KeuanganEventPage() {
   const itemsPerPage = 10;
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const storedUser = localStorage.getItem("user");
-      setUser(
-        storedUser
-          ? JSON.parse(storedUser)
-          : { id: 2, name: "BEM El Rahma", email: "bem@elrahma.ac.id", role: "penyelenggara" }
-      );
-    }
+    setUser(getStoredUser());
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   const fetchKeuangan = async () => {
@@ -208,7 +203,7 @@ export default function KeuanganEventPage() {
         title="Rincian Keuangan Event"
         subtitle="Analisis pemasukan dari registrasi tiket dan akumulasi denda peserta."
         links={[]}
-        onLogout={() => { localStorage.clear(); window.location.href = "/login"; }}
+        onLogout={() => { clearSession(); window.location.replace("/login/admin"); }}
       >
         <div className="space-y-6 pb-10">
           <LoadingSkeleton variant="table" rows={5} />
@@ -223,7 +218,7 @@ export default function KeuanganEventPage() {
       title="Rincian Keuangan Event"
       subtitle={`Pemasukan registrasi dan denda${workshop?.judul ? ` untuk ${workshop.judul}` : ""}.`}
       links={[]}
-      onLogout={() => { localStorage.clear(); window.location.href = "/login"; }}
+      onLogout={() => { clearSession(); window.location.replace("/login/admin"); }}
     >
       <div className="space-y-6 pb-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">

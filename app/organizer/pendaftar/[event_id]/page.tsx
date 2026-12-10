@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import Link from "next/link";
 import api from "../../../../lib/api";
+import { getStoredUser, subscribeSessionChange } from "../../../../lib/session";
 import DashboardLayout from "../../../../components/DashboardLayout";
 import Swal from "sweetalert2";
 import StatCard from "../../../../components/ui/StatCard";
@@ -54,14 +55,8 @@ export default function DetailPendaftarPage() {
   const itemsPerPage = 10;
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const storedUser = localStorage.getItem("user");
-      setUser(
-        storedUser
-          ? JSON.parse(storedUser)
-          : { id: 2, name: "BEM El Rahma", email: "bem@elrahma.ac.id", role: "penyelenggara" }
-      );
-    }
+    setUser(getStoredUser());
+    return subscribeSessionChange(() => setUser(getStoredUser()));
   }, []);
 
   const fetchData = async () => {

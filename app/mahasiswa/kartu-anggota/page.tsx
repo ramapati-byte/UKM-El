@@ -11,6 +11,7 @@ import EmptyState from "../../../components/ui/EmptyState";
 import ErrorState from "../../../components/ui/ErrorState";
 import { memberService } from "../../../services/member.service";
 import type { MemberCard } from "../../../types/member";
+import { getStoredUser } from "../../../lib/session";
 
 // QR code di-render via <img> dari API CDN (tidak perlu install library)
 // eslint-disable-next-line @next/next/no-img-element
@@ -35,13 +36,8 @@ export default function KartuAnggotaPage() {
   const cardRef = useRef<HTMLDivElement>(null);
 
   const getMahasiswaId = (): string => {
-    if (typeof window === "undefined") return "1";
-    try {
-      const user = JSON.parse(localStorage.getItem("user") ?? "{}");
-      return String(user.id ?? "1");
-    } catch {
-      return "1";
-    }
+    const user = getStoredUser();
+    return user?.id ? String(user.id) : "";
   };
 
   const load = async () => {
