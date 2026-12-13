@@ -11,8 +11,8 @@ import Button from "@/components/ui/Button";
 export default function OrganizerCalendarPage() {
   return (
     <AppShell
-      title="Kalender Terpadu"
-      subtitle="Agenda kegiatan seluruh UKM dengan deteksi bentrok jadwal & ruangan"
+      title="Kalender BEM El Rahma"
+      subtitle="Agenda kegiatan BEM El Rahma dengan deteksi bentrok jadwal & ruangan"
       breadcrumbs={[
         { label: "Dashboard", href: "/organizer/dashboard" },
         { label: "Kelola Event", href: "/organizer/events" },

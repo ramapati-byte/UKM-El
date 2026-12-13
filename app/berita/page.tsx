@@ -101,7 +101,7 @@ export default function BeritaPage() {
                       variant={item.audience === "semua" ? "primary" : "info"}
                       size="sm"
                     >
-                      {item.audience === "semua" ? "Pengumuman Kampus" : "Internal UKM"}
+                      {item.audience === "semua" ? "Pengumuman Kampus" : "Internal BEM"}
                     </Badge>
                     <span className="text-[11px] text-slate-400">
                       {formatDateShort(item.tanggalMulai)}
@@ -148,7 +148,7 @@ export default function BeritaPage() {
                 >
                   {selectedNews.audience === "semua"
                     ? "Pengumuman Kampus"
-                    : "Internal UKM"}
+                    : "Internal BEM"}
                 </Badge>
                 <span>Dipublikasi: {formatDateLong(selectedNews.tanggalMulai)}</span>
               </div>

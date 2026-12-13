@@ -6,8 +6,8 @@ export default function ThemeInit() {
   useEffect(() => {
     try {
       const t =
+        localStorage.getItem("ag-theme") ||
         localStorage.getItem("app-theme") ||
-        localStorage.getItem("lte-theme") ||
         "light";
       const d =
         t === "auto"
@@ -21,7 +21,6 @@ export default function ThemeInit() {
         document.documentElement.classList.remove("dark");
       }
       document.documentElement.setAttribute("data-theme", d);
-      document.documentElement.setAttribute("data-bs-theme", d);
     } catch {
       // Abaikan jika localStorage tidak tersedia
     }

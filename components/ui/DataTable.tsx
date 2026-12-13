@@ -88,7 +88,7 @@ export default function DataTable<T extends Record<string, any>>({
       case "success":
         return "text-emerald-600 hover:text-emerald-700 dark:text-emerald-400";
       default:
-        return "text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300";
+        return "text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300";
     }
   };
 
@@ -102,7 +102,7 @@ export default function DataTable<T extends Record<string, any>>({
 
   return (
     <div
-      className={`w-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl shadow-xs overflow-hidden ${className}`}
+      className={`w-full bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-white/[0.08] rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden ${className}`}
     >
       {/* ─── Desktop Table View (>= md) ────────────────── */}
       <div className="hidden md:block overflow-x-auto">

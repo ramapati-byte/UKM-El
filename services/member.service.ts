@@ -479,8 +479,8 @@ function mapMemberRow(r: BackendMemberRow): MemberEntity {
   return {
     id: String(r.id),
     mahasiswaId: String(r.mahasiswa_id || r.id),
-    ukmId: "ukm-default",
-    ukmNama: r.ukm_nama || "UKM Penyelenggara",
+    ukmId: "bem-el-rahma",
+    ukmNama: r.ukm_nama || "BEM El Rahma",
     nim: r.nim || "-",
     namaLengkap: r.nama_lengkap,
     email: r.email || "-",

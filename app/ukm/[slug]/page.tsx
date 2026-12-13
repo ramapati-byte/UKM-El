@@ -91,13 +91,13 @@ export default function UkmPublicProfilePage({
             aria-hidden="true"
           />
           <h1 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-            UKM Tidak Ditemukan
+            Profil Organisasi Tidak Ditemukan
           </h1>
           <p className="text-slate-500 dark:text-slate-400 mb-6">
             {error || "Halaman yang Anda cari tidak tersedia."}
           </p>
           <Link href="/ukm">
-            <Button>Kembali ke Direktori UKM</Button>
+            <Button>Kembali ke Profil BEM</Button>
           </Link>
         </div>
       </PublicShell>
@@ -257,7 +257,7 @@ export default function UkmPublicProfilePage({
           <Link href="/ukm">
             <Button variant="outline">
               <i className="bi bi-arrow-left mr-2" aria-hidden="true" />
-              Kembali ke Direktori UKM
+              Kembali ke Profil BEM
             </Button>
           </Link>
         </div>

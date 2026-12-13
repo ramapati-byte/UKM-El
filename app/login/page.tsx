@@ -10,6 +10,7 @@ import Card, { CardBody } from "../../components/ui/Card";
 import Input from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
 import Callout from "../../components/ui/Callout";
+import AntigravitySpark from "../../components/ui/AntigravitySpark";
 import {
   getDashboardPathByRole,
   getStoredToken,
@@ -71,7 +72,7 @@ function LoginContent() {
       Swal.fire({
         icon: "success",
         title: "Login Berhasil",
-        text: "Selamat datang kembali!",
+        text: "Selamat datang kembali di Portal BEM El Rahma!",
         timer: 1500,
         showConfirmButton: false,
       });
@@ -117,24 +118,33 @@ function LoginContent() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-center items-center py-12 px-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo-bem.png"
-            alt="Logo BEM El Rahma"
-            className="w-16 h-16 object-contain mx-auto mb-3 rounded"
-          />
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
-            BEM El Rahma
-          </h1>
+    <div className="min-h-screen bg-antigravity-mesh text-slate-900 dark:text-slate-100 flex flex-col justify-center items-center py-12 px-4 relative overflow-hidden">
+      <div className="absolute inset-0 bg-antigravity-grid opacity-50 pointer-events-none" />
+
+      <div className="w-full max-w-md relative z-10 animate-fade-in-up">
+        <div className="text-center mb-7">
+          <Link href="/" className="inline-flex flex-col items-center group">
+            <div className="relative w-16 h-16 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/[0.1] shadow-md flex items-center justify-center p-2.5 mb-3 group-hover:scale-105 transition-transform">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo-bem.png"
+                alt="Logo BEM El Rahma"
+                className="w-full h-full object-contain"
+              />
+              <span className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-xs">
+                <AntigravitySpark size={12} />
+              </span>
+            </div>
+            <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100">
+              BEM El Rahma
+            </h1>
+          </Link>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Masuk sebagai Mahasiswa ke CampusEvent
+            Masuk sebagai Mahasiswa ke Portal Kegiatan BEM
           </p>
         </div>
 
-        <Card>
+        <Card outline outlineColor="gemini">
           <CardBody className="space-y-5">
             {sessionNotice && !error && (
               <Callout variant="warning" title="Sesi Berakhir">
@@ -172,6 +182,7 @@ function LoginContent() {
 
               <Button
                 type="submit"
+                variant="gemini"
                 size="lg"
                 loading={loading}
                 icon="bi-box-arrow-in-right"
@@ -183,7 +194,7 @@ function LoginContent() {
 
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-slate-200 dark:border-slate-800" />
+                <div className="w-full border-t border-slate-200 dark:border-white/[0.08]" />
               </div>
               <div className="relative flex justify-center">
                 <span className="px-3 bg-white dark:bg-slate-900 text-xs font-medium text-slate-400 dark:text-slate-500">
@@ -206,7 +217,7 @@ function LoginContent() {
               Belum punya akun?{" "}
               <Link
                 href="/register"
-                className="text-indigo-600 dark:text-indigo-400 font-semibold hover:text-indigo-500 transition-colors"
+                className="text-blue-600 dark:text-blue-400 font-semibold hover:underline transition-colors"
               >
                 Daftar di sini
               </Link>
@@ -215,12 +226,12 @@ function LoginContent() {
         </Card>
 
         <Callout variant="info" className="mt-5">
-          Penyelenggara atau admin?{" "}
+          Pengurus atau Admin BEM?{" "}
           <Link
             href="/login/admin"
-            className="font-semibold underline underline-offset-2 hover:text-sky-700 dark:hover:text-sky-300"
+            className="font-semibold underline underline-offset-2 hover:text-cyan-700 dark:hover:text-cyan-300"
           >
-            Masuk melalui Portal Admin
+            Masuk melalui Portal Pengurus BEM
           </Link>
         </Callout>
       </div>

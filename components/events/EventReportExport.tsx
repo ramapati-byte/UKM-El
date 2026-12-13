@@ -68,7 +68,7 @@ export default function EventReportExport({
       </head>
       <body>
         <div class="header">
-          <h1>SISTEM PENGELOLAAN UKM — BEM EL RAHMA</h1>
+          <h1>BADAN EKSEKUTIF MAHASISWA — BEM EL RAHMA</h1>
           <h2>LAPORAN PERTANGGUNGJAWABAN KEGIATAN EVENT</h2>
           <p style="font-size: 11px; color: #64748b; margin-top: 4px;">Dicetak pada: ${new Date().toLocaleString("id-ID")}</p>
         </div>
@@ -161,7 +161,7 @@ export default function EventReportExport({
 
         <div class="footer-sign">
           <div class="sign-box">
-            <p>Mengetahui,<br/><b>Ketua UKM / BEM</b></p>
+            <p>Mengetahui,<br/><b>Ketua BEM El Rahma</b></p>
             <div class="sign-line"></div>
             <p style="font-size: 11px; color: #64748b;">(Tanda Tangan & Cap)</p>
           </div>
@@ -188,7 +188,7 @@ export default function EventReportExport({
   const handleExportCSV = () => {
     const rows = [
       ["LAPORAN KEGIATAN EVENT"],
-      ["Sistem Pengelolaan UKM - BEM El Rahma"],
+      ["Badan Eksekutif Mahasiswa - BEM El Rahma"],
       [""],
       ["INFORMASI KEGIATAN"],
       ["ID Event", event.id],

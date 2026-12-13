@@ -268,7 +268,7 @@ export default function ManageEventsPage() {
     },
     {
       key: "penyelenggara",
-      header: "Penyelenggara / UKM",
+      header: "Penyelenggara",
       render: (event) => (
         <div className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
           <i
@@ -278,7 +278,7 @@ export default function ManageEventsPage() {
           <span>
             {event.ukm_penyelenggara ||
               event.nama_penyelenggara ||
-              "BEM / UKM Kampus"}
+              "BEM El Rahma"}
           </span>
         </div>
       ),

@@ -83,7 +83,7 @@ export default function MembersPage() {
   };
 
   const handleDelete = async (id: string, nama: string) => {
-    if (!confirm(`Hapus anggota "${nama}" dari UKM?`)) return;
+    if (!confirm(`Hapus anggota "${nama}" dari BEM El Rahma?`)) return;
     try {
       await memberService.deleteMember(id);
       showToast("Anggota berhasil dihapus.");
@@ -112,7 +112,7 @@ export default function MembersPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `anggota-ukm-${Date.now()}.csv`;
+    a.download = `anggota-bem-elrahma-${Date.now()}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -198,8 +198,8 @@ export default function MembersPage() {
 
   return (
     <AppShell
-      title="Manajemen Anggota"
-      subtitle="Kelola database anggota UKM"
+      title="Manajemen Anggota BEM"
+      subtitle="Kelola database anggota & kader BEM El Rahma"
       breadcrumbs={[
         { label: "Organizer", href: "/organizer/dashboard" },
         { label: "Anggota" },

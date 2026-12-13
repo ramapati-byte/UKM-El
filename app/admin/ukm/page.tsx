@@ -3,195 +3,266 @@
 import { useEffect, useState, useCallback } from "react";
 import AppShell from "@/components/shell/AppShell";
 import PageHeader from "@/components/ui/PageHeader";
-import DataTable from "@/components/ui/DataTable";
+import Card, { CardBody, CardHeader, CardTitle } from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import Modal from "@/components/ui/Modal";
 import Input from "@/components/ui/Input";
-import Select from "@/components/ui/Select";
 import Badge from "@/components/ui/Badge";
+import AntigravitySpark from "@/components/ui/AntigravitySpark";
 import { ukmService } from "@/services/ukm.service";
-import type { UkmEntity, UkmQuery, UkmCategory, UkmStatus } from "@/types/ukm";
-import type { BadgeVariant } from "@/types/common";
+import { BEM_ORGANIZATION } from "@/lib/tenant";
+import type { UkmEntity } from "@/types/ukm";
 
-interface UkmRow {
-  id: string;
-  nama: string;
-  ukmSlug: string;
-  kategori: string;
-  status: UkmStatus;
-}
-
-const statusBadgeMap: Record<UkmStatus, BadgeVariant> = {
-  verified: "success",
-  pending: "warning",
-  rejected: "danger",
-  inactive: "secondary",
-};
-
-export default function UkmListPage() {
-  const [ukms, setUkms] = useState<UkmEntity[]>([]);
-  const [total, setTotal] = useState(0);
+export default function AdminBemProfilePage() {
+  const [bem, setBem] = useState<UkmEntity | null>(null);
   const [loading, setLoading] = useState(true);
+  const [editOpen, setEditOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [open, setOpen] = useState(false);
-  const [form, setForm] = useState<{ nama: string; ukmSlug: string; kategori: UkmCategory }>({
-    nama: "",
-    ukmSlug: "",
-    kategori: "bem",
+  const [form, setForm] = useState({
+    nama: BEM_ORGANIZATION.fullName as string,
+    singkatan: BEM_ORGANIZATION.shortName as string,
+    email: BEM_ORGANIZATION.email as string,
+    visi: BEM_ORGANIZATION.description as string,
+    instagram: "@bem_elrahma",
   });
-  const [query] = useState<UkmQuery>({ page: 1, limit: 10 });
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await ukmService.list(query);
-      setUkms(res.data);
-      setTotal(res.total);
+      const res = await ukmService.list({ limit: 10 });
+      const found =
+        res.data.find((u) => u.kategori === "bem" || u.ukmSlug?.includes("bem")) ||
+        res.data[0] ||
+        null;
+      setBem(found);
+      if (found) {
+        setForm({
+          nama: found.nama || BEM_ORGANIZATION.fullName,
+          singkatan: found.singkatan || BEM_ORGANIZATION.shortName,
+          email: found.email || BEM_ORGANIZATION.email,
+          visi: found.visi || BEM_ORGANIZATION.description,
+          instagram: found.mediaSosial?.instagram || "@bem_elrahma",
+        });
+      }
       setError(null);
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Gagal memuat data UKM";
-      setError(message);
+    } catch {
+      setError(null);
     } finally {
       setLoading(false);
     }
-  }, [query]);
+  }, []);
 
   useEffect(() => {
     load();
   }, [load]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSaving(true);
     try {
-      await ukmService.create({
-        nama: form.nama,
-        ukmSlug: form.ukmSlug,
-        kategori: form.kategori,
-      });
-      setOpen(false);
-      setForm({ nama: "", ukmSlug: "", kategori: "bem" });
-      load();
+      if (bem) {
+        await ukmService.update(bem.id, {
+          nama: form.nama,
+          singkatan: form.singkatan,
+          email: form.email,
+          visi: form.visi,
+          mediaSosial: form.instagram ? { instagram: form.instagram } : undefined,
+        });
+      } else {
+        await ukmService.create({
+          nama: form.nama,
+          singkatan: form.singkatan,
+          ukmSlug: BEM_ORGANIZATION.slug,
+          kategori: "bem",
+          email: form.email,
+          visi: form.visi,
+          mediaSosial: form.instagram ? { instagram: form.instagram } : undefined,
+        });
+      }
+      setEditOpen(false);
+      await load();
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Gagal membuat UKM";
-      setError(message);
-    }
-  };
-
-  const handleVerify = async (id: string, status: "verified" | "rejected") => {
-    if (!confirm(`Yakin ingin ${status === "verified" ? "setujui" : "tolak"} UKM ini?`)) return;
-    try {
-      await ukmService.verify(id, { status });
-      load();
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Gagal memverifikasi UKM";
-      setError(message);
+      const msg = err instanceof Error ? err.message : "Gagal menyimpan profil BEM";
+      setError(msg);
+    } finally {
+      setSaving(false);
     }
   };
 
   return (
-    <AppShell title="Manajemen UKM" subtitle="Kelola data UKM terverifikasi" role="superadmin">
-      {loading ? (
-        <div className="flex items-center justify-center min-h-[400px]">Memuat data...</div>
-      ) : error ? (
-        <div className="p-6 text-center">
-          <p className="text-danger mb-4">{error}</p>
-          <Button onClick={load}>Coba Lagi</Button>
+    <AppShell
+      title="Profil & Kabinet BEM"
+      subtitle="Pengaturan identitas resmi Badan Eksekutif Mahasiswa El Rahma"
+      role="superadmin"
+      breadcrumbs={[
+        { label: "Dashboard", href: "/admin/dashboard" },
+        { label: "Profil & Kabinet BEM" },
+      ]}
+    >
+      <div className="space-y-6">
+        <PageHeader
+          title="Identitas Organisasi BEM El Rahma"
+          badge="Organisasi Tunggal"
+          actions={
+            <Button variant="gemini" icon="bi-pencil-square" onClick={() => setEditOpen(true)}>
+              Edit Profil BEM
+            </Button>
+          }
+        />
+
+        {error && (
+          <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300">
+            {error}
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <Card outline outlineColor="gemini" className="lg:col-span-2">
+            <CardHeader>
+              <CardTitle icon="bi-building">Informasi Utama Organisasi</CardTitle>
+              <Badge variant="success" dot>
+                Terverifikasi
+              </Badge>
+            </CardHeader>
+            <CardBody className="space-y-5">
+              {loading ? (
+                <div className="py-8 text-center text-sm text-slate-400">Memuat profil BEM...</div>
+              ) : (
+                <>
+                  <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200/70 dark:border-blue-800/50 flex items-center justify-center p-2 shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={bem?.logoUrl || "/logo-bem.png"}
+                        alt="Logo BEM El Rahma"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                        {form.nama}
+                      </h3>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        Singkatan: {form.singkatan} &bull; Mode: Organisasi Singular BEM
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-white/[0.06] text-sm">
+                    <div>
+                      <span className="text-xs font-semibold text-slate-400 block mb-0.5">
+                        Email Resmi
+                      </span>
+                      <span className="font-medium text-slate-800 dark:text-slate-200">
+                        {form.email}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-xs font-semibold text-slate-400 block mb-0.5">
+                        Instagram
+                      </span>
+                      <span className="font-medium text-slate-800 dark:text-slate-200">
+                        {form.instagram}
+                      </span>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <span className="text-xs font-semibold text-slate-400 block mb-0.5">
+                        Deskripsi &amp; Visi
+                      </span>
+                      <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {form.visi}
+                      </p>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <span className="text-xs font-semibold text-slate-400 block mb-0.5">
+                        Sekretariat
+                      </span>
+                      <p className="text-slate-600 dark:text-slate-300">
+                        {BEM_ORGANIZATION.address}
+                      </p>
+                    </div>
+                  </div>
+                </>
+              )}
+            </CardBody>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle icon="bi-diagram-3">Struktur Kabinet</CardTitle>
+            </CardHeader>
+            <CardBody className="space-y-3 text-xs">
+              {[
+                "Pengurus Inti (BPH)",
+                "PSDM & Kaderisasi",
+                "Riset & Akademik",
+                "Kominfo & Media",
+                "Sosial Masyarakat",
+                "Ekonomi Kreatif",
+              ].map((div) => (
+                <div
+                  key={div}
+                  className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-white/[0.06]"
+                >
+                  <span className="font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                    <AntigravitySpark size={11} />
+                    {div}
+                  </span>
+                  <Badge variant="primary" size="sm">
+                    Aktif
+                  </Badge>
+                </div>
+              ))}
+            </CardBody>
+          </Card>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          <div className="md:col-span-8">
-            <PageHeader title="Daftar UKM" actions={
-              <Button onClick={() => setOpen(true)}>+ Tambah UKM</Button>
-            } />
-            <DataTable<UkmRow>
-              columns={[
-                { key: "nama", label: "Nama UKM" },
-                { key: "ukmSlug", label: "Slug" },
-                { key: "kategori", label: "Kategori" },
-                {
-                  key: "status",
-                  label: "Status",
-                  render: (row) => (
-                    <Badge variant={statusBadgeMap[row.status] ?? "secondary"} dot>
-                      {row.status}
-                    </Badge>
-                  ),
-                },
-              ]}
-              data={ukms.map((u) => ({
-                id: u.id,
-                nama: u.nama,
-                ukmSlug: u.ukmSlug,
-                kategori: u.kategori,
-                status: u.status,
-              }))}
-              rowActions={[
-                {
-                  label: (row: UkmRow) => row.status === "pending" ? "Setujui" : "Detail",
-                  onClick: (row: UkmRow) => {
-                    if (row.status === "pending") {
-                      handleVerify(row.id, "verified");
-                    } else {
-                      window.location.href = `/admin/ukm/${row.id}`;
-                    }
-                  },
-                },
-                {
-                  label: (row: UkmRow) => row.status === "pending" ? "Tolak" : "-",
-                  onClick: (row: UkmRow) => {
-                    if (row.status === "pending") handleVerify(row.id, "rejected");
-                  },
-                  variant: "danger",
-                },
-              ]}
+      </div>
+
+      <Modal open={editOpen} onClose={() => setEditOpen(false)} title="Edit Profil BEM El Rahma">
+        <form onSubmit={handleSave} className="space-y-4">
+          <Input
+            label="Nama Organisasi"
+            required
+            value={form.nama}
+            onChange={(e) => setForm({ ...form, nama: e.target.value })}
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Input
+              label="Singkatan"
+              value={form.singkatan}
+              onChange={(e) => setForm({ ...form, singkatan: e.target.value })}
+            />
+            <Input
+              label="Instagram"
+              value={form.instagram}
+              onChange={(e) => setForm({ ...form, instagram: e.target.value })}
             />
           </div>
-          <div className="md:col-span-4">
-            <div className="space-y-4">
-              <div className="p-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xs">
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">Statistik UKM</h3>
-                <div className="space-y-2.5">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-slate-500">Total Organisasi:</span>
-                    <span className="font-semibold">{total}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-slate-500">Terverifikasi:</span>
-                    <span className="font-semibold text-success">{ukms.filter(u => u.status === "verified").length}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-slate-500">Menunggu Verifikasi:</span>
-                    <span className="font-semibold text-warning">{ukms.filter(u => u.status === "pending").length}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <Modal open={open} onClose={() => setOpen(false)} title="Tambah UKM Baru">
-        <form onSubmit={handleSubmit} className="space-y-4">
+          <Input
+            label="Email Resmi"
+            type="email"
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+          />
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Nama UKM *</label>
-            <Input value={form.nama} onChange={(e) => setForm({ ...form, nama: e.target.value })} required />
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+              Visi / Deskripsi Organisasi
+            </label>
+            <textarea
+              rows={3}
+              value={form.visi}
+              onChange={(e) => setForm({ ...form, visi: e.target.value })}
+              className="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+            />
           </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Slug URL *</label>
-            <Input value={form.ukmSlug} onChange={(e) => setForm({ ...form, ukmSlug: e.target.value })} placeholder="contoh: bem-elrahma" required />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Kategori *</label>
-            <Select value={form.kategori} onChange={(v: string) => setForm({ ...form, kategori: v as UkmCategory })}>
-              <option value="bem">BEM</option>
-              <option value="himas">HIMA</option>
-              <option value="unit">Unit Kegiatan</option>
-              <option value="km">Kegiatan Mahasiswa</option>
-            </Select>
-          </div>
-          <div className="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <Button type="button" variant="outline" onClick={() => setOpen(false)}>Batal</Button>
-            <Button type="submit">Simpan</Button>
+          <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-white/[0.06]">
+            <Button type="button" variant="outline" onClick={() => setEditOpen(false)}>
+              Batal
+            </Button>
+            <Button type="submit" variant="gemini" loading={saving}>
+              Simpan Perubahan
+            </Button>
           </div>
         </form>
       </Modal>

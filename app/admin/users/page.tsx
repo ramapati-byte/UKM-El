@@ -47,8 +47,8 @@ interface UserData {
 type ApiErr = { response?: { data?: { message?: string } } };
 
 const ROLE_OPTIONS = [
-  { value: "penyelenggara", label: "Penyelenggara (UKM / Organisasi)" },
-  { value: "superadmin", label: "Superadmin (Pengelola Sistem)" },
+  { value: "penyelenggara", label: "Pengurus BEM (Penyelenggara)" },
+  { value: "superadmin", label: "Admin Pusat BEM (Superadmin)" },
 ];
 
 const GENDER_OPTIONS = [
@@ -326,7 +326,7 @@ export default function ManageUsersPage() {
     },
     {
       key: "ukm",
-      header: "Organisasi / UKM",
+      header: "Organisasi / Divisi",
       render: (u) => (
         <div className="flex items-center gap-2">
           <i
@@ -334,7 +334,7 @@ export default function ManageUsersPage() {
             aria-hidden="true"
           />
           <span className="font-medium text-slate-700 dark:text-slate-300">
-            {u.ukm || "Superadmin Team"}
+            {u.ukm || (u.role === "superadmin" ? "Admin Pusat BEM" : "BEM El Rahma")}
           </span>
         </div>
       ),
@@ -431,8 +431,8 @@ export default function ManageUsersPage() {
   return (
     <DashboardLayout
       user={user}
-      title="Manajemen User"
-      subtitle="Kelola akun Penyelenggara Event (UKM) dan Superadmin."
+      title="Manajemen Pengurus & Akun"
+      subtitle="Kelola akun Pengurus BEM El Rahma dan Admin Pusat."
       links={[]}
       onLogout={handleLogout}
     >
@@ -571,7 +571,7 @@ export default function ManageUsersPage() {
               options={ROLE_OPTIONS}
             />
             <Select
-              label="UKM / Organisasi"
+              label="Organisasi / Kabinet"
               name="ukm_id"
               value={formData.ukm_id}
               disabled={formData.role !== "penyelenggara"}
@@ -580,7 +580,7 @@ export default function ManageUsersPage() {
                 setFormData((prev) => ({
                   ...prev,
                   ukm_id: val,
-                  ukm: selected?.nama ?? "",
+                  ukm: selected?.nama ?? "BEM El Rahma",
                 }));
               }}
               options={[
@@ -588,8 +588,8 @@ export default function ManageUsersPage() {
                   value: "",
                   label:
                     formData.role !== "penyelenggara"
-                      ? "Hanya untuk peran Penyelenggara"
-                      : "-- Pilih UKM --",
+                      ? "Hanya untuk Pengurus BEM"
+                      : "BEM El Rahma (Default)",
                 },
                 ...ukms.map((item) => ({
                   value: String(item.id),

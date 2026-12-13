@@ -1,5 +1,4 @@
-// lib/env.ts — Konfigurasi environment & feature flag
-// Tidak mengubah lib/axios.ts; fungsi di sini menjadi sumber kebenaran baru.
+// lib/env.ts — Konfigurasi environment & feature flag (BEM El Rahma Singular)
 
 /** URL dasar API backend (untuk request axios) */
 export function getApiBaseUrl(): string {
@@ -27,7 +26,7 @@ export function isMockEnabled(): boolean {
   return false;
 }
 
-/** Apakah modul event baru diaktifkan */
+/** Apakah modul event aktif */
 export function isEventModuleEnabled(): boolean {
   if (
     typeof process !== "undefined" &&
@@ -35,27 +34,15 @@ export function isEventModuleEnabled(): boolean {
   ) {
     return process.env.NEXT_PUBLIC_ENABLE_EVENT_MODULE === "true";
   }
-  return true; // default aktif
+  return true;
 }
 
-/** Apakah multi-tenant diaktifkan */
+/** Mode organisasi singular (BEM El Rahma) — multi-tenant dinonaktifkan */
 export function isMultiTenantEnabled(): boolean {
-  if (
-    typeof process !== "undefined" &&
-    process.env.NEXT_PUBLIC_ENABLE_MULTI_TENANT
-  ) {
-    return process.env.NEXT_PUBLIC_ENABLE_MULTI_TENANT === "true";
-  }
-  return false; // default nonaktif
+  return false;
 }
 
-/** Apakah mode migrasi legacy read-only diaktifkan */
+/** Mode legacy read-only dinonaktifkan pada sistem BEM singular */
 export function isLegacyModeEnabled(): boolean {
-  if (
-    typeof process !== "undefined" &&
-    process.env.NEXT_PUBLIC_ENABLE_LEGACY_MODE
-  ) {
-    return process.env.NEXT_PUBLIC_ENABLE_LEGACY_MODE === "true";
-  }
-  return false; // default nonaktif
+  return false;
 }

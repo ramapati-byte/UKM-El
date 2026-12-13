@@ -131,7 +131,7 @@ export default function CertificateCommitteeSection({
       const sigY = isLandscape ? 670 : 850;
       ctx.fillStyle = "#cbd5e1";
       ctx.font = "bold 16px sans-serif";
-      ctx.fillText("Ketua BEM / UKM", canvas.width * 0.28, sigY);
+      ctx.fillText("Ketua BEM El Rahma", canvas.width * 0.28, sigY);
       ctx.fillText("Ketua Pelaksana Event", canvas.width * 0.72, sigY);
 
       ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";

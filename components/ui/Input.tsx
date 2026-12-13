@@ -57,8 +57,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               icon ? "pl-10" : ""
             } ${
               error
-                ? "border-red-400 focus:border-red-500 focus:ring-red-500/20"
-                : "border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-indigo-500/20"
+                ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/20"
+                : "border-slate-200 dark:border-slate-700/80 focus:border-blue-500 focus:ring-blue-500/20"
             } ${className}`}
             {...props}
           />

@@ -96,7 +96,7 @@ export default function EventDetailDrawer({
                 ID Event #{event.id}
               </p>
               <p className="text-slate-500 dark:text-slate-400">
-                Agenda tersinkronisasi lintas kalender UKM
+                Agenda tersinkronisasi di kalender BEM El Rahma
               </p>
             </div>
           </div>

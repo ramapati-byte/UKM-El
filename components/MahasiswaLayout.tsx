@@ -78,7 +78,7 @@ export default function MahasiswaLayout({ children }: { children: React.ReactNod
         ]
       : []),
     {
-      section: "KEANGGOTAAN",
+      section: "KEANGGOTAAN BEM",
       items: [
         { href: "/mahasiswa/kartu-anggota", icon: "bi-credit-card-2-front", label: "Kartu Anggota" },
       ],
@@ -98,7 +98,7 @@ export default function MahasiswaLayout({ children }: { children: React.ReactNod
       role="mahasiswa"
       navSections={sections}
       title={resolveTitle(pathname)}
-      subtitle="Sistem Informasi Event Kampus"
+      subtitle="Portal Kegiatan Mahasiswa BEM El Rahma"
     >
       {children}
     </AppShell>

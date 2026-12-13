@@ -1,4 +1,7 @@
-// components/ui/index.ts — Barrel export untuk seluruh komponen UI Modern SaaS
+// components/ui/index.ts — Barrel export komponen Antigravity Design System
+
+export { default as AntigravitySpark } from "./AntigravitySpark";
+export * from "./AntigravitySpark";
 
 export { default as Button } from "./Button";
 export * from "./Button";

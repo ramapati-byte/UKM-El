@@ -7,81 +7,99 @@
 /* Safelist dynamic classes used in AppShell for sidebar offset */
 @source inline("lg:ml-20 lg:ml-68");
 
-/* Varian dark mode modern (mendukung class .dark dan atribut data-theme) */
-@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *, [data-bs-theme="dark"], [data-bs-theme="dark"] *));
+/* Variant dark mode via class .dark atau [data-theme="dark"] */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 :root {
   --background: #f8fafc;
-  --foreground: #0f172a;
+  --foreground: #0b1120;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --border-subtle: rgba(148, 163, 184, 0.24);
 
-  /* Brand Palette (Modern Indigo) */
-  --brand-50: #eef2ff;
-  --brand-100: #e0e7ff;
-  --brand-500: #6366f1;
-  --brand-600: #4f46e5;
-  --brand-700: #4338ca;
-
-  /* Sunrise & RedSun Palette */
-  --sunrise-coral: #ff5c5c;
-  --sunrise-amber: #f59e0b;
-  --sunrise-rose: #f43f5e;
+  /* Gemini × Antigravity Prismatic Tokens */
+  --ag-cobalt: #2563eb;
+  --ag-indigo: #4f46e5;
+  --ag-violet: #7c3aed;
+  --ag-cyan: #06b6d4;
+  --ag-amber: #f59e0b;
+  --ag-coral: #f97316;
 }
 
-.dark, [data-theme="dark"], [data-bs-theme="dark"] {
-  --background: #090d16;
+.dark,
+[data-theme="dark"] {
+  --background: #060a13;
   --foreground: #f1f5f9;
+  --surface: #0d1424;
+  --surface-muted: #141d31;
+  --border-subtle: rgba(148, 163, 184, 0.14);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  transition: background-color 0.25s ease-in-out, color 0.25s ease-in-out;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ─── Sunrise Lightmode & Tactile UI Utility Classes ───────────────────────── */
+/* ─── Google Antigravity × Gemini Surface & Motion Utilities ───────────────── */
 @layer utilities {
-  /* Ambient Background Meshes */
+  /* Luminous Ambient Mesh for App Workspace */
+  .bg-antigravity-mesh,
   .bg-sunrise-mesh {
-    background: 
-      radial-gradient(at 0% 0%, rgba(254, 243, 199, 0.45) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(254, 205, 211, 0.4) 0px, transparent 50%),
-      radial-gradient(at 50% 100%, rgba(238, 242, 255, 0.7) 0px, transparent 50%);
+    background-color: #f8fafc;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 52%),
+      radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.07) 0px, transparent 48%),
+      radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.06) 0px, transparent 55%);
   }
 
+  .dark .bg-antigravity-mesh,
   .dark .bg-sunrise-mesh,
+  [data-theme="dark"] .bg-antigravity-mesh,
   [data-theme="dark"] .bg-sunrise-mesh {
-    background:
-      radial-gradient(at 0% 0%, rgba(30, 27, 75, 0.4) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(76, 29, 149, 0.3) 0px, transparent 50%),
-      radial-gradient(at 50% 100%, rgba(15, 23, 42, 0.8) 0px, transparent 50%);
+    background-color: #060a13;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.16) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.14) 0px, transparent 48%),
+      radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.08) 0px, transparent 55%);
   }
 
-  /* Full Screen Sunrise Hero Background */
-  .bg-sunrise-full-hero {
-    background: 
-      radial-gradient(circle at 85% 15%, rgba(254, 215, 170, 0.45) 0%, transparent 40%),
-      radial-gradient(circle at 15% 25%, rgba(254, 205, 211, 0.35) 0%, transparent 45%),
-      radial-gradient(circle at 50% 80%, rgba(224, 231, 255, 0.45) 0%, transparent 50%),
-      linear-gradient(180deg, #ffffff 0%, #fffbf5 35%, #fff7ed 70%, #f8fafc 100%);
+  /* Subtle Architectural Grid Pattern */
+  .bg-antigravity-grid {
+    background-size: 32px 32px;
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
   }
 
-  .dark .bg-sunrise-full-hero,
-  [data-theme="dark"] .bg-sunrise-full-hero {
-    background: 
-      radial-gradient(circle at 85% 15%, rgba(120, 53, 15, 0.25) 0%, transparent 40%),
-      radial-gradient(circle at 15% 25%, rgba(159, 18, 57, 0.2) 0%, transparent 45%),
-      linear-gradient(180deg, #090d16 0%, #0f172a 40%, #111827 75%, #090d16 100%);
+  .dark .bg-antigravity-grid,
+  [data-theme="dark"] .bg-antigravity-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  }
+
+  /* Gemini Signature Text & Accent Gradient */
+  .text-gemini-gradient {
+    background: linear-gradient(120deg, #2563eb 0%, #4f46e5 45%, #7c3aed 78%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-gemini-gradient {
+    background: linear-gradient(125deg, #2563eb 0%, #4f46e5 52%, #7c3aed 100%);
   }
 
   /* Performance: Lazy off-screen content rendering */
@@ -90,49 +108,52 @@ body {
     contain-intrinsic-size: 0 400px;
   }
 
-  /* Frosted Glassmorphism */
+  /* Frosted Glass Surfaces */
   .glass-header {
-    background-color: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background-color: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
   }
 
   .dark .glass-header,
   [data-theme="dark"] .glass-header {
-    background-color: rgba(15, 23, 42, 0.85);
+    background-color: rgba(11, 17, 32, 0.78);
   }
 
   .glass-card {
-    background-color: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
 
   .dark .glass-card,
   [data-theme="dark"] .glass-card {
-    background-color: rgba(17, 24, 39, 0.88);
+    background-color: rgba(13, 20, 36, 0.86);
   }
 
-  /* Tactile Hover Lift (The "Sunrise" Card Elevation) */
+  /* Precision Lift Card Hover */
+  .card-hover-antigravity,
   .card-hover-sunrise {
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.26s ease;
   }
+
+  .card-hover-antigravity:hover,
   .card-hover-sunrise:hover {
-    transform: translateY(-4px);
-    box-shadow: 
-      0 14px 28px -10px rgba(79, 70, 229, 0.12),
-      0 6px 14px -4px rgba(244, 63, 94, 0.08);
+    transform: translateY(-3px);
+    box-shadow:
+      0 18px 36px -14px rgba(37, 99, 235, 0.14),
+      0 6px 16px -6px rgba(124, 58, 237, 0.09);
   }
 
-  .dark .card-hover-sunrise:hover {
-    box-shadow: 
-      0 14px 28px -10px rgba(0, 0, 0, 0.5),
-      0 0 16px rgba(99, 102, 241, 0.15);
-  }
-
-  /* Sunrise Glowing Accent Rings */
-  .glow-sunrise {
-    box-shadow: 0 0 20px -3px rgba(244, 63, 94, 0.35);
+  .dark .card-hover-antigravity:hover,
+  .dark .card-hover-sunrise:hover,
+  [data-theme="dark"] .card-hover-antigravity:hover,
+  [data-theme="dark"] .card-hover-sunrise:hover {
+    box-shadow:
+      0 20px 40px -14px rgba(0, 0, 0, 0.65),
+      0 0 24px -6px rgba(79, 70, 229, 0.22);
   }
 
   /* Custom Clean Scrollbar */
@@ -152,19 +173,19 @@ body {
     background: transparent;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
+    background: rgba(148, 163, 184, 0.45);
     border-radius: 9999px;
   }
   .dark .custom-scrollbar::-webkit-scrollbar-thumb,
   [data-theme="dark"] .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #334155;
+    background: rgba(71, 85, 105, 0.6);
   }
 
   /* Keyframe Animations */
   @keyframes fadeInUp {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(12px);
     }
     to {
       opacity: 1;
@@ -181,26 +202,26 @@ body {
     }
   }
 
-  @keyframes sunrisePulse {
+  @keyframes sparkPulse {
     0%, 100% {
       opacity: 1;
-      transform: scale(1);
+      transform: scale(1) rotate(0deg);
     }
     50% {
-      opacity: 0.8;
-      transform: scale(1.05);
+      opacity: 0.78;
+      transform: scale(1.06) rotate(8deg);
     }
   }
 
   .animate-fade-in-up {
-    animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .animate-float-slow {
-    animation: floatSlow 4s ease-in-out infinite;
+    animation: floatSlow 4.5s ease-in-out infinite;
   }
 
-  .animate-sunrise-pulse {
-    animation: sunrisePulse 2.5s ease-in-out infinite;
+  .animate-spark-pulse {
+    animation: sparkPulse 3s ease-in-out infinite;
   }
 }

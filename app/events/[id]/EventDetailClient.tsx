@@ -114,7 +114,7 @@ export default function EventDetailClient() {
           <EmptyState
             icon="bi-shield-lock"
             title="Event Tidak Ditemukan atau Bersifat Internal"
-            message="Kegiatan yang Anda cari mungkin belum disetujui, bersifat privat internal UKM, atau tautan yang Anda tuju sudah tidak berlaku."
+            message="Kegiatan yang Anda cari mungkin belum disetujui, bersifat privat internal BEM, atau tautan yang Anda tuju sudah tidak berlaku."
             action={
               <Link href="/events">
                 <Button variant="primary" icon="bi-arrow-left">

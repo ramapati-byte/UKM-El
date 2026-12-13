@@ -1,18 +1,10 @@
-// components/org/OrgContext.tsx — Konteks UKM aktif
+// components/org/OrgContext.tsx — Konteks Organisasi Singular: BEM El Rahma
 
 "use client";
 
-import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import type { UkmEntity } from "../../types/ukm";
-import {
-  getActiveUkId,
-  setActiveUkId,
-  getActiveUkSlug,
-  setActiveUkSlug,
-  clearActiveUk,
-} from "../../lib/tenant";
-
-const emptySubscribe = () => () => {};
+import { BEM_ORGANIZATION } from "../../lib/tenant";
 
 export interface OrgContextType {
   ukmId: string | null;
@@ -23,46 +15,34 @@ export interface OrgContextType {
   isMultiTenant: boolean;
 }
 
+const DEFAULT_BEM_ENTITY: UkmEntity = {
+  id: BEM_ORGANIZATION.id,
+  ukmSlug: BEM_ORGANIZATION.slug,
+  nama: BEM_ORGANIZATION.name,
+  singkatan: BEM_ORGANIZATION.shortName,
+  visi: BEM_ORGANIZATION.description,
+  kategori: "bem",
+  status: "verified",
+  email: BEM_ORGANIZATION.email,
+  alamat: BEM_ORGANIZATION.address,
+  createdAt: "2024-01-01T00:00:00Z",
+  updatedAt: "2024-01-01T00:00:00Z",
+};
+
 const OrgContext = createContext<OrgContextType | undefined>(undefined);
 
 export function OrgProvider({ children }: { children: ReactNode }) {
-  const loaded = useSyncExternalStore(emptySubscribe, () => true, () => false);
-  const [ukmId, setUkmId] = useState<string | null>(() => {
-    if (typeof window !== "undefined") return getActiveUkId();
-    return null;
-  });
-  const [ukmSlug, setUkmSlug] = useState<string | null>(() => {
-    if (typeof window !== "undefined") return getActiveUkSlug();
-    return null;
-  });
-  const [ukmData, setUkmData] = useState<UkmEntity | null>(null);
-
-  const setUk = (id: string, slug: string, data?: UkmEntity) => {
-    setActiveUkId(id);
-    setActiveUkSlug(slug);
-    setUkmId(id);
-    setUkmSlug(slug);
-    if (data) setUkmData(data);
-  };
-
-  const clearUk = () => {
-    clearActiveUk();
-    setUkmId(null);
-    setUkmSlug(null);
-    setUkmData(null);
-  };
-
-  // Render context dengan nilai null saat SSR (sebelum hydration),
-  // agar children tidak crash walau loaded = false
   return (
-    <OrgContext.Provider value={{
-      ukmId: loaded ? ukmId : null,
-      ukmSlug: loaded ? ukmSlug : null,
-      ukmData: loaded ? ukmData : null,
-      setUk,
-      clearUk,
-      isMultiTenant: true,
-    }}>
+    <OrgContext.Provider
+      value={{
+        ukmId: BEM_ORGANIZATION.id,
+        ukmSlug: BEM_ORGANIZATION.slug,
+        ukmData: DEFAULT_BEM_ENTITY,
+        setUk: () => {},
+        clearUk: () => {},
+        isMultiTenant: false,
+      }}
+    >
       {children}
     </OrgContext.Provider>
   );

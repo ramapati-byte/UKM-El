@@ -1,4 +1,4 @@
-// components/events/EventCalendarToolbar.tsx — Toolbar kontrol kalender (bulan, minggu, filter UKM)
+// components/events/EventCalendarToolbar.tsx — Toolbar kontrol kalender BEM El Rahma
 
 "use client";
 
@@ -21,13 +21,6 @@ interface EventCalendarToolbarProps {
   onStatusChange: (status: string) => void;
 }
 
-const UKM_OPTIONS = [
-  { value: "", label: "Semua UKM" },
-  { value: "ukm-bem", label: "BEM El Rahma" },
-  { value: "ukm-robotik", label: "UKM Robotik & Otomasi" },
-  { value: "ukm-tari", label: "UKM Seni Tradisional" },
-];
-
 const STATUS_OPTIONS = [
   { value: "", label: "Semua Status" },
   { value: "approved", label: "Disetujui" },
@@ -42,13 +35,11 @@ export default function EventCalendarToolbar({
   onNext,
   onPrev,
   onToday,
-  selectedUkm,
-  onUkmChange,
   selectedStatus,
   onStatusChange,
 }: EventCalendarToolbarProps) {
   return (
-    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs">
+    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 p-4 bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-white/[0.08] rounded-2xl shadow-2xs">
       {/* Sisi Kiri: Navigasi & Judul Bulan */}
       <div className="flex flex-wrap items-center gap-2 sm:gap-3">
         <Button
@@ -82,16 +73,15 @@ export default function EventCalendarToolbar({
         </h2>
       </div>
 
-      {/* Sisi Kanan: Switcher Mode, Filter, & Tombol Buat */}
+      {/* Sisi Kanan: Switcher Mode, Filter Status, & Tombol Buat */}
       <div className="flex flex-wrap items-center gap-2.5">
-        {/* Toggle Bulan / Minggu */}
-        <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-50 dark:bg-slate-800">
+        <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-50 dark:bg-slate-800">
           <button
             type="button"
             onClick={() => onViewModeChange("month")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
               viewMode === "month"
-                ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs"
+                ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
@@ -101,9 +91,9 @@ export default function EventCalendarToolbar({
           <button
             type="button"
             onClick={() => onViewModeChange("week")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
               viewMode === "week"
-                ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs"
+                ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
@@ -112,24 +102,11 @@ export default function EventCalendarToolbar({
           </button>
         </div>
 
-        {/* Filter UKM */}
-        <select
-          value={selectedUkm}
-          onChange={(e) => onUkmChange(e.target.value)}
-          className="text-xs font-medium px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
-        >
-          {UKM_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
-
         {/* Filter Status */}
         <select
           value={selectedStatus}
           onChange={(e) => onStatusChange(e.target.value)}
-          className="text-xs font-medium px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
+          className="text-xs font-medium px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer"
         >
           {STATUS_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -141,7 +118,7 @@ export default function EventCalendarToolbar({
         {/* Tombol Buat Event Baru */}
         <Link href="/organizer/create-event">
           <Button
-            variant="primary"
+            variant="gemini"
             size="sm"
             icon="bi-plus-lg"
             className="font-bold shadow-xs"

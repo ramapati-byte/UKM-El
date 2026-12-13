@@ -1,4 +1,4 @@
-// components/members/MemberHistoryTimeline.tsx — Riwayat keanggotaan lintas UKM
+// components/members/MemberHistoryTimeline.tsx — Riwayat kepengurusan & keanggotaan BEM
 
 import type { MemberHistoryItem } from "../../types/member";
 import MemberStatusBadge from "./MemberStatusBadge";
@@ -23,7 +23,7 @@ export default function MemberHistoryTimeline({ history }: Props) {
   if (history.length === 0) {
     return (
       <p className="text-sm text-slate-500 dark:text-slate-400 py-4 text-center">
-        Belum ada riwayat keanggotaan di UKM lain.
+        Belum ada riwayat periode keanggotaan sebelumnya.
       </p>
     );
   }

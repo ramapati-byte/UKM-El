@@ -62,7 +62,7 @@ export default function ConflictCallout({
                   aria-hidden="true"
                 />
                 <span>
-                  {c.type === "room" ? "Bentrok Ruangan" : "Bentrok Jadwal UKM"}
+                  {c.type === "room" ? "Bentrok Ruangan" : "Bentrok Jadwal BEM"}
                 </span>
                 <span className="text-[11px] font-normal text-amber-700 dark:text-amber-300">
                   • {c.event_title}

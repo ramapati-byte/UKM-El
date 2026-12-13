@@ -1,8 +1,9 @@
-// components/ui/PageHeader.tsx — Modern Page Hero Header with Sunrise Accent
+// components/ui/PageHeader.tsx — Antigravity Precision Page Header
 
 import React from "react";
 import Link from "next/link";
 import type { BreadcrumbItem } from "../shell/AppShell";
+import AntigravitySpark from "./AntigravitySpark";
 
 export interface PageHeaderProps {
   title: string;
@@ -32,7 +33,7 @@ export default function PageHeader({
               <li>
                 <Link
                   href="/"
-                  className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                  className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   <i className="bi bi-house-door" aria-hidden="true" />
                 </Link>
@@ -43,7 +44,7 @@ export default function PageHeader({
                   {b.href ? (
                     <Link
                       href={b.href}
-                      className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                      className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                     >
                       {b.label}
                     </Link>
@@ -63,8 +64,8 @@ export default function PageHeader({
             {title}
           </h1>
           {badge && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-amber-500/15 via-rose-500/15 to-indigo-500/15 text-rose-700 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/60 shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-blue-50 via-indigo-50 to-violet-50 text-indigo-700 dark:from-blue-950/60 dark:to-violet-950/60 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 shadow-2xs">
+              <AntigravitySpark size={12} />
               {badge}
             </span>
           )}

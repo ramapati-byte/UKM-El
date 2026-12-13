@@ -1,7 +1,6 @@
-// lib/mock-api.ts — Adapter axios berbasis data dummy (tanpa database)
+// lib/mock-api.ts — Adapter axios berbasis data dummy BEM El Rahma (tanpa database)
 
 import type { AxiosAdapter, AxiosRequestConfig } from "axios";
-import { getActiveUkId, getActiveUkOrDefault, isMultiTenantEnabled, getUkById } from "./tenant";
 
 type Row = Record<string, unknown>;
 type Method = "get" | "post" | "put" | "patch" | "delete";
@@ -15,17 +14,6 @@ const ok = (data: unknown, status = 200): MockResult => ({ data, status });
 
 const T = "2026-11-03T09:00:00";
 const tomorrow = "2026-11-10T08:30:00";
-
-// Helper untuk filter data berdasarkan UKM dari header request
-const getUkFromConfig = (config: AxiosRequestConfig): string | null => {
-  try {
-    if (!config.headers) return null;
-    const ukHeader = config.headers["x-ukm-id"] || config.headers["X-UKM-ID"];
-    return (ukHeader as string) || null;
-  } catch {
-    return null;
-  }
-};
 
 // ─── Data master dummy ───────────────────────────────────
 
@@ -78,8 +66,8 @@ const EVENTS: Row[] = [
     maksimal_peserta: 35,
     is_kuesioner_active: 0,
     is_diskusi_active: 1,
-    nama_penyelenggara: "UKM Robotik & Otomasi",
-    ukm_penyelenggara: "UKM Robotik & Otomasi",
+    nama_penyelenggara: "BEM El Rahma (Divisi Riset)",
+    ukm_penyelenggara: "BEM El Rahma",
     jumlah_pendaftar: 30,
     jumlah_hadir: 0,
     total_registrants: 30,
@@ -105,8 +93,8 @@ const EVENTS: Row[] = [
     maksimal_peserta: 120,
     is_kuesioner_active: 0,
     is_diskusi_active: 1,
-    nama_penyelenggara: "UKM Seni Tradisional",
-    ukm_penyelenggara: "UKM Seni Tradisional",
+    nama_penyelenggara: "BEM El Rahma (Divisi Seni & Budaya)",
+    ukm_penyelenggara: "BEM El Rahma",
     jumlah_pendaftar: 95,
     jumlah_hadir: 0,
     total_registrants: 95,
@@ -186,8 +174,8 @@ const EVENTS: Row[] = [
     maksimal_peserta: 20,
     is_kuesioner_active: 1,
     is_diskusi_active: 1,
-    nama_penyelenggara: "UKM Robotik & Otomasi",
-    ukm_penyelenggara: "UKM Robotik & Otomasi",
+    nama_penyelenggara: "BEM El Rahma (Divisi Riset)",
+    ukm_penyelenggara: "BEM El Rahma",
     jumlah_pendaftar: 16,
     jumlah_hadir: 15,
     total_registrants: 16,
@@ -232,10 +220,10 @@ const STUDENTS: Row[] = [
 ];
 
 const USERS: Row[] = [
-  { id: 1, nama_lengkap: "Super Admin", email: "superadmin@elrahma.ac.id", no_whatsapp: "081200000001", jenis_kelamin: "Laki-laki", role: "superadmin", status: "active", ukm: "", jenis: "admin" },
-  { id: 2, nama_lengkap: "BEM El Rahma", email: "bem@elrahma.ac.id", no_whatsapp: "081200000002", jenis_kelamin: "Laki-laki", role: "penyelenggara", status: "active", ukm: "BEM El Rahma" },
-  { id: 3, nama_lengkap: "UKM Robotik & Otomasi", email: "robotik@elrahma.ac.id", no_whatsapp: "081200000003", jenis_kelamin: "Laki-laki", role: "penyelenggara", status: "active", ukm: "UKM Robotik" },
-  { id: 4, nama_lengkap: "UKM Seni Tradisional", email: "seni@elrahma.ac.id", no_whatsapp: "081200000004", jenis_kelamin: "Perempuan", role: "penyelenggara", status: "active", ukm: "UKM Seni" },
+  { id: 1, nama_lengkap: "Admin Pusat BEM", email: "superadmin@elrahma.ac.id", no_whatsapp: "081200000001", jenis_kelamin: "Laki-laki", role: "superadmin", status: "active", ukm: "BEM El Rahma", jenis: "admin" },
+  { id: 2, nama_lengkap: "Pengurus Inti BEM", email: "bem@elrahma.ac.id", no_whatsapp: "081200000002", jenis_kelamin: "Laki-laki", role: "penyelenggara", status: "active", ukm: "BEM El Rahma" },
+  { id: 3, nama_lengkap: "Divisi Riset & Akademik BEM", email: "riset@elrahma.ac.id", no_whatsapp: "081200000003", jenis_kelamin: "Laki-laki", role: "penyelenggara", status: "active", ukm: "BEM El Rahma" },
+  { id: 4, nama_lengkap: "Divisi Kominfo BEM", email: "kominfo@elrahma.ac.id", no_whatsapp: "081200000004", jenis_kelamin: "Perempuan", role: "penyelenggara", status: "active", ukm: "BEM El Rahma" },
 ];
 
 const COMMITTEES: Row[] = [
@@ -301,7 +289,7 @@ const MATERIALS: Row[] = [
 const MESSAGES: Row[] = [
   { id: 1, workshop_id: 1, user_id: 2, user_type: "admin", message: "Selamat datang di forum diskusi Seminar Kepemimpinan!", nama_pengirim: "BEM El Rahma", created_at: "2026-10-30T09:00:00" },
   { id: 2, workshop_id: 1, user_id: 1, user_type: "mahasiswa", message: "Terima kasih, materi pembuka sangat menarik.", nama_pengirim: "Ahmad Fauzi", created_at: "2026-10-30T09:10:00" },
-  { id: 3, workshop_id: 2, user_id: 2, user_type: "admin", message: "Silakan tanyakan kendala instalasi Arduino di sini.", nama_pengirim: "UKM Robotik", created_at: "2026-10-31T13:00:00" },
+  { id: 3, workshop_id: 2, user_id: 2, user_type: "admin", message: "Silakan tanyakan kendala instalasi Arduino di sini.", nama_pengirim: "Divisi Riset BEM", created_at: "2026-10-31T13:00:00" },
 ];
 
 const ADDONS: Row[] = [

@@ -72,8 +72,8 @@ interface BackendPendaftarItem {
 function mapWorkshopToEntity(w: BackendWorkshop): EventEntity {
   return {
     id: w.id,
-    ukm_id: w.ukm_penyelenggara || "ukm-default",
-    ukm_name: w.ukm_penyelenggara || "UKM Penyelenggara",
+    ukm_id: w.ukm_penyelenggara || "bem-el-rahma",
+    ukm_name: w.ukm_penyelenggara || "BEM El Rahma",
     title: w.judul,
     slug: w.judul ? w.judul.toLowerCase().replace(/[^a-z0-9]+/g, "-") : `event-${w.id}`,
     description: w.deskripsi || "",
@@ -271,8 +271,8 @@ export class EventRealService implements EventService {
           ends_at: w.jam_selesai || null,
           room_id: null,
           room_name: w.lokasi,
-          ukm_id: w.ukm_penyelenggara || "ukm-default",
-          ukm_name: w.ukm_penyelenggara || "UKM Penyelenggara",
+          ukm_id: w.ukm_penyelenggara || "bem-el-rahma",
+          ukm_name: w.ukm_penyelenggara || "BEM El Rahma",
           status: (w.status as EventStatus) || "draft",
           color_token: color,
         };

@@ -8,6 +8,7 @@ import Card, { CardBody } from "../../../components/ui/Card";
 import Input from "../../../components/ui/Input";
 import Button from "../../../components/ui/Button";
 import Callout from "../../../components/ui/Callout";
+import AntigravitySpark from "../../../components/ui/AntigravitySpark";
 import {
   getDashboardPathByRole,
   getStoredToken,
@@ -61,7 +62,7 @@ export default function AdminLoginPage() {
       const res = await api.post("/auth/login", {
         identifier: formData.identifier,
         password: formData.password,
-        type: "user", // backend expects type 'user' for penyelenggara/superadmin
+        type: "user",
       });
       setSession(res.data.token, res.data.user);
 
@@ -81,24 +82,33 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-center items-center py-12 px-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo-bem.png"
-            alt="Logo BEM El Rahma"
-            className="w-16 h-16 object-contain mx-auto mb-3 rounded"
-          />
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
-            Portal Admin
-          </h1>
+    <div className="min-h-screen bg-antigravity-mesh text-slate-900 dark:text-slate-100 flex flex-col justify-center items-center py-12 px-4 relative overflow-hidden">
+      <div className="absolute inset-0 bg-antigravity-grid opacity-50 pointer-events-none" />
+
+      <div className="w-full max-w-md relative z-10 animate-fade-in-up">
+        <div className="text-center mb-7">
+          <Link href="/" className="inline-flex flex-col items-center group">
+            <div className="relative w-16 h-16 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/[0.1] shadow-md flex items-center justify-center p-2.5 mb-3 group-hover:scale-105 transition-transform">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo-bem.png"
+                alt="Logo BEM El Rahma"
+                className="w-full h-full object-contain"
+              />
+              <span className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-xs">
+                <AntigravitySpark size={12} />
+              </span>
+            </div>
+            <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100">
+              Portal Pengurus BEM
+            </h1>
+          </Link>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Masuk sebagai Penyelenggara / Admin
+            Masuk sebagai Pengurus atau Admin Pusat BEM El Rahma
           </p>
         </div>
 
-        <Card>
+        <Card outline outlineColor="gemini">
           <CardBody className="space-y-5">
             {sessionNotice && !error && (
               <Callout variant="warning" title="Sesi Berakhir">
@@ -113,14 +123,14 @@ export default function AdminLoginPage() {
 
             <form onSubmit={handleAdminLogin} className="space-y-4">
               <Input
-                label="Email"
+                label="Email Pengurus / Admin"
                 type="email"
                 name="identifier"
                 icon="bi-envelope"
                 required
                 value={formData.identifier}
                 onChange={handleChange}
-                placeholder="admin@kampus.ac.id"
+                placeholder="bem@elrahma.ac.id"
               />
 
               <Input
@@ -136,25 +146,25 @@ export default function AdminLoginPage() {
 
               <Button
                 type="submit"
+                variant="gemini"
                 size="lg"
                 loading={loading}
                 icon="bi-shield-lock"
                 className="w-full"
               >
-                {loading ? "Memproses..." : "Masuk Portal"}
+                {loading ? "Memproses..." : "Masuk Portal BEM"}
               </Button>
             </form>
 
             <Callout variant="info">
-              Gunakan akun penyelenggara atau superadmin yang terdaftar pada
-              sistem.
+              Gunakan akun pengurus BEM atau admin pusat yang terdaftar pada sistem.
             </Callout>
 
             <p className="text-center text-sm text-slate-500 dark:text-slate-400">
               Masuk sebagai{" "}
               <Link
                 href="/login"
-                className="text-indigo-600 dark:text-indigo-400 font-semibold hover:text-indigo-500 transition-colors"
+                className="text-blue-600 dark:text-blue-400 font-semibold hover:underline transition-colors"
               >
                 Mahasiswa?
               </Link>

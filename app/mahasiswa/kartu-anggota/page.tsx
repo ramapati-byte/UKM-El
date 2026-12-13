@@ -150,7 +150,7 @@ export default function KartuAnggotaPage() {
   return (
     <AppShell
       title="Kartu Anggota"
-      subtitle="Kartu anggota digital UKM Anda"
+      subtitle="Kartu anggota digital BEM El Rahma"
       breadcrumbs={[
         { label: "Mahasiswa", href: "/mahasiswa/dashboard" },
         { label: "Kartu Anggota" },
@@ -164,11 +164,11 @@ export default function KartuAnggotaPage() {
         ) : !card ? (
           <EmptyState
             icon="bi-credit-card-2-front"
-            title="Belum Menjadi Anggota"
-            message="Anda belum terdaftar sebagai anggota aktif UKM manapun. Daftarkan diri melalui open recruitment."
+            title="Belum Menjadi Anggota BEM"
+            message="Anda belum terdaftar sebagai anggota aktif BEM El Rahma. Daftarkan diri melalui open recruitment."
             action={
               <Button variant="primary" icon="bi-person-plus" onClick={() => window.location.href = "/ukm"}>
-                Jelajahi UKM
+                Profil &amp; Rekrutmen BEM
               </Button>
             }
           />
@@ -276,7 +276,7 @@ export default function KartuAnggotaPage() {
             <div className="bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 rounded-xl p-4 text-sm text-sky-800 dark:text-sky-300 flex items-start gap-3">
               <i className="bi bi-info-circle text-lg shrink-0 mt-0.5" />
               <p>
-                Kartu anggota ini bersifat digital dan dapat diverifikasi langsung oleh pengurus UKM
+                Kartu anggota ini bersifat digital dan dapat diverifikasi langsung oleh pengurus BEM El Rahma
                 menggunakan scan QR. Jaga kerahasiaan data QR Anda.
               </p>
             </div>

@@ -21,12 +21,10 @@ export const MOCK_ROOMS: Room[] = [
   { id: "room-4", name: "Aula Kemahasiswaan", capacity: 150, location: "Gedung PKM Lt. 1" },
 ];
 
-// ─── Master UKM (referensi cepat) ────────────────────────
+// ─── Master Organisasi (BEM El Rahma Singular) ──────────
 
 export const MOCK_UKMS = [
   { id: "ukm-bem", slug: "bem", name: "BEM El Rahma" },
-  { id: "ukm-robotik", slug: "robotik", name: "UKM Robotik & Otomasi" },
-  { id: "ukm-tari", slug: "seni-tari", name: "UKM Seni Tradisional" },
 ];
 
 // ─── Seed Events ─────────────────────────────────────────
@@ -383,7 +381,7 @@ export function getMockCalendarEvents(from?: string, to?: string, ukm_id?: strin
       room_id: e.room_id,
       room_name: e.room_name,
       ukm_id: e.ukm_id,
-      ukm_name: e.ukm_name || "UKM",
+      ukm_name: e.ukm_name || "BEM El Rahma",
       status: e.status,
       color_token: color,
     };
@@ -406,7 +404,7 @@ export function checkMockConflict(req: ConflictCheckRequest): ConflictCheckResul
 
     if (!overlaps(newStart, newEnd, existStart, existEnd)) continue;
 
-    // 1. Bentrok jadwal pada UKM yang sama
+    // 1. Bentrok jadwal pada BEM yang sama
     if (existing.ukm_id === req.ukm_id) {
       conflicts.push({
         type: "schedule",
@@ -414,11 +412,11 @@ export function checkMockConflict(req: ConflictCheckRequest): ConflictCheckResul
         event_title: existing.title,
         starts_at: existing.starts_at,
         ends_at: existing.ends_at,
-        message: `UKM Anda sudah memiliki agenda "${existing.title}" pada rentang waktu yang sama.`,
+        message: `BEM El Rahma sudah memiliki agenda "${existing.title}" pada rentang waktu yang sama.`,
       });
     }
 
-    // 2. Bentrok ruangan pada ruangan yang sama (lintas UKM)
+    // 2. Bentrok ruangan pada ruangan yang sama
     if (req.room_id && existing.room_id && req.room_id === existing.room_id) {
       conflicts.push({
         type: "room",
@@ -427,7 +425,7 @@ export function checkMockConflict(req: ConflictCheckRequest): ConflictCheckResul
         starts_at: existing.starts_at,
         ends_at: existing.ends_at,
         room_name: existing.room_name || undefined,
-        message: `Ruangan "${existing.room_name || req.room_id}" sedang digunakan oleh "${existing.title}" (${existing.ukm_name}).`,
+        message: `Ruangan "${existing.room_name || req.room_id}" sedang digunakan oleh "${existing.title}".`,
       });
     }
   }

@@ -43,7 +43,7 @@ export default function Tabs({
               onClick={() => onChange(tab.id)}
               className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl whitespace-nowrap transition-all duration-150 focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed ${
                 isActive
-                  ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs"
+                  ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
               }`}
             >
@@ -86,7 +86,7 @@ export default function Tabs({
             onClick={() => onChange(tab.id)}
             className={`group inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-all focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed relative ${
               isActive
-                ? "border-indigo-600 text-indigo-600 dark:text-indigo-400"
+                ? "border-blue-600 text-blue-600 dark:text-blue-400"
                 : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700"
             }`}
           >

@@ -11,6 +11,7 @@ import Card, { CardBody } from "@/components/ui/Card";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import Callout from "@/components/ui/Callout";
+import AntigravitySpark from "@/components/ui/AntigravitySpark";
 import {
   getDashboardPathByRole,
   getStoredToken,
@@ -36,7 +37,7 @@ function RegisterContent() {
     nim: "",
     prodi: "",
     no_hp_mahasiswa: "",
-    role: "mahasiswa", // 'mahasiswa' atau 'penyelenggara'
+    role: "mahasiswa",
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -69,7 +70,7 @@ function RegisterContent() {
           email: formData.email,
           password: formData.password,
           nama_lengkap: formData.nama_lengkap,
-          jenis_kelamin: "Laki-laki", // default for now, can add to form
+          jenis_kelamin: "Laki-laki",
           prodi: formData.prodi || "-",
           no_hp_mahasiswa: formData.no_hp_mahasiswa || "-",
         };
@@ -126,7 +127,7 @@ function RegisterContent() {
       Swal.fire({
         icon: "success",
         title: "Registrasi Berhasil",
-        text: "Selamat datang di CampusEvent!",
+        text: "Selamat datang di Portal BEM El Rahma!",
         timer: 1500,
         showConfirmButton: false,
       });
@@ -143,21 +144,28 @@ function RegisterContent() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-center items-center py-12 px-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-6">
-          <div className="w-14 h-14 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-3 text-2xl">
-            <i className="bi bi-person-plus" aria-hidden="true" />
-          </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
-            Buat Akun
-          </h1>
+    <div className="min-h-screen bg-antigravity-mesh text-slate-900 dark:text-slate-100 flex flex-col justify-center items-center py-12 px-4 relative overflow-hidden">
+      <div className="absolute inset-0 bg-antigravity-grid opacity-50 pointer-events-none" />
+
+      <div className="w-full max-w-md relative z-10 animate-fade-in-up">
+        <div className="text-center mb-7">
+          <Link href="/" className="inline-flex flex-col items-center">
+            <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white flex items-center justify-center mx-auto mb-3 text-2xl shadow-md">
+              <i className="bi bi-person-plus" aria-hidden="true" />
+              <span className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-xs">
+                <AntigravitySpark size={12} />
+              </span>
+            </div>
+            <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100">
+              Buat Akun Mahasiswa
+            </h1>
+          </Link>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Bergabung dengan ekosistem CampusEvent
+            Bergabung dengan Portal Kegiatan BEM El Rahma
           </p>
         </div>
 
-        <Card>
+        <Card outline outlineColor="gemini">
           <CardBody className="space-y-5">
             {error && (
               <Callout variant="danger" title="Registrasi Gagal">
@@ -174,7 +182,7 @@ function RegisterContent() {
                 required
                 value={formData.nama_lengkap}
                 onChange={handleChange}
-                placeholder="John Doe"
+                placeholder="Nama lengkap sesuai KTM"
               />
 
               {formData.role === "mahasiswa" && (
@@ -186,7 +194,7 @@ function RegisterContent() {
                   required={formData.role === "mahasiswa"}
                   value={formData.nim}
                   onChange={handleChange}
-                  placeholder="Contoh: 12345678"
+                  placeholder="Contoh: 20240101"
                 />
               )}
 
@@ -198,7 +206,7 @@ function RegisterContent() {
                 required
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="email@kampus.ac.id"
+                placeholder="email@elrahma.ac.id"
               />
 
               <Input
@@ -214,6 +222,7 @@ function RegisterContent() {
 
               <Button
                 type="submit"
+                variant="gemini"
                 size="lg"
                 loading={loading}
                 icon="bi-person-plus"
@@ -227,7 +236,7 @@ function RegisterContent() {
               <>
                 <div className="relative">
                   <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-slate-200 dark:border-slate-800" />
+                    <div className="w-full border-t border-slate-200 dark:border-white/[0.08]" />
                   </div>
                   <div className="relative flex justify-center">
                     <span className="px-3 bg-white dark:bg-slate-900 text-xs font-medium text-slate-400 dark:text-slate-500">
@@ -252,7 +261,7 @@ function RegisterContent() {
               Sudah punya akun?{" "}
               <Link
                 href="/login"
-                className="text-indigo-600 dark:text-indigo-400 font-semibold hover:text-indigo-500 transition-colors"
+                className="text-blue-600 dark:text-blue-400 font-semibold hover:underline transition-colors"
               >
                 Masuk di sini
               </Link>

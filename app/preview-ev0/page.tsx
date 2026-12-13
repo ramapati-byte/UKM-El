@@ -1,4 +1,4 @@
-// app/preview-ev0/page.tsx — Halaman Pratinjau Interaktif EV-0 (AdminLTE 4 UI Showcase)
+// app/preview-ev0/page.tsx — Halaman Pratinjau Antigravity Design System (BEM El Rahma)
 
 "use client";
 
@@ -136,8 +136,8 @@ export default function PreviewEV0Page() {
 
   return (
     <AppShell
-      title="Pratinjau Fondasi EV-0"
-      subtitle="Uji coba interaktif komponen UI, AppShell, Theming, dan Mock Adapter AdminLTE 4"
+      title="Pratinjau Antigravity UI"
+      subtitle="Uji coba interaktif komponen UI, AppShell, Theming, dan Adapter BEM El Rahma"
       breadcrumbs={[
         { label: "Dashboard", href: "/organizer/dashboard" },
         { label: "Pratinjau EV-0" },
@@ -168,14 +168,14 @@ export default function PreviewEV0Page() {
         {!calloutDismissed && (
           <Callout
             variant="info"
-            title="Fase EV-0 Berhasil Dimuat!"
+            title="Antigravity Design System Aktif!"
             icon="bi-info-circle-fill"
             dismissible
             onDismiss={() => setCalloutDismissed(true)}
           >
-            Halaman ini mendemonstrasikan seluruh komponen fondasi yang dibangun pada Fase EV-0:
-            <b> AppShell AdminLTE 4</b>, <b>Theming (Light/Dark/Auto)</b>, <b>Bootstrap Icons</b>,
-            <b> Service & Mock Adapter</b>, dan <b>15 Komponen UI</b>. Coba klik tombol tema di header kanan atas!
+            Halaman ini mendemonstrasikan seluruh komponen fondasi BEM El Rahma yang dibangun dengan
+            <b> Antigravity UI Kit</b>, <b>Theming (Light/Dark/Auto)</b>, <b>Bootstrap Icons</b>,
+            <b> Service Adapter</b>, dan <b>15 Komponen UI</b>. Coba klik tombol tema di header kanan atas!
           </Callout>
         )}
 
@@ -186,7 +186,7 @@ export default function PreviewEV0Page() {
             value="10"
             icon="bi-calendar-event"
             variant="primary"
-            subtitle="Di 3 UKM berbeda"
+            subtitle="Agenda BEM El Rahma"
             trend={{ value: "+2 minggu ini", isUp: true }}
           />
           <StatCard
@@ -320,7 +320,7 @@ export default function PreviewEV0Page() {
                       Laporan pertanggungjawaban kegiatan telah disetujui.
                     </Callout>
                     <Callout variant="warning" title="Peringatan Bentrok">
-                      Jadwal bertabrakan dengan kegiatan UKM lain pada ruangan yang sama.
+                      Jadwal bertabrakan dengan kegiatan BEM lain pada ruangan yang sama.
                     </Callout>
                     <Callout variant="danger" title="Ditolak">
                       Proposal kegiatan tidak memenuhi syarat kuorum minimal peserta.
@@ -383,7 +383,7 @@ export default function PreviewEV0Page() {
                   <EmptyState
                     icon="bi-calendar-x"
                     title="Belum Ada Agenda Terdaftar"
-                    message="Klik tombol di bawah untuk membuat agenda kegiatan baru di UKM Anda."
+                    message="Klik tombol di bawah untuk membuat agenda kegiatan baru di BEM El Rahma."
                     action={
                       <Button variant="primary" size="sm" icon="bi-plus-lg">
                         Tambah Kegiatan
@@ -414,9 +414,9 @@ export default function PreviewEV0Page() {
           </CardBody>
 
           <CardFooter>
-            <span>AdminLTE 4 UI Kit — Next.js 16 + React 19 + Tailwind 4</span>
-            <span className="font-semibold text-indigo-600 dark:text-indigo-400">
-              Fase EV-0 Selesai
+            <span>Antigravity UI Kit — Next.js 16 + React 19 + Tailwind 4</span>
+            <span className="font-semibold text-blue-600 dark:text-blue-400">
+              Built with Gemini
             </span>
           </CardFooter>
         </Card>
@@ -448,7 +448,7 @@ export default function PreviewEV0Page() {
         >
           <div className="space-y-3 text-sm text-slate-600 dark:text-slate-300">
             <p>
-              Ini adalah contoh dialog <b>Modal AdminLTE 4</b> yang responsif:
+              Ini adalah contoh dialog <b>Modal Antigravity</b> yang responsif:
             </p>
             <ul className="list-disc pl-5 space-y-1 text-xs">
               <li>Di layar desktop tampil sebagai kotak dialog terpusat dengan backdrop blur.</li>

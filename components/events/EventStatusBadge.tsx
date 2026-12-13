@@ -1,4 +1,4 @@
-// components/events/EventStatusBadge.tsx — Badge status event dengan token warna AdminLTE 4
+// components/events/EventStatusBadge.tsx — Badge status event Antigravity Design System
 
 import React from "react";
 import Badge from "../ui/Badge";

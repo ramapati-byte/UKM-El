@@ -1,4 +1,4 @@
-// components/ui/Modal.tsx — Modern Clean Modal Dialog
+// components/ui/Modal.tsx — Antigravity Clean Glass Dialog
 
 "use client";
 
@@ -50,19 +50,16 @@ export default function Modal({
       aria-modal="true"
       aria-labelledby="modal-title"
     >
-      {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs transition-opacity duration-200"
+        className="fixed inset-0 bg-slate-950/55 backdrop-blur-xs transition-opacity duration-200"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Modal Dialog Box */}
       <div
-        className={`relative w-full h-full sm:h-auto ${SIZE_MAP[size]} bg-white dark:bg-slate-900 sm:rounded-3xl shadow-2xl flex flex-col max-h-[100vh] sm:max-h-[90vh] overflow-hidden border border-slate-200/80 dark:border-slate-800 z-10 animate-in fade-in zoom-in-95 duration-200`}
+        className={`relative w-full h-full sm:h-auto ${SIZE_MAP[size]} bg-white dark:bg-slate-900 sm:rounded-3xl shadow-2xl flex flex-col max-h-[100vh] sm:max-h-[90vh] overflow-hidden border border-slate-200/80 dark:border-white/[0.1] z-10 animate-in fade-in zoom-in-95 duration-200`}
       >
-        {/* Header */}
-        <div className="px-6 py-4.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 border-b border-slate-100 dark:border-white/[0.06] flex items-center justify-between shrink-0">
           <h2
             id="modal-title"
             className="text-base font-bold text-slate-900 dark:text-slate-100 m-0 tracking-tight"
@@ -79,12 +76,10 @@ export default function Modal({
           </button>
         </div>
 
-        {/* Body */}
         <div className="p-6 overflow-y-auto flex-1 custom-scrollbar">{children}</div>
 
-        {/* Footer */}
         {footer && (
-          <div className="px-6 py-4 bg-slate-50/70 dark:bg-slate-850/70 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2.5 shrink-0">
+          <div className="px-6 py-4 bg-slate-50/75 dark:bg-slate-950/60 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-end gap-2.5 shrink-0">
             {footer}
           </div>
         )}

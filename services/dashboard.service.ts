@@ -91,7 +91,7 @@ class DashboardRealService implements DashboardService {
 
   async exportPdf(): Promise<Blob> {
     const stats = await this.getStats();
-    return buildSimplePdfBlob("Laporan Ringkasan Dashboard UKM", [
+    return buildSimplePdfBlob("Laporan Ringkasan Dashboard BEM El Rahma", [
       `Tanggal Cetak  : ${new Date().toLocaleDateString("id-ID")}`,
       `Total Anggota  : ${stats.totalAnggota}`,
       `Total Kegiatan : ${stats.totalKegiatan}`,

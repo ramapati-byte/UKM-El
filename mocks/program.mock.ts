@@ -23,7 +23,7 @@ export const MOCK_PROGRAMS: ProgramEntity[] = [
   {
     id: "prog-002",
     nama: "Pelatihan Kepemimpinan Organisasi",
-    deskripsi: "Pelatihan soft skills bagi pengurus UKM",
+    deskripsi: "Pelatihan soft skills bagi pengurus BEM El Rahma",
     periode: "2026/2027",
     target: 50,
     realisasi: 30,

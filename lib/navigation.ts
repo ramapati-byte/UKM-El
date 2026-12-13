@@ -1,11 +1,10 @@
-// lib/navigation.ts — Definisi menu navigasi per role
-// Ikon menggunakan nama class Bootstrap Icons (bi bi-*)
+// lib/navigation.ts — Definisi menu navigasi per role (BEM El Rahma Singular)
 
 export interface NavItem {
   href: string;
-  icon: string; // class Bootstrap Icons, misal "bi-speedometer2"
+  icon: string;
   label: string;
-  permission?: string; // opsional: cek permission sebelum tampilkan
+  permission?: string;
   children?: NavItem[];
 }
 
@@ -14,7 +13,7 @@ export interface NavSection {
   items: NavItem[];
 }
 
-// ─── Menu Organizer (penyelenggara / ketua UKM) ──────────
+// ─── Menu Organizer (Pengurus BEM / Panitia) ──────────────
 
 export const ORGANIZER_NAV: NavSection[] = [
   {
@@ -24,16 +23,16 @@ export const ORGANIZER_NAV: NavSection[] = [
     ],
   },
   {
-    section: "KEANGGOTAAN",
+    section: "KEANGGOTAAN BEM",
     items: [
-      { href: "/organizer/members",     icon: "bi-people-fill",  label: "Anggota UKM"       },
-      { href: "/organizer/recruitment", icon: "bi-person-plus",  label: "Open Recruitment"  },
+      { href: "/organizer/members", icon: "bi-people-fill", label: "Anggota BEM" },
+      { href: "/organizer/recruitment", icon: "bi-person-plus", label: "Open Recruitment" },
     ],
   },
   {
-    section: "EVENT",
+    section: "KEGIATAN & EVENT",
     items: [
-      { href: "/organizer/events/calendar", icon: "bi-calendar3", label: "Kalender", permission: "event.view" },
+      { href: "/organizer/events/calendar", icon: "bi-calendar3", label: "Kalender BEM", permission: "event.view" },
       { href: "/organizer/events", icon: "bi-calendar-event", label: "Kelola Event", permission: "event.view" },
       { href: "/organizer/create-event", icon: "bi-plus-circle", label: "Buat Event", permission: "event.create" },
       { href: "/organizer/pendaftar", icon: "bi-people", label: "Pendaftar", permission: "event.view" },
@@ -41,10 +40,10 @@ export const ORGANIZER_NAV: NavSection[] = [
     ],
   },
   {
-    section: "SURAT & KEUANGAN",
+    section: "ADMINISTRASI & KAS",
     items: [
       { href: "/organizer/letters", icon: "bi-envelope", label: "Surat Menyurat", permission: "letter.view" },
-      { href: "/organizer/finance", icon: "bi-cash-coin", label: "Keuangan", permission: "finance.view" },
+      { href: "/organizer/finance", icon: "bi-cash-coin", label: "Keuangan BEM", permission: "finance.view" },
     ],
   },
   {
@@ -56,21 +55,16 @@ export const ORGANIZER_NAV: NavSection[] = [
     ],
   },
   {
-    section: "DOKUMEN & KOMUNIKASI",
+    section: "ARSIP & KOMUNIKASI",
     items: [
       { href: "/organizer/documents", icon: "bi-folder", label: "Dokumen", permission: "document.view" },
       { href: "/organizer/announcements", icon: "bi-megaphone", label: "Pengumuman", permission: "announcement.view" },
-    ],
-  },
-  {
-    section: "KOMUNIKASI",
-    items: [
       { href: "/organizer/diskusi", icon: "bi-chat-dots", label: "Diskusi Kelas" },
     ],
   },
 ];
 
-// ─── Menu Admin (superadmin) ─────────────────────────────
+// ─── Menu Admin Pusat BEM (Superadmin) ─────────────────────
 
 export const ADMIN_NAV: NavSection[] = [
   {
@@ -80,9 +74,9 @@ export const ADMIN_NAV: NavSection[] = [
     ],
   },
   {
-    section: "MANAJEMEN UKM",
+    section: "TATA KELOLA BEM",
     items: [
-      { href: "/admin/ukm", icon: "bi-building", label: "Manajemen UKM", permission: "ukm.view" },
+      { href: "/admin/ukm", icon: "bi-building", label: "Profil & Kabinet BEM", permission: "ukm.view" },
       { href: "/admin/roles", icon: "bi-shield-check", label: "Roles & Permission", permission: "role.view" },
       { href: "/admin/audit", icon: "bi-journal-text", label: "Audit Log", permission: "audit.view" },
     ],
@@ -92,14 +86,14 @@ export const ADMIN_NAV: NavSection[] = [
     items: [
       { href: "/admin/events", icon: "bi-calendar-check", label: "Persetujuan Event", permission: "event.approve" },
       { href: "/admin/mahasiswa", icon: "bi-mortarboard", label: "Mahasiswa" },
-      { href: "/admin/users", icon: "bi-people-fill", label: "Pengguna" },
+      { href: "/admin/users", icon: "bi-people-fill", label: "Pengurus & Akun" },
     ],
   },
   {
-    section: "LAPORAN",
+    section: "EVALUASI & ARSIP",
     items: [
-      { href: "/admin/ranking", icon: "bi-trophy", label: "Peringkat UKM", permission: "ranking.view" },
-      { href: "/admin/arsip", icon: "bi-archive", label: "Arsip Legacy" },
+      { href: "/admin/ranking", icon: "bi-trophy", label: "Keaktifan & Kinerja", permission: "ranking.view" },
+      { href: "/admin/arsip", icon: "bi-archive", label: "Arsip Kegiatan" },
     ],
   },
 ];
@@ -130,7 +124,7 @@ export const MAHASISWA_NAV: NavSection[] = [
     ],
   },
   {
-    section: "KEANGGOTAAN",
+    section: "KEANGGOTAAN BEM",
     items: [
       { href: "/mahasiswa/kartu-anggota", icon: "bi-credit-card-2-front", label: "Kartu Anggota" },
     ],

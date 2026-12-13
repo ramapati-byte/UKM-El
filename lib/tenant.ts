@@ -1,127 +1,83 @@
-// lib/tenant.ts — Helper multi-tenant (ukm_id, ukm_slug)
+// lib/tenant.ts — Identitas Organisasi Singular: BEM El Rahma
 
-// Daftar UKM default yang tersedia di sistem
-// TODO: Bisa dimuat dari API atau konfigurasi di production
-export const DEFAULT_UKMS = [
-  {
-    id: "bem-el-rahma",
-    slug: "bem-el-rahma",
-    name: "BEM El Rahma",
-    shortName: "BEM El Rahma",
-    color: "indigo",
-    description: "Badan Eksekutif Mahasiswa El Rahma",
-  },
-  {
-    id: "ukm-robotik",
-    slug: "ukm-robotik",
-    name: "UKM Robotik & Otomasi",
-    shortName: "UKM Robotik",
-    color: "gray",
-    description: "Unit Kerja Mahasiswa Robotik & Otomasi",
-  },
-  {
-    id: "ukm-seni",
-    slug: "ukm-seni",
-    name: "UKM Seni Tradisional",
-    shortName: "UKM Seni",
-    color: "amber",
-    description: "Unit Kerja Mahasiswa Seni Tradisional",
-  },
-  {
-    id: "ukm-teknologi",
-    slug: "ukm-teknologi",
-    name: "UKM Teknologi",
-    shortName: "UKM Teknologi",
-    color: "green",
-    description: "Unit Kerja Mahasiswa Teknologi",
-  },
-] as const;
+export const BEM_ORGANIZATION = {
+  id: "bem-el-rahma",
+  slug: "bem-el-rahma",
+  name: "BEM El Rahma",
+  shortName: "BEM",
+  fullName: "Badan Eksekutif Mahasiswa STIKOM El Rahma",
+  color: "indigo",
+  description:
+    "Badan Eksekutif Mahasiswa STIKOM El Rahma Yogyakarta — Wadah kreativitas, kepemimpinan, dan pengabdian mahasiswa.",
+  email: "bemstikomelrahma25@gmail.com",
+  address: "Jl. DR. Sumeru No. 21G, Kebon Kalapa, Bogor Tengah, Kota Bogor 16125",
+} as const;
 
-/** Dapatkan daftar UKM default */
+export const DEFAULT_UKMS = [BEM_ORGANIZATION] as const;
+
+/** Dapatkan daftar organisasi (singular BEM El Rahma) */
 export function getDefaultUkms(): typeof DEFAULT_UKMS {
   return DEFAULT_UKMS;
 }
 
-/** Dapatkan UKM berdasarkan ID */
-export function getUkById(id: string): (typeof DEFAULT_UKMS)[number] | undefined {
-  return DEFAULT_UKMS.find((ukm) => ukm.id === id);
+/** Dapatkan organisasi berdasarkan ID (selalu mengembalikan BEM El Rahma) */
+export function getUkById(id?: string): (typeof DEFAULT_UKMS)[number] | undefined {
+  void id;
+  return BEM_ORGANIZATION;
 }
 
-/** Dapatkan UKM berdasarkan slug */
-export function getUkBySlug(slug: string): (typeof DEFAULT_UKMS)[number] | undefined {
-  return DEFAULT_UKMS.find((ukm) => ukm.slug === slug);
+/** Dapatkan organisasi berdasarkan slug (selalu mengembalikan BEM El Rahma) */
+export function getUkBySlug(slug?: string): (typeof DEFAULT_UKMS)[number] | undefined {
+  void slug;
+  return BEM_ORGANIZATION;
 }
 
-/** Dapatkan nama UKM dari ID */
-export function getUkName(id: string): string {
-  const ukm = getUkById(id);
-  return ukm?.name || id;
+/** Dapatkan nama organisasi */
+export function getUkName(id?: string): string {
+  void id;
+  return BEM_ORGANIZATION.name;
 }
 
-/** Dapatkan warna UKM dari ID */
-export function getUkColor(id: string): string {
-  const ukm = getUkById(id);
-  return ukm?.color || "gray";
+/** Dapatkan warna organisasi */
+export function getUkColor(id?: string): string {
+  void id;
+  return BEM_ORGANIZATION.color;
 }
 
-/** Ambil UKM aktif dari localStorage */
+/** Ambil ID organisasi aktif */
 export function getActiveUkId(): string | null {
-  if (typeof window !== "undefined") {
-    return localStorage.getItem("active_ukm_id");
-  }
-  return null;
+  return BEM_ORGANIZATION.id;
 }
 
-/** Simpan UKM aktif ke localStorage */
+/** Simpan ID organisasi aktif (no-op pada mode singular) */
 export function setActiveUkId(ukmId: string): void {
-  if (typeof window !== "undefined") {
-    localStorage.setItem("active_ukm_id", ukmId);
-  }
+  void ukmId;
 }
 
-/** Ambil slug UKM aktif */
+/** Ambil slug organisasi aktif */
 export function getActiveUkSlug(): string | null {
-  if (typeof window !== "undefined") {
-    return localStorage.getItem("active_ukm_slug");
-  }
-  return null;
+  return BEM_ORGANIZATION.slug;
 }
 
-/** Simpan slug UKM aktif */
+/** Simpan slug organisasi aktif (no-op pada mode singular) */
 export function setActiveUkSlug(slug: string): void {
-  if (typeof window !== "undefined") {
-    localStorage.setItem("active_ukm_slug", slug);
-  }
+  void slug;
 }
 
-/** Hapus konteks UKM (kembali ke default) */
-export function clearActiveUk(): void {
-  if (typeof window !== "undefined") {
-    localStorage.removeItem("active_ukm_id");
-    localStorage.removeItem("active_ukm_slug");
-  }
-}
+/** Reset konteks organisasi (no-op pada mode singular) */
+export function clearActiveUk(): void {}
 
-/** Cek apakah multi-tenant diaktifkan */
+/** Multi-tenant dinonaktifkan — aplikasi berjalan dalam mode UKM singular BEM */
 export function isMultiTenantEnabled(): boolean {
-  if (typeof process !== "undefined" && process.env.NEXT_PUBLIC_ENABLE_MULTI_TENANT) {
-    return process.env.NEXT_PUBLIC_ENABLE_MULTI_TENANT === "true";
-  }
   return false;
 }
 
-/** Cek apakah UKM tertentu yang aktif */
+/** Cek apakah organisasi aktif */
 export function isUkActive(ukmId: string): boolean {
-  return getActiveUkId() === ukmId;
+  return ukmId === BEM_ORGANIZATION.id;
 }
 
-/** Get active UKM with fallback to first default */
+/** Dapatkan organisasi utama BEM El Rahma */
 export function getActiveUkOrDefault(): (typeof DEFAULT_UKMS)[number] {
-  const activeId = getActiveUkId();
-  if (activeId) {
-    const ukm = getUkById(activeId);
-    if (ukm) return ukm;
-  }
-  // Fallback ke UKM pertama
- return DEFAULT_UKMS[0];
+  return BEM_ORGANIZATION;
 }

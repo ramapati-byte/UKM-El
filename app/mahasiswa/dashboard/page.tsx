@@ -110,16 +110,16 @@ export default function MahasiswaDashboard() {
 
           <Link
             href="/ukm"
-            className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-indigo-400 dark:hover:border-indigo-600 transition-all flex items-center gap-4 group"
+            className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-blue-400 dark:hover:border-blue-600 transition-all flex items-center gap-4 group"
           >
             <div className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
               <i className="bi bi-building" aria-hidden="true" />
             </div>
             <div>
               <h3 className="font-bold text-sm text-slate-800 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                Direktori UKM
+                Profil &amp; Kabinet BEM
               </h3>
-              <p className="text-xs text-slate-500">Jelajahi organisasi mahasiswa</p>
+              <p className="text-xs text-slate-500">Struktur &amp; open recruitment BEM</p>
             </div>
           </Link>
 

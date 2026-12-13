@@ -21,7 +21,7 @@ export default function EmptyState({
     <div
       className={`text-center py-14 px-6 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 ${className}`}
     >
-      <div className="w-16 h-16 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-500 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/50 flex items-center justify-center mx-auto mb-4 text-2xl shadow-xs">
+      <div className="w-16 h-16 rounded-2xl bg-blue-50/80 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/50 flex items-center justify-center mx-auto mb-4 text-2xl shadow-xs">
         <i className={`bi ${icon}`} aria-hidden="true" />
       </div>
       <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-1.5 tracking-tight">

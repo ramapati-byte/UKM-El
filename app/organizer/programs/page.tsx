@@ -231,7 +231,7 @@ export default function ProgramsPage() {
 
         {error ? (
           <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
-            <p className="text-danger mb-4">{error}</p>
+            <p className="text-rose-600 mb-4">{error}</p>
             <Button onClick={load}>Coba Lagi</Button>
           </div>
         ) : (

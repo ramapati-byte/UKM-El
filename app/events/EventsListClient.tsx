@@ -66,7 +66,7 @@ export default function EventsListClient() {
     }
 
     if (filter.ukm) {
-      result = result.filter((e) => e.ukm_id === filter.ukm);
+      result = result.filter((e) => e.visibility === filter.ukm);
     }
 
     if (filter.type) {

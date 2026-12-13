@@ -88,7 +88,7 @@ export default function OrganizerDashboard() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "laporan-kegiatan-ukm.pdf";
+      a.download = "laporan-kegiatan-bem-elrahma.pdf";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -107,7 +107,7 @@ export default function OrganizerDashboard() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "rekap-kegiatan-ukm.xlsx";
+      a.download = "rekap-kegiatan-bem-elrahma.xlsx";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -198,8 +198,8 @@ export default function OrganizerDashboard() {
   return (
     <DashboardLayout
       user={user}
-      title="Dashboard Penyelenggara"
-      subtitle={`${user?.name ?? "Penyelenggara"} — kelola semua event Anda di sini.`}
+      title="Dashboard Pengurus BEM"
+      subtitle={`${user?.name ?? "Pengurus BEM"} — kelola seluruh kegiatan & program BEM El Rahma.`}
       links={[]}
       onLogout={handleLogout}
     >
@@ -241,7 +241,7 @@ export default function OrganizerDashboard() {
               disabled={exporting}
               onClick={handleExportPdf}
             >
-              <i className="bi bi-file-earmark-pdf mr-1 text-danger" aria-hidden="true" />
+              <i className="bi bi-file-earmark-pdf mr-1 text-rose-600" aria-hidden="true" />
               Ekspor PDF
             </Button>
             <Button
@@ -250,7 +250,7 @@ export default function OrganizerDashboard() {
               disabled={exporting}
               onClick={handleExportExcel}
             >
-              <i className="bi bi-file-earmark-excel mr-1 text-success" aria-hidden="true" />
+              <i className="bi bi-file-earmark-excel mr-1 text-emerald-600" aria-hidden="true" />
               Ekspor Excel
             </Button>
           </div>
