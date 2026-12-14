@@ -30,6 +30,17 @@ function isBrowser(): boolean {
   return typeof window !== "undefined";
 }
 
+function sessionStore(): Storage {
+  return window.sessionStorage;
+}
+
+function clearLegacyLocalSession(): void {
+  try {
+    localStorage.removeItem(SESSION_TOKEN_KEY);
+    localStorage.removeItem(SESSION_USER_KEY);
+  } catch {}
+}
+
 function emitSessionChanged(): void {
   if (!isBrowser()) return;
   window.dispatchEvent(new CustomEvent(SESSION_CHANGED_EVENT));
@@ -37,7 +48,7 @@ function emitSessionChanged(): void {
 
 export function getStoredToken(): string | null {
   if (!isBrowser()) return null;
-  const token = localStorage.getItem(SESSION_TOKEN_KEY);
+  const token = sessionStore().getItem(SESSION_TOKEN_KEY);
   if (!token || token === "undefined" || token === "null") return null;
   return token;
 }
@@ -62,7 +73,7 @@ function normalizeSessionUser(raw: Record<string, unknown>): SessionUser {
 
 export function getStoredUser(): SessionUser | null {
   if (!isBrowser()) return null;
-  const raw = localStorage.getItem(SESSION_USER_KEY);
+  const raw = sessionStore().getItem(SESSION_USER_KEY);
   if (!raw || raw === "undefined" || raw === "null") return null;
   try {
     const parsed = JSON.parse(raw);
@@ -76,8 +87,10 @@ export function getStoredUser(): SessionUser | null {
 export function setSession(token: string, user: SessionUser): void {
   if (!isBrowser()) return;
   const normalized = normalizeSessionUser(user as unknown as Record<string, unknown>);
-  localStorage.setItem(SESSION_TOKEN_KEY, token);
-  localStorage.setItem(SESSION_USER_KEY, JSON.stringify(normalized));
+  const store = sessionStore();
+  store.setItem(SESSION_TOKEN_KEY, token);
+  store.setItem(SESSION_USER_KEY, JSON.stringify(normalized));
+  clearLegacyLocalSession();
   lastVerifiedAt = Date.now();
   emitSessionChanged();
 }
@@ -91,15 +104,19 @@ export function updateStoredUser(partial: Partial<SessionUser>): SessionUser | n
     ...partial,
     name: partial.name || partial.nama_lengkap || current.name,
   };
-  localStorage.setItem(SESSION_USER_KEY, JSON.stringify(updated));
+  sessionStore().setItem(SESSION_USER_KEY, JSON.stringify(updated));
   emitSessionChanged();
   return updated;
 }
 
 export function clearSession(): void {
   if (!isBrowser()) return;
-  localStorage.removeItem(SESSION_TOKEN_KEY);
-  localStorage.removeItem(SESSION_USER_KEY);
+  const store = sessionStore();
+  store.removeItem(SESSION_TOKEN_KEY);
+  store.removeItem(SESSION_USER_KEY);
+  store.removeItem("active_ukm_id");
+  store.removeItem("active_ukm_slug");
+  clearLegacyLocalSession();
   localStorage.removeItem("active_ukm_id");
   localStorage.removeItem("active_ukm_slug");
   lastVerifiedAt = 0;
@@ -205,7 +222,7 @@ export async function verifySession(force = false): Promise<SessionUser | null> 
         return null;
       }
       const normalized = normalizeSessionUser(serverUser as unknown as Record<string, unknown>);
-      localStorage.setItem(SESSION_USER_KEY, JSON.stringify(normalized));
+      sessionStore().setItem(SESSION_USER_KEY, JSON.stringify(normalized));
       lastVerifiedAt = Date.now();
       emitSessionChanged();
       return normalized;

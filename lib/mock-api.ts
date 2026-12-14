@@ -405,7 +405,7 @@ function handle(config: AxiosRequestConfig): MockResult {
   if (path === "/auth/me") {
     if (typeof window !== "undefined") {
       try {
-        const stored = localStorage.getItem("user");
+        const stored = sessionStorage.getItem("user") || localStorage.getItem("user");
         if (stored) return ok({ user: JSON.parse(stored) });
       } catch {}
     }
