@@ -1,4 +1,4 @@
-// lib/session.ts — Manajemen Sesi Terpusat (Token, User, Role Guard, Sync)
+// lib/session.ts — Manajemen Sesi Terpusat (In-Memory Ephemeral Session, Role Guard, Sync)
 
 export interface SessionUser {
   id: number;
@@ -20,8 +20,15 @@ export interface SessionUser {
 
 export const SESSION_TOKEN_KEY = "token";
 export const SESSION_USER_KEY = "user";
+export const SESSION_HANDOFF_KEY = "__bem_session_reload_handoff";
 export const SESSION_CHANGED_EVENT = "auth:session-changed";
 
+const RELOAD_HANDOFF_TTL_MS = 5000;
+const SAME_ORIGIN_NAV_TTL_MS = 15000;
+
+let memoryToken: string | null = null;
+let memoryUser: SessionUser | null = null;
+let clientInitialized = false;
 let inFlightVerify: Promise<SessionUser | null> | null = null;
 let lastVerifiedAt = 0;
 const VERIFY_CACHE_MS = 5000;
@@ -30,15 +37,134 @@ function isBrowser(): boolean {
   return typeof window !== "undefined";
 }
 
-function sessionStore(): Storage {
-  return window.sessionStorage;
-}
-
-function clearLegacyLocalSession(): void {
+function clearAllPersistedSessionStorage(): void {
+  if (!isBrowser()) return;
   try {
     localStorage.removeItem(SESSION_TOKEN_KEY);
     localStorage.removeItem(SESSION_USER_KEY);
+    localStorage.removeItem("active_ukm_id");
+    localStorage.removeItem("active_ukm_slug");
   } catch {}
+  try {
+    sessionStorage.removeItem(SESSION_TOKEN_KEY);
+    sessionStorage.removeItem(SESSION_USER_KEY);
+    sessionStorage.removeItem("active_ukm_id");
+    sessionStorage.removeItem("active_ukm_slug");
+    sessionStorage.removeItem(SESSION_HANDOFF_KEY);
+  } catch {}
+}
+
+function getNavigationType(): string | undefined {
+  if (!isBrowser() || typeof performance === "undefined" || !performance.getEntriesByType) {
+    return undefined;
+  }
+  const entries = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  return entries[0]?.type;
+}
+
+function isSameOriginReferrer(): boolean {
+  if (!isBrowser() || typeof document === "undefined") return false;
+  return Boolean(document.referrer && document.referrer.startsWith(window.location.origin));
+}
+
+function consumeReloadHandoff(): void {
+  if (!isBrowser()) return;
+  let rawHandoff: string | null = null;
+  try {
+    rawHandoff = window.sessionStorage.getItem(SESSION_HANDOFF_KEY);
+  } catch {}
+
+  // Hapus seluruh jejak storage segera agar sesi tidak pernah tertanam di disk/session restore browser
+  clearAllPersistedSessionStorage();
+
+  if (!rawHandoff) return;
+
+  try {
+    const parsed = JSON.parse(rawHandoff) as {
+      token?: unknown;
+      user?: unknown;
+      ts?: unknown;
+      origin?: unknown;
+    };
+
+    if (
+      !parsed ||
+      typeof parsed.token !== "string" ||
+      !parsed.token ||
+      parsed.token === "undefined" ||
+      parsed.token === "null" ||
+      !parsed.user ||
+      typeof parsed.user !== "object" ||
+      typeof parsed.ts !== "number" ||
+      parsed.origin !== window.location.origin
+    ) {
+      return;
+    }
+
+    const userObj = parsed.user as Record<string, unknown>;
+    if (!userObj.role) return;
+
+    const age = Date.now() - parsed.ts;
+    if (age < 0) return;
+
+    const navType = getNavigationType();
+    const isValidReload = navType === "reload" && age <= RELOAD_HANDOFF_TTL_MS;
+    const isValidSameOriginNav =
+      navType === "navigate" && isSameOriginReferrer() && age <= SAME_ORIGIN_NAV_TTL_MS;
+
+    if (!isValidReload && !isValidSameOriginNav) {
+      return;
+    }
+
+    memoryToken = parsed.token;
+    memoryUser = normalizeSessionUser(userObj);
+  } catch {
+    // Abaikan handoff yang rusak
+  }
+}
+
+function ensureClientInitialized(): void {
+  if (!isBrowser() || clientInitialized) return;
+  clientInitialized = true;
+
+  consumeReloadHandoff();
+
+  window.addEventListener("pagehide", () => {
+    const activeToken = memoryToken;
+    const activeUser = memoryUser;
+
+    // Bersihkan memori agar tidak tersisa di BFCache ketika user keluar dari web
+    memoryToken = null;
+    memoryUser = null;
+    lastVerifiedAt = 0;
+    inFlightVerify = null;
+
+    if (activeToken && activeUser) {
+      try {
+        window.sessionStorage.setItem(
+          SESSION_HANDOFF_KEY,
+          JSON.stringify({
+            token: activeToken,
+            user: activeUser,
+            ts: Date.now(),
+            origin: window.location.origin,
+          })
+        );
+      } catch {}
+    } else {
+      clearAllPersistedSessionStorage();
+    }
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    // Jika halaman dipulihkan dari BFCache (misalnya tombol Back setelah keluar web), pastikan sesi tetap kosong
+    if (event.persisted) {
+      clearSession();
+      if (isProtectedPath(window.location.pathname)) {
+        window.location.replace(getLoginPathByPath(window.location.pathname));
+      }
+    }
+  });
 }
 
 function emitSessionChanged(): void {
@@ -48,9 +174,9 @@ function emitSessionChanged(): void {
 
 export function getStoredToken(): string | null {
   if (!isBrowser()) return null;
-  const token = sessionStore().getItem(SESSION_TOKEN_KEY);
-  if (!token || token === "undefined" || token === "null") return null;
-  return token;
+  ensureClientInitialized();
+  if (!memoryToken || memoryToken === "undefined" || memoryToken === "null") return null;
+  return memoryToken;
 }
 
 function normalizeSessionUser(raw: Record<string, unknown>): SessionUser {
@@ -73,30 +199,25 @@ function normalizeSessionUser(raw: Record<string, unknown>): SessionUser {
 
 export function getStoredUser(): SessionUser | null {
   if (!isBrowser()) return null;
-  const raw = sessionStore().getItem(SESSION_USER_KEY);
-  if (!raw || raw === "undefined" || raw === "null") return null;
-  try {
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || !parsed.role) return null;
-    return normalizeSessionUser(parsed as Record<string, unknown>);
-  } catch {
-    return null;
-  }
+  ensureClientInitialized();
+  if (!memoryUser || !memoryUser.role) return null;
+  return memoryUser;
 }
 
 export function setSession(token: string, user: SessionUser): void {
   if (!isBrowser()) return;
+  ensureClientInitialized();
   const normalized = normalizeSessionUser(user as unknown as Record<string, unknown>);
-  const store = sessionStore();
-  store.setItem(SESSION_TOKEN_KEY, token);
-  store.setItem(SESSION_USER_KEY, JSON.stringify(normalized));
-  clearLegacyLocalSession();
+  memoryToken = token;
+  memoryUser = normalized;
+  clearAllPersistedSessionStorage();
   lastVerifiedAt = Date.now();
   emitSessionChanged();
 }
 
 export function updateStoredUser(partial: Partial<SessionUser>): SessionUser | null {
   if (!isBrowser()) return null;
+  ensureClientInitialized();
   const current = getStoredUser();
   if (!current) return null;
   const updated: SessionUser = {
@@ -104,21 +225,17 @@ export function updateStoredUser(partial: Partial<SessionUser>): SessionUser | n
     ...partial,
     name: partial.name || partial.nama_lengkap || current.name,
   };
-  sessionStore().setItem(SESSION_USER_KEY, JSON.stringify(updated));
+  memoryUser = updated;
   emitSessionChanged();
   return updated;
 }
 
 export function clearSession(): void {
   if (!isBrowser()) return;
-  const store = sessionStore();
-  store.removeItem(SESSION_TOKEN_KEY);
-  store.removeItem(SESSION_USER_KEY);
-  store.removeItem("active_ukm_id");
-  store.removeItem("active_ukm_slug");
-  clearLegacyLocalSession();
-  localStorage.removeItem("active_ukm_id");
-  localStorage.removeItem("active_ukm_slug");
+  ensureClientInitialized();
+  memoryToken = null;
+  memoryUser = null;
+  clearAllPersistedSessionStorage();
   lastVerifiedAt = 0;
   inFlightVerify = null;
   emitSessionChanged();
@@ -176,16 +293,10 @@ export function isRoleAllowedForPath(role: string | undefined | null, pathname: 
 
 export function subscribeSessionChange(callback: () => void): () => void {
   if (!isBrowser()) return () => {};
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === null || e.key === SESSION_TOKEN_KEY || e.key === SESSION_USER_KEY) {
-      callback();
-    }
-  };
+  ensureClientInitialized();
   const onCustom = () => callback();
-  window.addEventListener("storage", onStorage);
   window.addEventListener(SESSION_CHANGED_EVENT, onCustom);
   return () => {
-    window.removeEventListener("storage", onStorage);
     window.removeEventListener(SESSION_CHANGED_EVENT, onCustom);
   };
 }
@@ -216,13 +327,14 @@ export async function verifySession(force = false): Promise<SessionUser | null> 
     try {
       const { default: api } = await import("./axios");
       const res = await api.get<{ user?: SessionUser }>("/auth/me");
+      if (!memoryToken) return null;
       const serverUser = res.data?.user;
       if (!serverUser || !serverUser.id || !serverUser.role) {
         clearSession();
         return null;
       }
       const normalized = normalizeSessionUser(serverUser as unknown as Record<string, unknown>);
-      sessionStore().setItem(SESSION_USER_KEY, JSON.stringify(normalized));
+      memoryUser = normalized;
       lastVerifiedAt = Date.now();
       emitSessionChanged();
       return normalized;
@@ -240,4 +352,8 @@ export async function verifySession(force = false): Promise<SessionUser | null> 
   })();
 
   return inFlightVerify;
+}
+
+if (isBrowser()) {
+  ensureClientInitialized();
 }

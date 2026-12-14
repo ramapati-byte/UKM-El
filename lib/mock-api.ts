@@ -1,6 +1,7 @@
 // lib/mock-api.ts — Adapter axios berbasis data dummy BEM El Rahma (tanpa database)
 
 import type { AxiosAdapter, AxiosRequestConfig } from "axios";
+import { getStoredUser } from "./session";
 
 type Row = Record<string, unknown>;
 type Method = "get" | "post" | "put" | "patch" | "delete";
@@ -403,12 +404,8 @@ function handle(config: AxiosRequestConfig): MockResult {
     return ok({ token: "demo-token-2026", user: loginUser(body), message: "Login berhasil (mode demo)." });
   }
   if (path === "/auth/me") {
-    if (typeof window !== "undefined") {
-      try {
-        const stored = sessionStorage.getItem("user") || localStorage.getItem("user");
-        if (stored) return ok({ user: JSON.parse(stored) });
-      } catch {}
-    }
+    const storedUser = getStoredUser();
+    if (storedUser) return ok({ user: storedUser });
     return ok({ user: ME });
   }
   if (path === "/auth/logout") {
