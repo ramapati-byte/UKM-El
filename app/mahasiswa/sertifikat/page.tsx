@@ -68,7 +68,7 @@ export default function SertifikatPage() {
               const canDownload = row.is_kuesioner_active == 0 || row.is_filled > 0;
               return (
                 <Card key={row.pendaftaran_id} className="flex flex-col h-full">
-                  <div className="h-32 bg-slate-50 dark:bg-slate-800/40 relative flex items-center justify-center border-b border-slate-100 dark:border-slate-800">
+                  <div className="h-32 bg-slate-50 dark:bg-slate-800/40 relative flex items-center justify-center border-b border-slate-300 dark:border-slate-800">
                     <div className="w-16 h-16 bg-white dark:bg-slate-900 rounded-full flex items-center justify-center shadow-xs text-amber-500 border-4 border-slate-50 dark:border-slate-800">
                       <i className="bi bi-award text-3xl" aria-hidden="true" />
                     </div>
@@ -83,7 +83,7 @@ export default function SertifikatPage() {
                     <h3 className="font-semibold text-slate-800 dark:text-slate-100 text-lg leading-snug mb-2 line-clamp-2">
                       {row.judul}
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                    <p className="text-xs text-[#475569] dark:text-slate-400 mb-4">
                       <i className="bi bi-calendar3 mr-1" aria-hidden="true" />
                       {new Date(row.tanggal_waktu).toLocaleDateString("id-ID", {
                         day: "numeric",
@@ -115,7 +115,7 @@ export default function SertifikatPage() {
                             <i className="bi bi-pencil-square" aria-hidden="true" />
                             Isi Kuesioner
                           </Link>
-                          <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-2">
+                          <p className="text-[10px] text-[#475569] dark:text-slate-400 mt-2">
                             Wajib isi kuesioner untuk unduh.
                           </p>
                         </div>

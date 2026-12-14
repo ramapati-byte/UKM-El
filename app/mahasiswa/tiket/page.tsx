@@ -93,9 +93,9 @@ export default function TiketSayaPage() {
                       </div>
                     </div>
 
-                    <div className="mt-auto border-t-2 border-dashed border-slate-200 dark:border-slate-800 pt-4 flex justify-between items-center gap-3">
+                    <div className="mt-auto border-t-2 border-dashed border-slate-400 dark:border-slate-800 pt-4 flex justify-between items-center gap-3">
                       <div className="min-w-0">
-                        <p className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">
+                        <p className="text-[10px] text-[#475569] dark:text-slate-400 uppercase font-bold">
                           Kode Tiket
                         </p>
                         <p className="text-sm font-mono font-bold text-slate-800 dark:text-slate-100 tracking-wide truncate">

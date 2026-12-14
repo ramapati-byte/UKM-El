@@ -34,7 +34,7 @@ export function Card({
 
   return (
     <div
-      className={`bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-800 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden transition-all duration-200 ${
+      className={`bg-white dark:bg-slate-900 border border-[#94A3B8] dark:border-slate-800 rounded-2xl shadow-[0_2px_8px_rgba(15,23,42,0.08),0_1px_3px_rgba(15,23,42,0.06)] overflow-hidden transition-all duration-200 ${
         hoverable ? "card-hover-antigravity cursor-pointer" : ""
       } ${accentClass} ${className}`}
       {...props}
@@ -51,7 +51,7 @@ export function CardHeader({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`px-6 py-4 bg-slate-50/70 dark:bg-slate-900/60 border-b border-[#CBD5E1]/80 dark:border-slate-800 flex items-center justify-between gap-4 ${className}`}
+      className={`px-6 py-4 bg-[#F1F5F9] dark:bg-slate-900/60 border-b border-[#94A3B8] dark:border-slate-800 flex items-center justify-between gap-4 ${className}`}
       {...props}
     >
       {children}
@@ -68,7 +68,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement> & { icon?: string; iconBg?: string }) {
   return (
     <h3
-      className={`text-base font-bold text-[#0F172A] dark:text-slate-100 flex items-center gap-2.5 m-0 leading-tight tracking-tight ${className}`}
+      className={`text-base font-semibold text-[#0F172A] dark:text-slate-100 flex items-center gap-2.5 m-0 leading-tight tracking-tight ${className}`}
       {...props}
     >
       {icon && (
@@ -112,7 +112,7 @@ export function CardFooter({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`px-6 py-3.5 bg-[#F1F5F9]/80 dark:bg-slate-950/50 border-t border-[#CBD5E1]/80 dark:border-white/[0.06] flex items-center justify-between text-xs text-[#64748B] dark:text-slate-400 ${className}`}
+      className={`px-6 py-3.5 bg-[#F1F5F9] dark:bg-slate-950/50 border-t border-slate-300 dark:border-white/[0.06] flex items-center justify-between text-xs text-[#475569] dark:text-slate-400 ${className}`}
       {...props}
     >
       {children}

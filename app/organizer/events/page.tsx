@@ -137,7 +137,7 @@ export default function KelolaEventPage() {
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div className="relative w-full lg:max-w-md">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search className="w-4 h-4 text-slate-400" />
+              <Search className="w-4 h-4 text-[#475569]" />
             </div>
             <input
               type="text"
@@ -170,11 +170,11 @@ export default function KelolaEventPage() {
         </div>
 
         {/* Container Data */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xs border border-slate-200 dark:border-slate-800 overflow-visible">
+        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xs border border-slate-400 dark:border-slate-800 overflow-visible">
           <div className="hidden md:block max-md:overflow-x-auto min-h-[400px] pb-10">
             <table className="w-full text-left border-separate border-spacing-0">
               <thead>
-                <tr className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                <tr className="bg-slate-50 dark:bg-slate-800/60 text-[#475569] dark:text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-400 dark:border-slate-800">
                   <th className="px-6 py-4">Detail Event</th>
                   <th className="px-6 py-4">Waktu &amp; Tempat</th>
                   <th className="px-6 py-4 text-center">Visibilitas</th>
@@ -183,7 +183,7 @@ export default function KelolaEventPage() {
                   <th className="px-6 py-4 text-center">Kontrol</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-300">
                   {!loading && events.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="py-12 text-center text-gray-500 font-medium">
@@ -367,7 +367,7 @@ export default function KelolaEventPage() {
                 </div>
               ) : (
                 events.map((event) => (
-                  <div key={event.id} className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col gap-4 relative">
+                  <div key={event.id} className="bg-white rounded-xl border border-slate-400 p-4 shadow-sm flex flex-col gap-4 relative">
                     <div className="flex gap-4">
                       <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg shadow-sm border border-gray-200">
                         {event.poster ? (

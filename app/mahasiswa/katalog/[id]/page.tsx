@@ -166,7 +166,7 @@ export default function DetailEventPage() {
   if (!data || !data.event) {
     return (
       <MahasiswaLayout>
-        <div className="flex items-center justify-center py-20 font-bold text-slate-500">
+        <div className="flex items-center justify-center py-20 font-bold text-[#475569]">
           Mengarahkan kembali...
         </div>
       </MahasiswaLayout>
@@ -183,7 +183,7 @@ export default function DetailEventPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/mahasiswa/katalog"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#475569] hover:text-slate-800 dark:hover:text-slate-200 transition"
           >
             <i className="bi bi-arrow-left" aria-hidden="true" />
             Katalog Event
@@ -263,7 +263,7 @@ export default function DetailEventPage() {
                             year: "numeric",
                           })}
                         </p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        <p className="text-xs text-[#475569] dark:text-slate-400 mt-0.5">
                           {new Date(event.tanggal_waktu).toLocaleTimeString("id-ID", {
                             hour: "2-digit",
                             minute: "2-digit",
@@ -312,7 +312,7 @@ export default function DetailEventPage() {
                   </div>
 
                   {data.sponsors?.length > 0 && (
-                    <div className="pt-6 border-t border-slate-100 dark:border-slate-800">
+                    <div className="pt-6 border-t border-slate-300 dark:border-slate-800">
                       <h3 className="font-bold text-slate-800 dark:text-slate-100 text-xs uppercase tracking-wide mb-4">
                         Didukung Oleh
                       </h3>
@@ -320,7 +320,7 @@ export default function DetailEventPage() {
                         {data.sponsors.map((s: any) => (
                           <div
                             key={s.id}
-                            className="w-24 h-24 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 flex items-center justify-center"
+                            className="w-24 h-24 bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl p-3 flex items-center justify-center"
                           >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
@@ -355,9 +355,9 @@ export default function DetailEventPage() {
                     {participants.map((p, index) => (
                       <div
                         key={index}
-                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 relative shadow-xs"
+                        className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl p-5 relative shadow-xs"
                       >
-                        <div className="flex justify-between items-center gap-2 mb-4 border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <div className="flex justify-between items-center gap-2 mb-4 border-b border-slate-300 dark:border-slate-800 pb-3">
                           <h4 className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
                             <i className="bi bi-person text-indigo-500" aria-hidden="true" />
                             Peserta {index + 1}
@@ -448,7 +448,7 @@ export default function DetailEventPage() {
                         </div>
 
                         {data.form_fields?.length > 0 && (
-                          <div className="pt-5 border-t border-slate-100 dark:border-slate-800 mt-5">
+                          <div className="pt-5 border-t border-slate-300 dark:border-slate-800 mt-5">
                             <h4 className="text-sm font-bold text-slate-800 dark:text-slate-100 mb-4">
                               Informasi Tambahan
                             </h4>
@@ -503,7 +503,7 @@ export default function DetailEventPage() {
 
                     <div className="bg-slate-900 dark:bg-slate-800 rounded-xl p-5 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                       <div>
-                        <p className="text-slate-400 text-xs font-bold uppercase tracking-wide mb-1">
+                        <p className="text-[#475569] text-xs font-bold uppercase tracking-wide mb-1">
                           Total Bayar
                         </p>
                         <p className="text-2xl font-black text-amber-400">
@@ -543,16 +543,16 @@ export default function DetailEventPage() {
                   </h3>
 
                   <div className="space-y-4">
-                    <div className="flex justify-between items-center pb-4 border-b border-dashed border-slate-200 dark:border-slate-800">
-                      <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">
+                    <div className="flex justify-between items-center pb-4 border-b border-dashed border-slate-400 dark:border-slate-800">
+                      <span className="text-sm text-[#475569] dark:text-slate-400 font-medium">
                         Jenis Event
                       </span>
                       <Badge variant="secondary" size="sm">
                         {event.tipe_event}
                       </Badge>
                     </div>
-                    <div className="flex justify-between items-center pb-4 border-b border-dashed border-slate-200 dark:border-slate-800">
-                      <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">
+                    <div className="flex justify-between items-center pb-4 border-b border-dashed border-slate-400 dark:border-slate-800">
+                      <span className="text-sm text-[#475569] dark:text-slate-400 font-medium">
                         Visibilitas
                       </span>
                       <span className="text-sm font-bold text-slate-800 dark:text-slate-100 capitalize">
@@ -560,7 +560,7 @@ export default function DetailEventPage() {
                       </span>
                     </div>
                     <div className="flex justify-between items-center pt-2">
-                      <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">
+                      <span className="text-sm text-[#475569] dark:text-slate-400 font-medium">
                         Total Harga
                       </span>
                       <span className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">

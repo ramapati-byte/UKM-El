@@ -104,7 +104,7 @@ export default function LetterDetailPage({
         <div className="flex items-center justify-center min-h-[400px]">
           <div className="text-center space-y-2">
             <i className="bi bi-arrow-repeat text-2xl animate-spin text-indigo-600 inline-block" />
-            <p className="text-sm text-slate-500">Memuat detail surat...</p>
+            <p className="text-sm text-[#475569]">Memuat detail surat...</p>
           </div>
         </div>
       </AppShell>
@@ -114,12 +114,12 @@ export default function LetterDetailPage({
   if (error || !letter) {
     return (
       <AppShell title="Detail Surat">
-        <div className="p-8 text-center max-w-lg mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+        <div className="p-8 text-center max-w-lg mx-auto bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl">
           <i className="bi bi-file-earmark-x text-4xl text-danger mb-3 block" />
           <h2 className="text-base font-bold text-slate-900 dark:text-white mb-1">
             Gagal Memuat Surat
           </h2>
-          <p className="text-sm text-slate-500 mb-4">{error || "Data tidak ditemukan."}</p>
+          <p className="text-sm text-[#475569] mb-4">{error || "Data tidak ditemukan."}</p>
           <Link href="/organizer/letters">
             <Button variant="outline">Kembali ke Daftar Surat</Button>
           </Link>
@@ -154,7 +154,7 @@ export default function LetterDetailPage({
         {/* Konten Utama / Preview Surat */}
         <div className="lg:col-span-8 space-y-6">
           {/* Card Lembar Surat (Printable) */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 sm:p-12 shadow-xs space-y-6 print:border-none print:shadow-none print:p-0">
+          <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl p-8 sm:p-12 shadow-xs space-y-6 print:border-none print:shadow-none print:p-0">
             {/* Kop Surat Sederhana */}
             <div className="border-b-2 border-slate-900 dark:border-slate-100 pb-4 text-center space-y-1">
               <h2 className="text-lg font-bold tracking-wider uppercase text-slate-900 dark:text-white">
@@ -228,7 +228,7 @@ export default function LetterDetailPage({
                   <p className="font-bold border-b border-slate-400 dark:border-slate-600 pb-1">
                     Pengurus UKM
                   </p>
-                  <p className="text-[10px] text-slate-500">Ketua / Sekretaris</p>
+                  <p className="text-[10px] text-[#475569]">Ketua / Sekretaris</p>
                 </div>
               </div>
             </div>
@@ -238,7 +238,7 @@ export default function LetterDetailPage({
         {/* Sidebar Info & Timeline Approval */}
         <div className="lg:col-span-4 space-y-6 print:hidden">
           {/* Card Status & Aksi */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center justify-between">
               Status Surat
               <Badge variant={statusVariantMap[letter.status] ?? "secondary"} dot>
@@ -247,20 +247,20 @@ export default function LetterDetailPage({
             </h3>
 
             <div className="space-y-2 text-xs">
-              <div className="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
-                <span className="text-slate-500">Jenis</span>
+              <div className="flex justify-between py-1 border-b border-slate-300 dark:border-slate-800">
+                <span className="text-[#475569]">Jenis</span>
                 <span className="font-semibold text-slate-800 dark:text-slate-200">
                   {letter.jenis === "surat_masuk" ? "Surat Masuk" : "Surat Keluar"}
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
-                <span className="text-slate-500">Prioritas</span>
+              <div className="flex justify-between py-1 border-b border-slate-300 dark:border-slate-800">
+                <span className="text-[#475569]">Prioritas</span>
                 <Badge variant={priorityVariantMap[letter.prioritas] ?? "secondary"} size="sm">
                   {letter.prioritas}
                 </Badge>
               </div>
-              <div className="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
-                <span className="text-slate-500">Dibuat Pada</span>
+              <div className="flex justify-between py-1 border-b border-slate-300 dark:border-slate-800">
+                <span className="text-[#475569]">Dibuat Pada</span>
                 <span className="text-slate-800 dark:text-slate-200">
                   {formatDateShort(letter.createdAt)}
                 </span>
@@ -312,7 +312,7 @@ export default function LetterDetailPage({
           </div>
 
           {/* Timeline Approval */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <i className="bi bi-clock-history text-indigo-600 dark:text-indigo-400" />
               Alur Pengajuan
@@ -325,7 +325,7 @@ export default function LetterDetailPage({
                 <p className="font-semibold text-slate-900 dark:text-slate-100">
                   Surat Dibuat
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-[#475569]">
                   {formatDateShort(letter.createdAt)}
                 </p>
               </div>
@@ -343,12 +343,12 @@ export default function LetterDetailPage({
                   className={`font-semibold ${
                     letter.status !== "draft"
                       ? "text-slate-900 dark:text-slate-100"
-                      : "text-slate-400"
+                      : "text-[#475569]"
                   }`}
                 >
                   Pengajuan Approval
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-[#475569]">
                   {letter.status !== "draft" ? "Selesai diajukan" : "Menunggu pengajuan"}
                 </p>
               </div>
@@ -370,12 +370,12 @@ export default function LetterDetailPage({
                       ? "text-success"
                       : letter.status === "ditolak"
                       ? "text-danger"
-                      : "text-slate-400"
+                      : "text-[#475569]"
                   }`}
                 >
                   {letter.status === "ditolak" ? "Ditolak" : "Disetujui"}
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-[#475569]">
                   {letter.status === "disetujui" || letter.status === "diarsip"
                     ? "Telah disetujui pimpinan"
                     : letter.status === "ditolak"

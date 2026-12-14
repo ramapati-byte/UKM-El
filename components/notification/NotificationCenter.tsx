@@ -84,7 +84,7 @@ export default function NotificationCenter() {
     <div className="relative inline-block" ref={dropdownRef}>
       <button
         onClick={() => setOpen(!open)}
-        className="relative p-2 rounded-xl text-[#475569] dark:text-slate-300 hover:bg-[#F1F5F9] hover:text-[#4F46E5] border border-transparent hover:border-[#CBD5E1] dark:hover:bg-slate-800 transition-colors focus:outline-none"
+        className="relative p-2 rounded-xl text-[#475569] dark:text-slate-300 hover:bg-[#F1F5F9] hover:text-[#4F46E5] border border-transparent hover:border-[#94A3B8] dark:hover:bg-slate-800 transition-colors focus:outline-none"
         aria-label="Pusat Notifikasi"
       >
         <i className="bi bi-bell text-lg"></i>
@@ -96,8 +96,8 @@ export default function NotificationCenter() {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-[min(24rem,calc(100vw-2rem))] bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-800 rounded-2xl shadow-[0_16px_40px_-12px_rgba(15,23,42,0.25)] z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-          <div className="p-4 bg-[#F1F5F9]/70 dark:bg-slate-800/50 border-b border-[#CBD5E1] dark:border-slate-800 flex items-center justify-between gap-3">
+        <div className="absolute right-0 mt-2 w-[min(24rem,calc(100vw-2rem))] bg-white dark:bg-slate-900 border border-[#94A3B8] dark:border-slate-800 rounded-2xl shadow-[0_16px_40px_-12px_rgba(15,23,42,0.25)] z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+          <div className="p-4 bg-[#F1F5F9] dark:bg-slate-800/50 border-b border-[#94A3B8] dark:border-slate-800 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-bold text-[#0F172A] dark:text-white">
                 Notifikasi
@@ -120,8 +120,8 @@ export default function NotificationCenter() {
 
           <div className="max-h-80 overflow-y-auto divide-y divide-slate-200 dark:divide-slate-800 custom-scrollbar">
             {notifications.length === 0 ? (
-              <div className="py-10 px-4 text-center text-xs text-[#64748B] dark:text-slate-400">
-                <span className="w-12 h-12 rounded-2xl bg-[#F1F5F9] border border-[#CBD5E1] flex items-center justify-center mx-auto mb-3">
+              <div className="py-10 px-4 text-center text-xs text-[#475569] dark:text-slate-400">
+                <span className="w-12 h-12 rounded-2xl bg-[#F1F5F9] border border-[#94A3B8] flex items-center justify-center mx-auto mb-3">
                   <i className="bi bi-bell-slash text-xl" aria-hidden="true" />
                 </span>
                 Tidak ada notifikasi baru
@@ -144,10 +144,10 @@ export default function NotificationCenter() {
                       <p className="text-xs font-bold text-[#0F172A] dark:text-slate-100 leading-snug">
                         {n.judul}
                       </p>
-                      <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5 leading-relaxed">
+                      <p className="text-xs text-[#475569] dark:text-slate-400 mt-0.5 leading-relaxed">
                         {n.pesan}
                       </p>
-                      <p className="text-[10px] text-[#64748B] mt-1.5">
+                      <p className="text-[10px] text-[#475569] mt-1.5">
                         {n.dibuatPada}
                       </p>
                     </div>

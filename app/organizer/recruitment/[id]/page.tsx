@@ -296,7 +296,7 @@ export default function RecruitmentDetailPage() {
                 disabled={!isDraft}
               />
               {isDraft && (
-                <div className="flex justify-end pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div className="flex justify-end pt-2 border-t border-slate-300 dark:border-slate-800">
                   <Button variant="primary" loading={saving} onClick={handleSaveFields}>
                     Simpan Field
                   </Button>
@@ -310,7 +310,7 @@ export default function RecruitmentDetailPage() {
         {activeTab === "pipeline" && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-sm text-[#475569] dark:text-slate-400">
                 Total <strong>{applicants.length}</strong> pendaftar. Klik kartu untuk detail, hover untuk aksi.
               </p>
             </div>

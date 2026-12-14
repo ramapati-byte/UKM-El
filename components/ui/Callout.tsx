@@ -18,28 +18,28 @@ const VARIANT_MAP: Record<
 > = {
   info: {
     bg: "bg-blue-50 dark:bg-blue-950/30",
-    border: "border-blue-200 dark:border-blue-800/60",
+    border: "border-blue-300 dark:border-blue-800/60",
     text: "text-[#0F172A] dark:text-blue-100",
     iconColor: "text-[#2563EB] dark:text-blue-400",
     defaultIcon: "bi-info-circle-fill",
   },
   success: {
     bg: "bg-emerald-50 dark:bg-emerald-950/30",
-    border: "border-emerald-200 dark:border-emerald-800/60",
+    border: "border-emerald-300 dark:border-emerald-800/60",
     text: "text-[#0F172A] dark:text-emerald-100",
     iconColor: "text-[#059669] dark:text-emerald-400",
     defaultIcon: "bi-check-circle-fill",
   },
   warning: {
     bg: "bg-amber-50 dark:bg-amber-950/30",
-    border: "border-amber-200 dark:border-amber-800/60",
+    border: "border-amber-300 dark:border-amber-800/60",
     text: "text-[#0F172A] dark:text-amber-100",
     iconColor: "text-[#D97706] dark:text-amber-400",
     defaultIcon: "bi-exclamation-triangle-fill",
   },
   danger: {
     bg: "bg-red-50 dark:bg-red-950/30",
-    border: "border-red-200 dark:border-red-800/60",
+    border: "border-red-300 dark:border-red-800/60",
     text: "text-[#0F172A] dark:text-red-100",
     iconColor: "text-[#DC2626] dark:text-red-400",
     defaultIcon: "bi-x-octagon-fill",

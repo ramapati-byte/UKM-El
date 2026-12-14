@@ -202,7 +202,7 @@ export default function CreateEventPage() {
                 <i className="bi bi-check-circle text-4xl" aria-hidden="true" />
               </div>
               <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">Tersimpan!</h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-sm text-[#475569] dark:text-slate-400">
                 Event berhasil dipublikasikan. Mengarahkan ke halaman Kelola Event...
               </p>
             </CardBody>
@@ -324,24 +324,24 @@ export default function CreateEventPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <label className="cursor-pointer relative">
                     <input type="radio" name="is_public" value="public" checked={eventData.is_public === 'public'} onChange={handleEventChange} className="peer sr-only" />
-                    <div className="p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/50 peer-checked:border-indigo-500 peer-checked:bg-indigo-50/50 dark:peer-checked:bg-indigo-950/40 transition-all">
+                    <div className="p-4 rounded-xl border-2 border-slate-400 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/50 peer-checked:border-indigo-500 peer-checked:bg-indigo-50/50 dark:peer-checked:bg-indigo-950/40 transition-all">
                       <span className="flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-100 mb-1">
                         <i className="bi bi-globe2 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
                         Publik
                       </span>
-                      <span className="block text-xs text-slate-500 dark:text-slate-400 font-medium">
+                      <span className="block text-xs text-[#475569] dark:text-slate-400 font-medium">
                         Ditampilkan ke semua orang di halaman depan.
                       </span>
                     </div>
                   </label>
                   <label className="cursor-pointer relative">
                     <input type="radio" name="is_public" value="internal" checked={eventData.is_public === 'internal'} onChange={handleEventChange} className="peer sr-only" />
-                    <div className="p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/50 peer-checked:border-sky-500 peer-checked:bg-sky-50/50 dark:peer-checked:bg-sky-950/40 transition-all">
+                    <div className="p-4 rounded-xl border-2 border-slate-400 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/50 peer-checked:border-sky-500 peer-checked:bg-sky-50/50 dark:peer-checked:bg-sky-950/40 transition-all">
                       <span className="flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-100 mb-1">
                         <i className="bi bi-lock text-sky-600 dark:text-sky-400" aria-hidden="true" />
                         Internal
                       </span>
-                      <span className="block text-xs text-slate-500 dark:text-slate-400 font-medium">
+                      <span className="block text-xs text-[#475569] dark:text-slate-400 font-medium">
                         Hanya untuk orang yang memiliki akun dan login.
                       </span>
                     </div>
@@ -360,7 +360,7 @@ export default function CreateEventPage() {
                 helper="Isi 0 jika tidak ada batasan kapasitas untuk event ini."
               />
 
-              <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
+              <div className="border-t border-slate-300 dark:border-slate-800 pt-4">
                 <label className="flex items-center cursor-pointer mb-4 w-fit group">
                   <div className="relative">
                     <input type="checkbox" name="enable_penalty" checked={eventData.enable_penalty} onChange={handleEventChange} className="sr-only peer" />
@@ -452,7 +452,7 @@ export default function CreateEventPage() {
                   <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                     Poster Event
                   </label>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  <p className="text-xs text-[#475569] dark:text-slate-400 font-medium">
                     Format: JPG/PNG. Maks 2MB.
                   </p>
                 </div>
@@ -470,11 +470,11 @@ export default function CreateEventPage() {
                         <img src={posterPreview} alt="Preview" className="h-40 w-auto rounded-lg object-contain shadow-md" />
                       ) : (
                         <>
-                          <i className="bi bi-image text-4xl mb-3 text-slate-400" aria-hidden="true" />
-                          <p className="mb-2 text-sm text-slate-500 dark:text-slate-400 font-semibold">
+                          <i className="bi bi-image text-4xl mb-3 text-[#475569]" aria-hidden="true" />
+                          <p className="mb-2 text-sm text-[#475569] dark:text-slate-400 font-semibold">
                             <span className="text-indigo-600 dark:text-indigo-400">Klik untuk upload</span> atau drag and drop
                           </p>
-                          <p className="text-xs text-slate-400 dark:text-slate-500 font-medium">PNG, JPG or GIF</p>
+                          <p className="text-xs text-[#475569] dark:text-slate-400 font-medium">PNG, JPG or GIF</p>
                         </>
                       )}
                     </div>
@@ -504,10 +504,10 @@ export default function CreateEventPage() {
 
             <CardBody className="space-y-4">
               {sponsors.length === 0 ? (
-                <div className="text-center py-10 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50/50 dark:bg-slate-800/30">
+                <div className="text-center py-10 border-2 border-dashed border-slate-400 dark:border-slate-800 rounded-xl bg-slate-50/50 dark:bg-slate-800/30">
                   <i className="bi bi-hand-thumbs-up text-4xl text-slate-300 dark:text-slate-600 mb-3 block" aria-hidden="true" />
-                  <p className="text-sm font-bold text-slate-500 dark:text-slate-400">Belum ada sponsor event.</p>
-                  <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
+                  <p className="text-sm font-bold text-[#475569] dark:text-slate-400">Belum ada sponsor event.</p>
+                  <p className="text-xs text-[#475569] dark:text-slate-400 mt-1">
                     Klik tombol &quot;Tambah Sponsor&quot; di atas untuk mulai menambahkan logo dan nama sponsor.
                   </p>
                 </div>
@@ -515,7 +515,7 @@ export default function CreateEventPage() {
                 sponsors.map((sp, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col md:flex-row gap-4 items-end bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors"
+                    className="flex flex-col md:flex-row gap-4 items-end bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-400 dark:border-slate-800 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors"
                   >
                     <div className="flex-1 w-full">
                       <Input
@@ -538,10 +538,10 @@ export default function CreateEventPage() {
                           <img
                             src={sp.logoPreview}
                             alt="Logo preview"
-                            className="h-11 w-11 object-contain rounded-lg border border-slate-200 dark:border-slate-700 p-1 bg-slate-50 dark:bg-slate-800"
+                            className="h-11 w-11 object-contain rounded-lg border border-slate-400 dark:border-slate-700 p-1 bg-slate-50 dark:bg-slate-800"
                           />
                         ) : (
-                          <div className="h-11 w-11 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-400 shrink-0">
+                          <div className="h-11 w-11 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-[#475569] shrink-0">
                             <i className="bi bi-image" aria-hidden="true" />
                           </div>
                         )}
@@ -550,7 +550,7 @@ export default function CreateEventPage() {
                           required
                           accept="image/*"
                           onChange={(e) => handleSponsorLogoChange(idx, e)}
-                          className="w-full text-xs text-slate-500 dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 dark:file:bg-indigo-950/60 file:text-indigo-700 dark:file:text-indigo-300 file:font-semibold border border-slate-300 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 cursor-pointer"
+                          className="w-full text-xs text-[#475569] dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 dark:file:bg-indigo-950/60 file:text-indigo-700 dark:file:text-indigo-300 file:font-semibold border border-slate-300 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 cursor-pointer"
                         />
                       </div>
                     </div>

@@ -145,7 +145,7 @@ export default function FormFieldBuilder({ fields, onChange, disabled = false }:
       {/* List field */}
       <div className="space-y-2 mb-4">
         {fields.length === 0 && (
-          <div className="text-center py-8 text-sm text-slate-400 dark:text-slate-500 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
+          <div className="text-center py-8 text-sm text-[#475569] dark:text-slate-400 border-2 border-dashed border-slate-400 dark:border-slate-700 rounded-xl">
             <i className="bi bi-layout-text-window text-2xl block mb-1" aria-hidden="true" />
             Belum ada field. Tambahkan field di bawah.
           </div>
@@ -153,7 +153,7 @@ export default function FormFieldBuilder({ fields, onChange, disabled = false }:
         {fields.map((field, idx) => (
           <div
             key={field.id}
-            className="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3"
+            className="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-400 dark:border-slate-700 rounded-xl px-4 py-3"
           >
             {/* urutan */}
             <span className="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 text-xs font-bold flex items-center justify-center shrink-0">
@@ -170,7 +170,7 @@ export default function FormFieldBuilder({ fields, onChange, disabled = false }:
                   <span className="text-[10px] text-red-500 font-medium">Wajib</span>
                 )}
               </div>
-              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <div className="flex items-center gap-2 text-xs text-[#475569] dark:text-slate-400 mt-0.5">
                 <span className="bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full">
                   {FIELD_TYPE_LABELS[field.fieldType]}
                 </span>
@@ -189,7 +189,7 @@ export default function FormFieldBuilder({ fields, onChange, disabled = false }:
                   type="button"
                   onClick={() => moveUp(idx)}
                   disabled={idx === 0}
-                  className="p-1.5 rounded text-slate-400 hover:text-slate-600 disabled:opacity-30"
+                  className="p-1.5 rounded text-[#475569] hover:text-slate-600 disabled:opacity-30"
                   aria-label="Pindah ke atas"
                 >
                   <i className="bi bi-arrow-up" />
@@ -198,7 +198,7 @@ export default function FormFieldBuilder({ fields, onChange, disabled = false }:
                   type="button"
                   onClick={() => moveDown(idx)}
                   disabled={idx === fields.length - 1}
-                  className="p-1.5 rounded text-slate-400 hover:text-slate-600 disabled:opacity-30"
+                  className="p-1.5 rounded text-[#475569] hover:text-slate-600 disabled:opacity-30"
                   aria-label="Pindah ke bawah"
                 >
                   <i className="bi bi-arrow-down" />
@@ -291,7 +291,7 @@ export default function FormFieldBuilder({ fields, onChange, disabled = false }:
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Pilihan <span className="text-red-500">*</span>
-                <span className="text-slate-400 font-normal ml-1">(pisahkan dengan koma)</span>
+                <span className="text-[#475569] font-normal ml-1">(pisahkan dengan koma)</span>
               </label>
               <input
                 type="text"
@@ -309,7 +309,7 @@ export default function FormFieldBuilder({ fields, onChange, disabled = false }:
           {/* Placeholder */}
           <div>
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-              Placeholder <span className="text-slate-400 font-normal">(opsional)</span>
+              Placeholder <span className="text-[#475569] font-normal">(opsional)</span>
             </label>
             <input
               type="text"

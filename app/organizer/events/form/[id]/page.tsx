@@ -185,7 +185,7 @@ export default function AturFormPage() {
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               Kelola Form Pendaftaran
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[#475569] dark:text-slate-400 mt-0.5">
               Nama dan Email akan otomatis ditanyakan oleh sistem.
             </p>
           </div>
@@ -236,7 +236,7 @@ export default function AturFormPage() {
                     />
                   </div>
                 ) : (
-                  <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <div className="divide-y divide-slate-300 dark:divide-slate-800">
                     {fields.map((field) => (
                       <div
                         key={field.id}
@@ -252,7 +252,7 @@ export default function AturFormPage() {
                                 {field.label}
                               </h4>
                               {field.placeholder && (
-                                <p className="text-xs text-slate-400 dark:text-slate-500 truncate mt-0.5">
+                                <p className="text-xs text-[#475569] dark:text-slate-400 truncate mt-0.5">
                                   Placeholder: {field.placeholder}
                                 </p>
                               )}
@@ -370,7 +370,7 @@ export default function AturFormPage() {
               placeholder="Teks bantuan (opsional)"
             />
 
-            <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-400 dark:border-slate-800">
               <input
                 type="checkbox"
                 id="req"

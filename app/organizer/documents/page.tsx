@@ -159,8 +159,8 @@ export default function DocumentsPage() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* Sidebar Folder */}
           <div className="md:col-span-4 lg:col-span-3 space-y-4">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs">
-              <h3 className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">
+            <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+              <h3 className="text-xs font-bold text-[#475569] dark:text-slate-400 uppercase tracking-wider mb-3">
                 Kategori Folder
               </h3>
               <ul className="space-y-1">
@@ -201,10 +201,10 @@ export default function DocumentsPage() {
           {/* Konten Dokumen */}
           <div className="md:col-span-8 lg:col-span-9 space-y-4">
             {/* Filter Bar */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+            <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl p-4 shadow-xs">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                  <label className="block text-xs font-semibold text-[#475569] dark:text-slate-400 mb-1">
                     Pencarian
                   </label>
                   <Input
@@ -216,7 +216,7 @@ export default function DocumentsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                  <label className="block text-xs font-semibold text-[#475569] dark:text-slate-400 mb-1">
                     Tipe Dokumen
                   </label>
                   <Select
@@ -256,12 +256,12 @@ export default function DocumentsPage() {
             </div>
 
             {error ? (
-              <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+              <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl">
                 <p className="text-danger mb-4">{error}</p>
                 <Button onClick={load}>Coba Lagi</Button>
               </div>
             ) : (
-              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+              <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
                 <DataTable
                   loading={loading}
                   columns={[
@@ -274,7 +274,7 @@ export default function DocumentsPage() {
                             {row.judul}
                           </p>
                           {row.deskripsi && (
-                            <p className="text-xs text-slate-500 truncate max-w-sm">
+                            <p className="text-xs text-[#475569] truncate max-w-sm">
                               {row.deskripsi}
                             </p>
                           )}
@@ -322,8 +322,8 @@ export default function DocumentsPage() {
                 />
 
                 {totalPages > 1 && (
-                  <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
-                    <span className="text-xs text-slate-500">
+                  <div className="p-4 border-t border-slate-400 dark:border-slate-800 flex justify-between items-center">
+                    <span className="text-xs text-[#475569]">
                       Total {total} dokumen
                     </span>
                     <Pagination
@@ -398,7 +398,7 @@ export default function DocumentsPage() {
               </label>
               <input
                 type="file"
-                className="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 dark:file:bg-indigo-950 dark:file:text-indigo-300"
+                className="w-full text-xs text-[#475569] file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 dark:file:bg-indigo-950 dark:file:text-indigo-300"
               />
             </div>
             <div>
@@ -414,7 +414,7 @@ export default function DocumentsPage() {
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex justify-end gap-2 pt-4 border-t border-slate-300 dark:border-slate-800">
               <Button
                 type="button"
                 variant="outline"

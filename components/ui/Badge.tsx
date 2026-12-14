@@ -19,16 +19,16 @@ const VARIANT_MAP: Record<ExtendedBadgeVariant, string> = {
   gemini:
     "bg-indigo-50 text-[#4F46E5] border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60 font-bold",
   sunrise:
-    "bg-amber-50 text-[#D97706] border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60 font-bold",
+    "bg-amber-50 text-[#B45309] border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60 font-bold",
   success:
-    "bg-emerald-50 dark:bg-emerald-950/70 text-[#059669] dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60",
-  info: "bg-blue-50 dark:bg-blue-950/70 text-[#2563EB] dark:text-blue-300 border-blue-200 dark:border-blue-800/60",
+    "bg-emerald-50 dark:bg-emerald-950/70 text-[#047857] dark:text-emerald-300 border-emerald-300 dark:border-emerald-800/60",
+  info: "bg-blue-50 dark:bg-blue-950/70 text-[#1D4ED8] dark:text-blue-300 border-blue-300 dark:border-blue-800/60",
   warning:
-    "bg-amber-50 dark:bg-amber-950/70 text-[#D97706] dark:text-amber-300 border-amber-200 dark:border-amber-800/60",
+    "bg-amber-50 dark:bg-amber-950/70 text-[#B45309] dark:text-amber-300 border-amber-300 dark:border-amber-800/60",
   danger:
-    "bg-red-50 dark:bg-red-950/70 text-[#DC2626] dark:text-red-300 border-red-200 dark:border-red-800/60",
+    "bg-red-50 dark:bg-red-950/70 text-[#B91C1C] dark:text-red-300 border-red-300 dark:border-red-800/60",
   secondary:
-    "bg-slate-100 dark:bg-slate-800 text-[#475569] dark:text-slate-300 border-[#CBD5E1] dark:border-slate-700",
+    "bg-[#E2E8F0] dark:bg-slate-800 text-[#334155] dark:text-slate-300 border-[#94A3B8] dark:border-slate-700",
 };
 
 const DOT_MAP: Record<ExtendedBadgeVariant, string> = {

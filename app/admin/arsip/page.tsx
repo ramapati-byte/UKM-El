@@ -87,7 +87,7 @@ export default function BemArchivePage() {
         <div className="bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-white/[0.08] rounded-2xl p-4 shadow-2xs">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-semibold text-[#475569] dark:text-slate-400 mb-1">
                 Pencarian
               </label>
               <Input
@@ -97,7 +97,7 @@ export default function BemArchivePage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-semibold text-[#475569] dark:text-slate-400 mb-1">
                 Kategori Data
               </label>
               <Select value={kategori} onChange={(v: string) => setKategori(v)}>
@@ -143,7 +143,7 @@ export default function BemArchivePage() {
                   <p className="font-semibold text-slate-900 dark:text-white">
                     {row.judul}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#475569]">
                     Penyelenggara: {row.penyelenggaraAsal}
                   </p>
                 </div>

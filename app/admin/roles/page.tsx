@@ -31,7 +31,7 @@ export default function RolesPage() {
   return (
     <AppShell title="Roles & Permission" subtitle="Matriks role dan izin akses">
       <PageHeader title="Manajemen Role & Permission" />
-      <div className="p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded overflow-x-auto">
+      <div className="p-6 bg-white dark:bg-slate-800 border border-slate-400 dark:border-slate-700 rounded overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <thead>
             <tr className="bg-slate-100 dark:bg-slate-700">
@@ -45,7 +45,7 @@ export default function RolesPage() {
           </thead>
           <tbody>
             {matrix.map(row => (
-              <tr key={row.role} className="border-b border-slate-100 dark:border-slate-700">
+              <tr key={row.role} className="border-b border-slate-300 dark:border-slate-700">
                 <td className="p-3 text-slate-900 dark:text-white font-medium">{row.role}</td>
                 {row.permissions.map(perm => (
                   <td key={perm.key} className="p-3 text-center">

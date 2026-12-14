@@ -141,7 +141,7 @@ export default function KeuanganEventPage() {
       render: (rec) => (
         <div>
           <p className="font-semibold text-slate-800 dark:text-slate-100">{rec.nama_peserta}</p>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-[11px] text-[#475569] dark:text-slate-400 mt-0.5">
             NIM: {rec.nim} • {rec.email}
           </p>
         </div>
@@ -185,7 +185,7 @@ export default function KeuanganEventPage() {
       key: "tanggal",
       header: "Tanggal Daftar",
       render: (rec) => (
-        <span className="text-slate-500 dark:text-slate-400 font-medium">
+        <span className="text-[#475569] dark:text-slate-400 font-medium">
           {new Date(rec.tanggal).toLocaleDateString("id-ID", {
             day: "numeric",
             month: "short",
@@ -266,26 +266,26 @@ export default function KeuanganEventPage() {
             </CardTools>
           </CardHeader>
           <CardBody>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:divide-x divide-slate-100 dark:divide-slate-800">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:divide-x divide-slate-300 dark:divide-slate-800">
               <div className="space-y-3">
                 <h4 className="font-bold text-sm text-slate-700 dark:text-slate-200">
                   1. Pemasukan Tiket Event
                 </h4>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500 dark:text-slate-400 font-semibold">Registrasi Lunas:</span>
+                  <span className="text-[#475569] dark:text-slate-400 font-semibold">Registrasi Lunas:</span>
                   <span className="font-bold text-emerald-600 dark:text-emerald-400">
                     {formatRupiah(stats?.total_pendaftaran_lunas || 0)}
                   </span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500 dark:text-slate-400 font-semibold">
+                  <span className="text-[#475569] dark:text-slate-400 font-semibold">
                     Registrasi Tertunda (Belum Lunas):
                   </span>
                   <span className="font-bold text-amber-600 dark:text-amber-400">
                     {formatRupiah(stats?.total_pendaftaran_belum_lunas || 0)}
                   </span>
                 </div>
-                <div className="border-t border-dashed border-slate-200 dark:border-slate-800 pt-2 flex justify-between items-center text-xs font-bold">
+                <div className="border-t border-dashed border-slate-400 dark:border-slate-800 pt-2 flex justify-between items-center text-xs font-bold">
                   <span className="text-slate-700 dark:text-slate-200">Subtotal Tiket:</span>
                   <span className="text-indigo-600 dark:text-indigo-400">
                     {formatRupiah(
@@ -296,12 +296,12 @@ export default function KeuanganEventPage() {
                 </div>
               </div>
 
-              <div className="space-y-3 md:pl-6 pt-4 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
+              <div className="space-y-3 md:pl-6 pt-4 md:pt-0 border-t md:border-t-0 border-slate-300 dark:border-slate-800">
                 <h4 className="font-bold text-sm text-slate-700 dark:text-slate-200">
                   2. Pemasukan Denda Keterlambatan/Absen
                 </h4>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500 dark:text-slate-400 font-semibold">
+                  <span className="text-[#475569] dark:text-slate-400 font-semibold">
                     Denda Terbayar (Lunas):
                   </span>
                   <span className="font-bold text-emerald-600 dark:text-emerald-400">
@@ -309,14 +309,14 @@ export default function KeuanganEventPage() {
                   </span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500 dark:text-slate-400 font-semibold">
+                  <span className="text-[#475569] dark:text-slate-400 font-semibold">
                     Denda Aktif (Belum Lunas):
                   </span>
                   <span className="font-bold text-amber-600 dark:text-amber-400">
                     {formatRupiah(stats?.total_denda_belum_lunas || 0)}
                   </span>
                 </div>
-                <div className="border-t border-dashed border-slate-200 dark:border-slate-800 pt-2 flex justify-between items-center text-xs font-bold">
+                <div className="border-t border-dashed border-slate-400 dark:border-slate-800 pt-2 flex justify-between items-center text-xs font-bold">
                   <span className="text-slate-700 dark:text-slate-200">Subtotal Denda:</span>
                   <span className="text-indigo-600 dark:text-indigo-400">
                     {formatRupiah(
@@ -343,7 +343,7 @@ export default function KeuanganEventPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#475569] dark:text-slate-400">
               <i className="bi bi-funnel" aria-hidden="true" /> Filter:
             </div>
             <div className="min-w-[200px]">
@@ -381,7 +381,7 @@ export default function KeuanganEventPage() {
           <CardHeader>
             <CardTitle icon="bi-receipt">Transaksi Keuangan</CardTitle>
             <CardTools>
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold text-[#475569] dark:text-slate-400">
                 {filteredRecords.length} data
               </span>
             </CardTools>
@@ -404,7 +404,7 @@ export default function KeuanganEventPage() {
               totalPages={totalPages}
               totalRecords={filteredRecords.length}
               onPageChange={setCurrentPage}
-              className="border-t border-slate-100 dark:border-slate-800"
+              className="border-t border-slate-300 dark:border-slate-800"
             />
           )}
         </Card>

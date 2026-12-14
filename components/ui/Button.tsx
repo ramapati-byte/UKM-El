@@ -33,7 +33,7 @@ const VARIANT_MAP: Record<ButtonVariant, string> = {
   sunrise:
     "bg-[#D97706] hover:bg-[#B45309] active:bg-[#92400E] text-white shadow-sm shadow-amber-600/20 focus:ring-[#D97706]/30 font-bold",
   secondary:
-    "bg-[#0F172A] hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white shadow-xs focus:ring-slate-500/30",
+    "bg-[#E2E8F0] hover:bg-[#CBD5E1] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0F172A] dark:text-slate-100 border border-[#94A3B8] dark:border-slate-600 shadow-2xs focus:ring-[#64748B]/40",
   success:
     "bg-[#059669] hover:bg-[#047857] text-white shadow-xs shadow-emerald-600/20 focus:ring-[#059669]/30",
   danger:
@@ -42,9 +42,9 @@ const VARIANT_MAP: Record<ButtonVariant, string> = {
     "bg-[#D97706] hover:bg-[#B45309] text-white font-bold shadow-xs shadow-amber-500/20 focus:ring-[#D97706]/30",
   info: "bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-xs shadow-blue-600/20 focus:ring-[#2563EB]/30",
   outline:
-    "border border-[#CBD5E1] dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 text-[#0F172A] dark:text-slate-200 focus:ring-[#4F46E5]/20 shadow-2xs hover:border-slate-400 dark:hover:border-slate-600",
+    "border border-[#94A3B8] dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 text-[#0F172A] dark:text-slate-200 focus:ring-[#4F46E5]/20 shadow-2xs hover:border-[#64748B] dark:hover:border-slate-600",
   ghost:
-    "hover:bg-[#F1F5F9] dark:hover:bg-slate-800/70 text-[#0F172A] dark:text-slate-300 focus:ring-slate-400/20",
+    "hover:bg-[#E2E8F0] dark:hover:bg-slate-800/70 text-[#334155] dark:text-slate-300 focus:ring-slate-400/20",
 };
 
 const SIZE_MAP: Record<ButtonSize, string> = {

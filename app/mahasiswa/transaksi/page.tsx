@@ -112,7 +112,7 @@ export default function RiwayatTransaksiPage() {
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
-                <i className="bi bi-calendar-event text-slate-500" aria-hidden="true" />
+                <i className="bi bi-calendar-event text-[#475569]" aria-hidden="true" />
               </div>
             )}
           </div>
@@ -125,7 +125,7 @@ export default function RiwayatTransaksiPage() {
                 </Badge>
               )}
             </div>
-            <div className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 font-mono inline-block">
+            <div className="text-[10px] bg-slate-100 dark:bg-slate-800 text-[#475569] dark:text-slate-400 px-1.5 py-0.5 rounded border border-slate-400 dark:border-slate-700 font-mono inline-block">
               #{row.kode_unik}
             </div>
           </div>
@@ -180,7 +180,7 @@ export default function RiwayatTransaksiPage() {
               Lihat {row.tickets.length} Tiket
             </Link>
           ) : (
-            <span className="text-xs text-slate-400 italic">Closed</span>
+            <span className="text-xs text-[#475569] italic">Closed</span>
           )}
         </div>
       ),
@@ -247,7 +247,7 @@ export default function RiwayatTransaksiPage() {
                     ? "bg-amber-500"
                     : "bg-slate-300";
                 return (
-                  <div className="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 relative overflow-hidden">
+                  <div className="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-400 dark:border-slate-800 relative overflow-hidden">
                     <div className={`absolute top-0 left-0 w-1.5 h-full ${borderColor}`} />
                     <div className="pl-3">
                       <div className="flex justify-between items-start gap-2 mb-2">
@@ -256,12 +256,12 @@ export default function RiwayatTransaksiPage() {
                         </h3>
                        <div className="shrink-0">{getStatusBadge(row.status_pembayaran)}</div>
                       </div>
-                      <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mb-3">
+                      <p className="text-[10px] text-[#475569] dark:text-slate-400 font-mono mb-3">
                         ID: #{row.kode_unik}
                       </p>
                       <div className="grid grid-cols-2 gap-4 text-xs text-slate-600 dark:text-slate-300 mb-4 bg-slate-50 dark:bg-slate-800/40 p-3 rounded-lg">
                         <div>
-                          <p className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">
+                          <p className="text-[10px] text-[#475569] dark:text-slate-400 uppercase font-bold">
                             Waktu
                           </p>
                           <p className="font-medium">
@@ -274,7 +274,7 @@ export default function RiwayatTransaksiPage() {
                           </p>
                         </div>
                         <div className="text-right">
-                          <p className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">
+                          <p className="text-[10px] text-[#475569] dark:text-slate-400 uppercase font-bold">
                             Total
                           </p>
                           <p className="font-bold text-slate-800 dark:text-slate-100">

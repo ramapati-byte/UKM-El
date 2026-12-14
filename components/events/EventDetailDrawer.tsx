@@ -63,14 +63,14 @@ export default function EventDetailDrawer({
         </h3>
 
         {/* Informasi Utama */}
-        <div className="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-4 space-y-2.5 text-xs text-slate-700 dark:text-slate-200 border border-slate-100 dark:border-slate-800">
+        <div className="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-4 space-y-2.5 text-xs text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-800">
           <div className="flex items-start gap-2.5">
             <i className="bi bi-calendar-check text-indigo-500 text-sm mt-0.5 shrink-0" aria-hidden="true" />
             <div>
               <p className="font-semibold text-slate-900 dark:text-slate-100">
                 {formatDateLong(event.starts_at)}
               </p>
-              <p className="text-slate-500 dark:text-slate-400">
+              <p className="text-[#475569] dark:text-slate-400">
                 {formatTime(event.starts_at)}
                 {event.ends_at && ` - ${formatTime(event.ends_at)}`}
               </p>
@@ -83,7 +83,7 @@ export default function EventDetailDrawer({
               <p className="font-semibold text-slate-900 dark:text-slate-100">
                 {event.room_name || "Lokasi Kampus"}
               </p>
-              <p className="text-slate-500 dark:text-slate-400">
+              <p className="text-[#475569] dark:text-slate-400">
                 {event.room_id ? "Ruangan Terverifikasi Sistem" : "Lokasi Bebas"}
               </p>
             </div>
@@ -95,7 +95,7 @@ export default function EventDetailDrawer({
               <p className="font-semibold text-slate-900 dark:text-slate-100">
                 ID Event #{event.id}
               </p>
-              <p className="text-slate-500 dark:text-slate-400">
+              <p className="text-[#475569] dark:text-slate-400">
                 Agenda tersinkronisasi di kalender BEM El Rahma
               </p>
             </div>

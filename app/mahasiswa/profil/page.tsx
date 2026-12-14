@@ -151,7 +151,7 @@ export default function ProfilPage() {
                   <img
                     src={fotoPreview}
                     alt="Foto profil"
-                    className="w-full h-full rounded-full object-cover border-2 border-slate-100 dark:border-slate-800"
+                    className="w-full h-full rounded-full object-cover border-2 border-slate-300 dark:border-slate-800"
                   />
                 ) : (
                   <div className="w-full h-full rounded-full bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center">
@@ -169,21 +169,21 @@ export default function ProfilPage() {
               <div className="mt-2">
                 <Badge variant="primary">Mahasiswa</Badge>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
+              <p className="text-xs text-[#475569] dark:text-slate-400 mt-2">
                 NIM: {profile?.nim || "-"}
               </p>
 
-              <div className="mt-5 pt-5 border-t border-slate-100 dark:border-slate-800 space-y-2 text-left text-xs">
+              <div className="mt-5 pt-5 border-t border-slate-300 dark:border-slate-800 space-y-2 text-left text-xs">
                 <p className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
-                  <i className="bi bi-envelope text-slate-400" aria-hidden="true" />
+                  <i className="bi bi-envelope text-[#475569]" aria-hidden="true" />
                   <span className="truncate">{profile?.email || "-"}</span>
                 </p>
                 <p className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
-                  <i className="bi bi-telephone text-slate-400" aria-hidden="true" />
+                  <i className="bi bi-telephone text-[#475569]" aria-hidden="true" />
                   <span>{form.no_hp_mahasiswa || "-"}</span>
                 </p>
                 <p className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
-                  <i className="bi bi-mortarboard text-slate-400" aria-hidden="true" />
+                  <i className="bi bi-mortarboard text-[#475569]" aria-hidden="true" />
                   <span>{form.prodi || "-"}</span>
                 </p>
               </div>
@@ -213,7 +213,7 @@ export default function ProfilPage() {
                       onChange={handleFotoChange}
                       className="block w-full text-slate-700 dark:text-slate-300 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 dark:file:bg-indigo-950/60 file:text-indigo-700 dark:file:text-indigo-300 hover:file:bg-indigo-100 transition-all cursor-pointer border border-slate-300 dark:border-slate-700 rounded-lg"
                     />
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    <p className="text-xs text-[#475569] dark:text-slate-400 mt-1">
                       Maksimal 5MB (JPG, PNG)
                     </p>
                   </div>
@@ -271,7 +271,7 @@ export default function ProfilPage() {
                     />
                   </div>
 
-                  <div className="border-t border-slate-100 dark:border-slate-800 pt-6">
+                  <div className="border-t border-slate-300 dark:border-slate-800 pt-6">
                     <h4 className="text-sm font-bold text-slate-800 dark:text-slate-100 mb-4 flex items-center gap-2">
                       <i className="bi bi-key text-amber-500" aria-hidden="true" />
                       Ganti Password
@@ -290,7 +290,7 @@ export default function ProfilPage() {
                         onChange={(e) => setForm({ ...form, konfirmasi_password: e.target.value })}
                       />
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
+                    <p className="text-xs text-[#475569] dark:text-slate-400 mt-2">
                       * Kosongkan jika tidak ingin mengubah password.
                     </p>
                   </div>

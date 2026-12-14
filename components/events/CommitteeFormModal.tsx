@@ -171,7 +171,7 @@ export default function CommitteeFormModal({
                   <p className="font-bold text-xs text-slate-900 dark:text-slate-100">
                     {selectedStudent.nama_lengkap}
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] text-[#475569] dark:text-slate-400">
                     NIM: {selectedStudent.nim} • {selectedStudent.email}
                   </p>
                 </div>
@@ -194,7 +194,7 @@ export default function CommitteeFormModal({
               />
 
               {searching && (
-                <div className="absolute right-3 top-2.5 text-xs text-slate-400 flex items-center gap-1.5">
+                <div className="absolute right-3 top-2.5 text-xs text-[#475569] flex items-center gap-1.5">
                   <i className="bi bi-arrow-repeat animate-spin text-sm" aria-hidden="true" />
                   <span>Mencari...</span>
                 </div>
@@ -202,7 +202,7 @@ export default function CommitteeFormModal({
 
               {/* Dropdown Hasil Pencarian */}
               {searchResults.length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl z-20 max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
+                <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl shadow-xl z-20 max-h-48 overflow-y-auto divide-y divide-slate-300 dark:divide-slate-800">
                   {searchResults.map((m) => (
                     <button
                       key={m.id}
@@ -214,7 +214,7 @@ export default function CommitteeFormModal({
                         <p className="font-bold text-slate-800 dark:text-slate-100 group-hover:text-indigo-600">
                           {m.nama_lengkap}
                         </p>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-[11px] text-[#475569]">
                           NIM: {m.nim} • {m.email}
                         </p>
                       </div>
@@ -225,7 +225,7 @@ export default function CommitteeFormModal({
               )}
 
               {searchQuery.length >= 2 && !searching && searchResults.length === 0 && (
-                <p className="text-[11px] text-slate-400 mt-1.5 pl-1">
+                <p className="text-[11px] text-[#475569] mt-1.5 pl-1">
                   Tidak menemukan mahasiswa dengan kata kunci tersebut.
                 </p>
               )}

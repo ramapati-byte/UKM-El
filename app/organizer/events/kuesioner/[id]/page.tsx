@@ -133,7 +133,7 @@ export default function KelolaKuesionerPage() {
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               Kuesioner Event
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[#475569] dark:text-slate-400 mt-0.5">
               Peserta wajib mengisi kuesioner sebelum mengunduh sertifikat.
             </p>
           </div>
@@ -156,7 +156,7 @@ export default function KelolaKuesionerPage() {
                     Jika aktif, peserta <strong>wajib</strong> mengisi kuesioner ini sebelum bisa mengunduh sertifikat mereka.
                   </Callout>
                   <form onSubmit={handleToggleStatus} className="space-y-4">
-                    <label className="flex items-center justify-between cursor-pointer p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30 transition-all">
+                    <label className="flex items-center justify-between cursor-pointer p-4 rounded-xl border border-slate-400 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30 transition-all">
                       <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
                         Aktifkan Kuesioner
                       </span>
@@ -245,7 +245,7 @@ export default function KelolaKuesionerPage() {
                 </CardHeader>
 
                 <CardBody className="space-y-4">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-[#475569] dark:text-slate-400">
                     Preview bagaimana kuesioner akan terlihat oleh peserta.
                   </p>
 
@@ -259,7 +259,7 @@ export default function KelolaKuesionerPage() {
                     questions.map((q, idx) => (
                       <div
                         key={q.id}
-                        className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30"
+                        className="p-5 rounded-xl border border-slate-400 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30"
                       >
                         <div className="flex justify-between items-start mb-3 gap-3">
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -274,7 +274,7 @@ export default function KelolaKuesionerPage() {
                             variant="ghost"
                             size="sm"
                             icon="bi-trash"
-                            className="text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"
+                            className="text-[#475569] hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"
                             onClick={() => handleDeleteQuestion(q.id)}
                             aria-label="Hapus pertanyaan"
                           />
@@ -289,7 +289,7 @@ export default function KelolaKuesionerPage() {
                             {q.options?.split(',').map((opt, oIdx) => (
                               <div
                                 key={oIdx}
-                                className="flex items-center gap-3 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                                className="flex items-center gap-3 p-2.5 rounded-lg border border-slate-400 dark:border-slate-700 bg-white dark:bg-slate-900"
                               >
                                 <div className={`w-4 h-4 border-2 border-indigo-400 shrink-0 ${q.question_type === 'radio' ? 'rounded-full' : 'rounded'}`}></div>
                                 <span className="text-sm text-slate-700 dark:text-slate-300">{opt.trim()}</span>
@@ -303,11 +303,11 @@ export default function KelolaKuesionerPage() {
                             ))}
                           </div>
                         ) : q.question_type === 'textarea' ? (
-                          <div className="w-full h-20 bg-white dark:bg-slate-900 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-lg flex items-center justify-center text-slate-400 text-xs">
+                          <div className="w-full h-20 bg-white dark:bg-slate-900 border-2 border-dashed border-slate-400 dark:border-slate-700 rounded-lg flex items-center justify-center text-[#475569] text-xs">
                             Area Teks Panjang
                           </div>
                         ) : (
-                          <div className="w-full h-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg flex items-center px-3 text-slate-400 text-xs">
+                          <div className="w-full h-10 bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-700 rounded-lg flex items-center px-3 text-[#475569] text-xs">
                             Input Teks Singkat
                           </div>
                         )}

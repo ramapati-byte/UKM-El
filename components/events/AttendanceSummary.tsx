@@ -103,14 +103,14 @@ export default function AttendanceSummary({
 
         {/* 3 Metrik Utama: Pendaftar, Hadir, Belum Hadir */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-          <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
-            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+          <div className="p-3.5 rounded-xl border border-slate-400 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
+            <p className="text-[10px] font-bold text-[#475569] uppercase tracking-wider">
               Total Pendaftar
             </p>
             <p className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-100 mt-0.5">
               {registrants}
             </p>
-            <p className="text-[11px] text-slate-400 mt-0.5">Peserta Terdaftar</p>
+            <p className="text-[11px] text-[#475569] mt-0.5">Peserta Terdaftar</p>
           </div>
 
           <div className="p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20">
@@ -148,14 +148,14 @@ export default function AttendanceSummary({
 
         {/* Waktu Scan Terakhir */}
         {summary?.last_scan_at && (
-          <p className="text-xs text-slate-400 dark:text-slate-500 text-center sm:text-left flex items-center gap-1.5 justify-center sm:justify-start">
-            <i className="bi bi-clock-history text-slate-400" aria-hidden="true" />
+          <p className="text-xs text-[#475569] dark:text-slate-400 text-center sm:text-left flex items-center gap-1.5 justify-center sm:justify-start">
+            <i className="bi bi-clock-history text-[#475569]" aria-hidden="true" />
             <span>Scan presensi terakhir: {formatDateTime(summary.last_scan_at)}</span>
           </p>
         )}
 
         {/* Quick Link Buttons */}
-        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div className="pt-2 border-t border-slate-300 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
           <Link href={`/organizer/pendaftar/${eventId}`}>
             <Button variant="outline" size="sm" icon="bi-people">
               Daftar Peserta & Unduh Excel

@@ -317,7 +317,7 @@ export default function ManageUsersPage() {
             <h4 className="font-semibold text-slate-800 dark:text-slate-100">
               {u.nama_lengkap}
             </h4>
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 capitalize">
+            <span className="text-[10px] text-[#475569] dark:text-slate-400 capitalize">
               {u.jenis_kelamin || "Jenis Kelamin -"}
             </span>
           </div>
@@ -330,7 +330,7 @@ export default function ManageUsersPage() {
       render: (u) => (
         <div className="flex items-center gap-2">
           <i
-            className="bi bi-building text-slate-400 shrink-0"
+            className="bi bi-building text-[#475569] shrink-0"
             aria-hidden="true"
           />
           <span className="font-medium text-slate-700 dark:text-slate-300">
@@ -346,14 +346,14 @@ export default function ManageUsersPage() {
         <div className="flex flex-col gap-1 text-xs text-slate-600 dark:text-slate-400">
           <span className="flex items-center gap-1.5">
             <i
-              className="bi bi-envelope text-slate-400 shrink-0"
+              className="bi bi-envelope text-[#475569] shrink-0"
               aria-hidden="true"
             />
             {u.email}
           </span>
           <span className="flex items-center gap-1.5">
             <i
-              className="bi bi-telephone text-slate-400 shrink-0"
+              className="bi bi-telephone text-[#475569] shrink-0"
               aria-hidden="true"
             />
             {u.no_whatsapp || "-"}

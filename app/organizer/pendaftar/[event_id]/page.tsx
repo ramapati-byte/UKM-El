@@ -157,7 +157,7 @@ export default function DetailPendaftarPage() {
             <p className="font-semibold text-slate-800 dark:text-slate-100 text-sm truncate">
               {p.nama_peserta}
             </p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            <p className="text-[11px] text-[#475569] dark:text-slate-400">
               {p.prodi || p.nim || "Umum"}
             </p>
           </div>
@@ -170,7 +170,7 @@ export default function DetailPendaftarPage() {
       render: (p) => (
         <div>
           <p className="text-sm text-slate-700 dark:text-slate-200 font-medium">{p.email_peserta}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">{p.telepon_peserta || "-"}</p>
+          <p className="text-xs text-[#475569] dark:text-slate-400">{p.telepon_peserta || "-"}</p>
         </div>
       ),
     },
@@ -335,7 +335,7 @@ export default function DetailPendaftarPage() {
           <CardHeader>
             <CardTitle icon="bi-people">Daftar Pendaftar</CardTitle>
             <CardTools>
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold text-[#475569] dark:text-slate-400">
                 {filteredPendaftar.length} data
               </span>
             </CardTools>
@@ -358,7 +358,7 @@ export default function DetailPendaftarPage() {
               totalPages={totalPages}
               totalRecords={filteredPendaftar.length}
               onPageChange={setCurrentPage}
-              className="border-t border-slate-100 dark:border-slate-800"
+              className="border-t border-slate-300 dark:border-slate-800"
             />
           )}
         </Card>

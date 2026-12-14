@@ -121,7 +121,7 @@ export default function AdminDashboard() {
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                   Rekap Pelaporan Eksekutif BEM El Rahma
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#475569] dark:text-slate-400">
                   Unduh kompilasi statistik partisipasi mahasiswa dan pelaksanaan kegiatan BEM
                 </p>
               </div>
@@ -214,7 +214,7 @@ export default function AdminDashboard() {
                   <span className="text-xs font-bold text-slate-900 dark:text-white block">
                     Badan Eksekutif Mahasiswa El Rahma
                   </span>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] text-[#475569] dark:text-slate-400">
                     Organisasi Mahasiswa Tunggal
                   </span>
                 </div>
@@ -248,7 +248,7 @@ export default function AdminDashboard() {
                 <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">
                   Approval Event
                 </span>
-                <span className="text-[10px] text-slate-500">Tinjau proposal</span>
+                <span className="text-[10px] text-[#475569]">Tinjau proposal</span>
               </Link>
               <Link
                 href="/admin/ranking"
@@ -258,7 +258,7 @@ export default function AdminDashboard() {
                 <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">
                   Keaktifan &amp; Kinerja
                 </span>
-                <span className="text-[10px] text-slate-500">Evaluasi partisipasi</span>
+                <span className="text-[10px] text-[#475569]">Evaluasi partisipasi</span>
               </Link>
               <Link
                 href="/admin/roles"
@@ -268,7 +268,7 @@ export default function AdminDashboard() {
                 <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">
                   Role &amp; Akses
                 </span>
-                <span className="text-[10px] text-slate-500">Matriks otorisasi</span>
+                <span className="text-[10px] text-[#475569]">Matriks otorisasi</span>
               </Link>
               <Link
                 href="/admin/audit"
@@ -278,7 +278,7 @@ export default function AdminDashboard() {
                 <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">
                   Audit Trail
                 </span>
-                <span className="text-[10px] text-slate-500">Log aktivitas sistem</span>
+                <span className="text-[10px] text-[#475569]">Log aktivitas sistem</span>
               </Link>
             </CardBody>
           </Card>

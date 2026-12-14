@@ -59,7 +59,7 @@ export default function Modal({
       <div
         className={`relative w-full h-full sm:h-auto ${SIZE_MAP[size]} bg-white dark:bg-slate-900 sm:rounded-3xl shadow-2xl flex flex-col max-h-[100vh] sm:max-h-[90vh] overflow-hidden border border-slate-200/80 dark:border-white/[0.1] z-10 animate-in fade-in zoom-in-95 duration-200`}
       >
-        <div className="px-6 py-4 border-b border-slate-100 dark:border-white/[0.06] flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 border-b border-slate-300 dark:border-white/[0.06] flex items-center justify-between shrink-0">
           <h2
             id="modal-title"
             className="text-base font-bold text-slate-900 dark:text-slate-100 m-0 tracking-tight"
@@ -69,7 +69,7 @@ export default function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="p-1.5 rounded-xl text-[#475569] hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
             aria-label="Tutup dialog"
           >
             <i className="bi bi-x-lg text-sm" aria-hidden="true" />
@@ -79,7 +79,7 @@ export default function Modal({
         <div className="p-6 overflow-y-auto flex-1 custom-scrollbar">{children}</div>
 
         {footer && (
-          <div className="px-6 py-4 bg-slate-50/75 dark:bg-slate-950/60 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-end gap-2.5 shrink-0">
+          <div className="px-6 py-4 bg-slate-50/75 dark:bg-slate-950/60 border-t border-slate-300 dark:border-white/[0.06] flex items-center justify-end gap-2.5 shrink-0">
             {footer}
           </div>
         )}

@@ -298,7 +298,7 @@ export default function ManageMahasiswaPage() {
             <h4 className="font-semibold text-slate-800 dark:text-slate-100">
               {mhs.nama_lengkap}
             </h4>
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 capitalize">
+            <span className="text-[10px] text-[#475569] dark:text-slate-400 capitalize">
               {mhs.jenis_kelamin || "Jenis Kelamin -"}
             </span>
           </div>
@@ -313,7 +313,7 @@ export default function ManageMahasiswaPage() {
           <Badge variant="secondary" size="sm">
             {mhs.nim || "NIM - (Belum Diisi)"}
           </Badge>
-          <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1">
+          <span className="text-[#475569] dark:text-slate-400 flex items-center gap-1">
             <i
               className="bi bi-book text-indigo-500"
               aria-hidden="true"
@@ -330,14 +330,14 @@ export default function ManageMahasiswaPage() {
         <div className="flex flex-col gap-1 text-xs text-slate-600 dark:text-slate-400">
           <span className="flex items-center gap-1.5">
             <i
-              className="bi bi-envelope text-slate-400 shrink-0"
+              className="bi bi-envelope text-[#475569] shrink-0"
               aria-hidden="true"
             />
             {mhs.email}
           </span>
           <span className="flex items-center gap-1.5">
             <i
-              className="bi bi-telephone text-slate-400 shrink-0"
+              className="bi bi-telephone text-[#475569] shrink-0"
               aria-hidden="true"
             />
             {mhs.no_hp_mahasiswa || "-"}

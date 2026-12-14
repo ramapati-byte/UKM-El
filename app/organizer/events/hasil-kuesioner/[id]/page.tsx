@@ -92,7 +92,7 @@ export default function HasilKuesionerPage() {
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               Hasil &amp; Tanggapan Peserta
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[#475569] dark:text-slate-400 mt-0.5">
               Rangkuman jawaban kuesioner yang diisi oleh peserta event.
             </p>
           </div>
@@ -142,10 +142,10 @@ export default function HasilKuesionerPage() {
                     />
                   </div>
                 ) : (
-                  <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <div className="divide-y divide-slate-300 dark:divide-slate-800">
                     {results.map((res, idx) => (
                       <div key={idx} className="p-5">
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 pb-4 border-b border-dashed border-slate-200 dark:border-slate-700">
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 pb-4 border-b border-dashed border-slate-400 dark:border-slate-700">
                           <div className="flex items-center gap-3">
                             <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold flex items-center justify-center">
                               {res.participant_name.charAt(0).toUpperCase()}
@@ -154,7 +154,7 @@ export default function HasilKuesionerPage() {
                               <h4 className="font-semibold text-slate-900 dark:text-slate-100">
                                 {res.participant_name}
                               </h4>
-                              <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
+                              <p className="text-xs text-[#475569] dark:text-slate-400 flex items-center gap-1 mt-0.5">
                                 <i className="bi bi-calendar-event" aria-hidden="true" />
                                 {formatDate(res.date)}
                               </p>
@@ -169,10 +169,10 @@ export default function HasilKuesionerPage() {
                           {res.answers.map((ans, aIdx) => (
                             <div
                               key={aIdx}
-                              className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40"
+                              className="p-4 rounded-xl border border-slate-400 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40"
                             >
                               <p
-                                className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2 line-clamp-2"
+                                className="text-xs font-semibold text-[#475569] dark:text-slate-400 uppercase tracking-wider mb-2 line-clamp-2"
                                 title={ans.question}
                               >
                                 {aIdx + 1}. {ans.question}
@@ -200,7 +200,7 @@ export default function HasilKuesionerPage() {
                               ) : (
                                 <p className="text-sm text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">
                                   {ans.answer || (
-                                    <span className="text-slate-400 dark:text-slate-500 italic">
+                                    <span className="text-[#475569] dark:text-slate-400 italic">
                                       Tidak ada jawaban
                                     </span>
                                   )}

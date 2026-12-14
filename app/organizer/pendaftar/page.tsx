@@ -95,7 +95,7 @@ export default function KelolaPendaftarPage() {
 
         <div className="relative w-full sm:max-w-md">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <i className="bi bi-search text-slate-400" aria-hidden="true" />
+            <i className="bi bi-search text-[#475569]" aria-hidden="true" />
           </div>
           <input
             type="text"
@@ -128,7 +128,7 @@ export default function KelolaPendaftarPage() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-slate-400">
+                      <div className="w-full h-full flex items-center justify-center text-[#475569]">
                         <i className="bi bi-image text-2xl" aria-hidden="true" />
                       </div>
                     )}
@@ -147,7 +147,7 @@ export default function KelolaPendaftarPage() {
                       </Badge>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-slate-500 dark:text-slate-400">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-[#475569] dark:text-slate-400">
                       <span className="inline-flex items-center gap-1.5">
                         <i className="bi bi-calendar3" aria-hidden="true" />
                         {new Date(event.tanggal_waktu).toLocaleDateString("id-ID", {
@@ -167,7 +167,7 @@ export default function KelolaPendaftarPage() {
                         <span className="block text-xl font-bold text-slate-800 dark:text-slate-100 leading-none">
                           {event.jumlah_pendaftar}
                         </span>
-                        <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">
+                        <span className="text-[10px] text-[#475569] uppercase font-bold tracking-wider">
                           Pendaftar
                         </span>
                       </div>

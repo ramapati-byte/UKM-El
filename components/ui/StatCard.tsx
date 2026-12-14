@@ -65,7 +65,7 @@ const VARIANT_ACCENT: Record<
     glow: "group-hover:border-red-400 dark:group-hover:border-red-500/60",
   },
   secondary: {
-    iconBg: "bg-slate-100 dark:bg-slate-800 text-[#475569] dark:text-slate-300 border border-[#CBD5E1] dark:border-slate-700",
+    iconBg: "bg-slate-100 dark:bg-slate-800 text-[#475569] dark:text-slate-300 border border-[#94A3B8] dark:border-slate-700",
     topBorder: "border-t-[3px] border-t-[#64748B]",
     text: "text-[#475569] dark:text-slate-300",
     glow: "group-hover:border-slate-400 dark:group-hover:border-slate-500/60",
@@ -88,7 +88,7 @@ export default function StatCard({
   if (loading) {
     return (
       <div
-        className={`bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-800 ${accent.topBorder} rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.06)] animate-pulse flex flex-col justify-between ${className}`}
+        className={`bg-white dark:bg-slate-900 border border-[#94A3B8] dark:border-slate-800 ${accent.topBorder} rounded-2xl p-5 sm:p-6 shadow-[0_2px_8px_rgba(15,23,42,0.08)] animate-pulse flex flex-col justify-between ${className}`}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-3 flex-1">
@@ -97,7 +97,7 @@ export default function StatCard({
           </div>
           <div className="w-12 h-12 rounded-xl bg-slate-200 dark:bg-slate-800 shrink-0" />
         </div>
-        <div className="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800">
+        <div className="mt-4 pt-3.5 border-t border-slate-300 dark:border-slate-800">
           <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-32" />
         </div>
       </div>
@@ -107,13 +107,13 @@ export default function StatCard({
   return (
     <div
       onClick={onClick}
-      className={`group relative bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-800 ${accent.topBorder} rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)] card-hover-antigravity flex flex-col justify-between ${
+      className={`group relative bg-white dark:bg-slate-900 border border-[#94A3B8] dark:border-slate-800 ${accent.topBorder} rounded-2xl p-5 sm:p-6 shadow-[0_2px_8px_rgba(15,23,42,0.08),0_1px_3px_rgba(15,23,42,0.06)] card-hover-antigravity flex flex-col justify-between ${
         accent.glow
       } ${onClick ? "cursor-pointer" : ""} ${className}`}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400 truncate">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-slate-400 truncate">
             {title}
           </p>
           <p className="text-2xl sm:text-[28px] font-extrabold text-[#0F172A] dark:text-slate-100 mt-2 tracking-tight leading-tight tabular-nums truncate">
@@ -146,7 +146,7 @@ export default function StatCard({
             </span>
           )}
           {subtitle && (
-            <span className="text-[#64748B] dark:text-slate-400 truncate font-medium">
+            <span className="text-[#475569] dark:text-slate-400 truncate font-medium">
               {subtitle}
             </span>
           )}

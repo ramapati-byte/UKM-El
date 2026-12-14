@@ -302,20 +302,20 @@ export default function FinancePage() {
 
       {/* ─── Summary Cards ──────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div className="p-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded">
-          <p className="text-xs text-slate-500">Total Pemasukan</p>
+        <div className="p-4 bg-white dark:bg-slate-800 border border-slate-400 dark:border-slate-700 rounded">
+          <p className="text-xs text-[#475569]">Total Pemasukan</p>
           <p className="text-xl font-bold text-success">
             {formatRupiah(totalPemasukan)}
           </p>
         </div>
-        <div className="p-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded">
-          <p className="text-xs text-slate-500">Total Pengeluaran</p>
+        <div className="p-4 bg-white dark:bg-slate-800 border border-slate-400 dark:border-slate-700 rounded">
+          <p className="text-xs text-[#475569]">Total Pengeluaran</p>
           <p className="text-xl font-bold text-danger">
             {formatRupiah(totalPengeluaran)}
           </p>
         </div>
-        <div className="p-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded">
-          <p className="text-xs text-slate-500">Saldo</p>
+        <div className="p-4 bg-white dark:bg-slate-800 border border-slate-400 dark:border-slate-700 rounded">
+          <p className="text-xs text-[#475569]">Saldo</p>
           <p className="text-xl font-bold text-indigo-600 dark:text-indigo-400">
             {formatRupiah(saldo)}
           </p>
@@ -326,7 +326,7 @@ export default function FinancePage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
         <div className="relative">
           <i
-            className="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+            className="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-[#475569]"
             aria-hidden="true"
           />
           <Input
@@ -477,7 +477,7 @@ export default function FinancePage() {
               required
             />
           </div>
-          <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex justify-end gap-2 pt-3 border-t border-slate-300 dark:border-slate-800">
             <Button
               type="button"
               variant="outline"

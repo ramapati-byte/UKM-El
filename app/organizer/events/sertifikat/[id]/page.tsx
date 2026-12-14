@@ -214,7 +214,7 @@ export default function SertifikatSettingPage() {
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
             Desain Sertifikat
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-[#475569] dark:text-slate-400 mt-0.5">
             Sesuaikan template, penomoran, dan posisi teks sertifikat peserta maupun panitia.
           </p>
         </div>
@@ -277,7 +277,7 @@ export default function SertifikatSettingPage() {
                       type="file"
                       accept="image/*"
                       onChange={handleFileChange}
-                      className="w-full text-sm text-slate-500 dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 dark:file:bg-indigo-950/60 file:text-indigo-700 dark:file:text-indigo-300 file:font-semibold border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 cursor-pointer"
+                      className="w-full text-sm text-[#475569] dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 dark:file:bg-indigo-950/60 file:text-indigo-700 dark:file:text-indigo-300 file:font-semibold border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 cursor-pointer"
                     />
                   </div>
 
@@ -286,12 +286,12 @@ export default function SertifikatSettingPage() {
                       Orientasi Kertas
                     </label>
                     <div className="grid grid-cols-2 gap-3">
-                      <label className={`cursor-pointer rounded-xl border-2 p-4 flex flex-col items-center justify-center gap-2 transition-all ${formData.sertifikat_orientasi === 'landscape' ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-800'}`}>
+                      <label className={`cursor-pointer rounded-xl border-2 p-4 flex flex-col items-center justify-center gap-2 transition-all ${formData.sertifikat_orientasi === 'landscape' ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30' : 'border-slate-400 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-800'}`}>
                         <input type="radio" name="orientasi" value="landscape" checked={formData.sertifikat_orientasi === 'landscape'} onChange={e => setFormData({...formData, sertifikat_orientasi: e.target.value})} className="sr-only" />
                         <div className="w-12 h-8 border-2 border-slate-400 dark:border-slate-500 rounded bg-white dark:bg-slate-900"></div>
                         <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">Landscape</span>
                       </label>
-                      <label className={`cursor-pointer rounded-xl border-2 p-4 flex flex-col items-center justify-center gap-2 transition-all ${formData.sertifikat_orientasi === 'portrait' ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-800'}`}>
+                      <label className={`cursor-pointer rounded-xl border-2 p-4 flex flex-col items-center justify-center gap-2 transition-all ${formData.sertifikat_orientasi === 'portrait' ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30' : 'border-slate-400 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-800'}`}>
                         <input type="radio" name="orientasi" value="portrait" checked={formData.sertifikat_orientasi === 'portrait'} onChange={e => setFormData({...formData, sertifikat_orientasi: e.target.value})} className="sr-only" />
                         <div className="w-8 h-12 border-2 border-slate-400 dark:border-slate-500 rounded bg-white dark:bg-slate-900"></div>
                         <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">Portrait</span>
@@ -310,7 +310,7 @@ export default function SertifikatSettingPage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={formData.sertifikat_template.startsWith('blob:') ? formData.sertifikat_template : `${getBackendBaseUrl()}${formData.sertifikat_template}`} alt="Preview" className="object-contain w-full h-full opacity-50 select-none pointer-events-none" />
                     ) : (
-                      <span className="text-slate-400 font-medium text-sm">Pratinjau Gambar</span>
+                      <span className="text-[#475569] font-medium text-sm">Pratinjau Gambar</span>
                     )}
                     {/* Titik Koordinat Kasar Simulasi */}
                     <div

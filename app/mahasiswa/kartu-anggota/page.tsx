@@ -238,14 +238,14 @@ export default function KartuAnggotaPage() {
                 <CardTitle icon="bi-qr-code">Kode QR Verifikasi</CardTitle>
               </CardHeader>
               <CardBody className="flex flex-col sm:flex-row items-center gap-6">
-                <div className="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 dark:border-slate-800 shrink-0">
+                <div className="bg-white rounded-2xl p-3 shadow-sm border border-slate-300 dark:border-slate-800 shrink-0">
                   <QRCodeImage data={card.qrData} size={160} />
                 </div>
                 <div className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
                   <p>
                     Tunjukkan kode QR ini saat verifikasi kehadiran, absensi UKM, atau peminjaman fasilitas.
                   </p>
-                  <p className="text-xs text-slate-400 dark:text-slate-500 font-mono break-all">
+                  <p className="text-xs text-[#475569] dark:text-slate-400 font-mono break-all">
                     {card.qrData}
                   </p>
                 </div>
@@ -257,7 +257,7 @@ export default function KartuAnggotaPage() {
               <CardBody className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
                   <p className="font-semibold text-slate-800 dark:text-slate-100">Unduh Kartu Anggota</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-[#475569] dark:text-slate-400">
                     Simpan sebagai gambar PNG untuk ditampilkan secara digital.
                   </p>
                 </div>

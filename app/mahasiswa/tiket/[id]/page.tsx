@@ -67,7 +67,7 @@ export default function DetailTiketPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/mahasiswa/tiket"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#475569] hover:text-slate-800 dark:hover:text-slate-200 transition"
           >
             <i className="bi bi-arrow-left" aria-hidden="true" />
             Kembali ke Tiket Saya
@@ -79,12 +79,12 @@ export default function DetailTiketPage() {
 
         <Card className="print:shadow-none print:border print:border-slate-200">
           <div className="flex flex-col md:flex-row">
-            <div className="md:w-2/3 p-6 sm:p-8 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 border-dashed">
+            <div className="md:w-2/3 p-6 sm:p-8 border-b md:border-b-0 md:border-r border-slate-400 dark:border-slate-800 border-dashed">
               <div className="flex items-center justify-between mb-6">
                 <Badge variant="success" size="sm" dot>
                   E-Ticket Valid
                 </Badge>
-                <span className="text-slate-400 text-xs font-mono">BEM EVENT</span>
+                <span className="text-[#475569] text-xs font-mono">BEM EVENT</span>
               </div>
 
               <h1 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100 leading-tight mb-6">
@@ -105,7 +105,7 @@ export default function DetailTiketPage() {
                         year: "numeric",
                       })}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    <p className="text-xs text-[#475569] dark:text-slate-400 mt-0.5">
                       {new Date(tiket.tanggal_waktu).toLocaleTimeString("id-ID", {
                         hour: "2-digit",
                         minute: "2-digit",
@@ -120,30 +120,30 @@ export default function DetailTiketPage() {
                   </div>
                   <div>
                     <p className="font-bold text-slate-700 dark:text-slate-200">Lokasi Event</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug pr-4">
+                    <p className="text-xs text-[#475569] dark:text-slate-400 mt-0.5 leading-snug pr-4">
                       {tiket.lokasi}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 border border-slate-100 dark:border-slate-800">
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mb-1">
+              <div className="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 border border-slate-300 dark:border-slate-800">
+                <p className="text-[10px] text-[#475569] dark:text-slate-400 font-bold uppercase tracking-wider mb-1">
                   Data Peserta
                 </p>
                 <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">
                   {tiket.nama_peserta}
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mb-0.5">
+                <p className="text-xs text-[#475569] dark:text-slate-400 mb-0.5">
                   {tiket.email_peserta}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">{tiket.telepon_peserta}</p>
+                <p className="text-xs text-[#475569] dark:text-slate-400">{tiket.telepon_peserta}</p>
               </div>
             </div>
 
             <div className="md:w-1/3 bg-slate-50 dark:bg-slate-800/40 p-6 sm:p-8 flex flex-col items-center justify-center">
               <div className="text-center mb-6 w-full">
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mb-1">
+                <p className="text-[10px] text-[#475569] dark:text-slate-400 font-bold uppercase tracking-wider mb-1">
                   Kode Registrasi
                 </p>
                 <p className="text-xl font-mono font-bold text-slate-800 dark:text-slate-100 tracking-widest">
@@ -151,7 +151,7 @@ export default function DetailTiketPage() {
                 </p>
               </div>
 
-              <div className="bg-white p-4 rounded-xl shadow-xs border border-slate-200 dark:border-slate-700 w-full aspect-square flex items-center justify-center mb-6">
+              <div className="bg-white p-4 rounded-xl shadow-xs border border-slate-400 dark:border-slate-700 w-full aspect-square flex items-center justify-center mb-6">
                 <QRCode
                   value={tiket.kode_unik}
                   size={180}
@@ -160,7 +160,7 @@ export default function DetailTiketPage() {
                 />
               </div>
 
-              <p className="text-center text-[10px] text-slate-500 dark:text-slate-400 px-4 leading-relaxed">
+              <p className="text-center text-[10px] text-[#475569] dark:text-slate-400 px-4 leading-relaxed">
                 Tunjukkan QR Code ini kepada panitia saat registrasi ulang di lokasi acara.
               </p>
             </div>

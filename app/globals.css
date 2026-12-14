@@ -11,16 +11,25 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  --background: #f1f5f9;
+  /* High Contrast Dashboard Tokens (§3 spec v2) */
+  --background: #e2e8f0;
   --foreground: #0f172a;
   --surface: #ffffff;
-  --surface-muted: #e2e8f0;
+  --surface-muted: #f1f5f9;
+  --secondary-bg: #cbd5e1;
+  --header-bg: #f8fafc;
   --border-subtle: #cbd5e1;
+  --border-default: #94a3b8;
+  --border-strong: #64748b;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-disabled: #64748b;
 
   /* Modern High Contrast SaaS Tokens */
   --ag-cobalt: #2563eb;
   --ag-indigo: #4f46e5;
   --ag-indigo-hover: #4338ca;
+  --ag-indigo-light: #e0e7ff;
   --ag-violet: #7c3aed;
   --ag-cyan: #06b6d4;
   --ag-amber: #d97706;
@@ -35,11 +44,22 @@
   --surface: #0d1424;
   --surface-muted: #141d31;
   --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-default: #475569;
+  --border-strong: #94a3b8;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-disabled: #64748b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-canvas: var(--background);
+  --color-section: var(--surface-muted);
+  --color-header: var(--header-bg);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-indigo-light: var(--ag-indigo-light);
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
@@ -56,10 +76,10 @@ body {
 
 /* ─── Google Antigravity × Gemini Surface & Motion Utilities ───────────────── */
 @layer utilities {
-  /* Balanced Soft Slate Workspace Canvas */
+  /* High Contrast Slate Canvas (#E2E8F0) */
   .bg-antigravity-mesh,
   .bg-sunrise-mesh {
-    background-color: #f1f5f9;
+    background-color: #e2e8f0;
   }
 
   .dark .bg-antigravity-mesh,
@@ -106,9 +126,9 @@ body {
     contain-intrinsic-size: 0 400px;
   }
 
-  /* High-Contrast Top Header & Card Surfaces */
+  /* Top Header #F8FAFC & Card Surfaces */
   .glass-header {
-    background-color: rgba(255, 255, 255, 0.96);
+    background-color: #f8fafc;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }

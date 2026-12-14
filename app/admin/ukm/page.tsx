@@ -127,7 +127,7 @@ export default function AdminBemProfilePage() {
             </CardHeader>
             <CardBody className="space-y-5">
               {loading ? (
-                <div className="py-8 text-center text-sm text-slate-400">Memuat profil BEM...</div>
+                <div className="py-8 text-center text-sm text-[#475569]">Memuat profil BEM...</div>
               ) : (
                 <>
                   <div className="flex items-center gap-4">
@@ -143,15 +143,15 @@ export default function AdminBemProfilePage() {
                       <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
                         {form.nama}
                       </h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-[#475569] dark:text-slate-400">
                         Singkatan: {form.singkatan} &bull; Mode: Organisasi Singular BEM
                       </p>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-white/[0.06] text-sm">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-300 dark:border-white/[0.06] text-sm">
                     <div>
-                      <span className="text-xs font-semibold text-slate-400 block mb-0.5">
+                      <span className="text-xs font-semibold text-[#475569] block mb-0.5">
                         Email Resmi
                       </span>
                       <span className="font-medium text-slate-800 dark:text-slate-200">
@@ -159,7 +159,7 @@ export default function AdminBemProfilePage() {
                       </span>
                     </div>
                     <div>
-                      <span className="text-xs font-semibold text-slate-400 block mb-0.5">
+                      <span className="text-xs font-semibold text-[#475569] block mb-0.5">
                         Instagram
                       </span>
                       <span className="font-medium text-slate-800 dark:text-slate-200">
@@ -167,7 +167,7 @@ export default function AdminBemProfilePage() {
                       </span>
                     </div>
                     <div className="sm:col-span-2">
-                      <span className="text-xs font-semibold text-slate-400 block mb-0.5">
+                      <span className="text-xs font-semibold text-[#475569] block mb-0.5">
                         Deskripsi &amp; Visi
                       </span>
                       <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -175,7 +175,7 @@ export default function AdminBemProfilePage() {
                       </p>
                     </div>
                     <div className="sm:col-span-2">
-                      <span className="text-xs font-semibold text-slate-400 block mb-0.5">
+                      <span className="text-xs font-semibold text-[#475569] block mb-0.5">
                         Sekretariat
                       </span>
                       <p className="text-slate-600 dark:text-slate-300">
@@ -253,10 +253,10 @@ export default function AdminBemProfilePage() {
               rows={3}
               value={form.visi}
               onChange={(e) => setForm({ ...form, visi: e.target.value })}
-              className="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+              className="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-400 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
             />
           </div>
-          <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-white/[0.06]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-slate-300 dark:border-white/[0.06]">
             <Button type="button" variant="outline" onClick={() => setEditOpen(false)}>
               Batal
             </Button>

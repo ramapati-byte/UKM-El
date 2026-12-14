@@ -87,13 +87,13 @@ export default function Tabs({
             className={`group inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-all focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed relative ${
               isActive
                 ? "border-blue-600 text-blue-600 dark:text-blue-400"
-                : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700"
+                : "border-transparent text-[#475569] dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700"
             }`}
           >
             {tab.icon && (
               <i
                 className={`bi ${tab.icon} transition-colors ${
-                  isActive ? "text-indigo-600 dark:text-indigo-400" : "text-slate-400 group-hover:text-slate-600"
+                  isActive ? "text-indigo-600 dark:text-indigo-400" : "text-[#475569] group-hover:text-slate-600"
                 }`}
                 aria-hidden="true"
               />

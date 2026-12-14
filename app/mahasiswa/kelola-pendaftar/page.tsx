@@ -107,7 +107,7 @@ export default function KelolaPendaftarMahasiswaPage() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
+                      <div className="w-full h-full flex flex-col items-center justify-center text-[#475569] dark:text-slate-400">
                         <i className="bi bi-image text-3xl" aria-hidden="true" />
                         <span className="text-[10px] font-bold uppercase tracking-wider mt-1">
                           No Image
@@ -124,7 +124,7 @@ export default function KelolaPendaftarMahasiswaPage() {
                       <h3 className="font-bold text-slate-800 dark:text-slate-100 text-lg mt-2 mb-1 line-clamp-2">
                         {event.judul}
                       </h3>
-                      <p className="text-sm text-slate-500 dark:text-slate-400 inline-flex items-center gap-2">
+                      <p className="text-sm text-[#475569] dark:text-slate-400 inline-flex items-center gap-2">
                         <i className="bi bi-calendar3 text-emerald-600" aria-hidden="true" />
                         {new Date(event.tanggal_waktu).toLocaleDateString("id-ID", {
                           day: "numeric",
@@ -134,12 +134,12 @@ export default function KelolaPendaftarMahasiswaPage() {
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between md:justify-end gap-6 border-t md:border-t-0 md:border-l border-slate-100 dark:border-slate-800 pt-4 md:pt-0 md:pl-6 shrink-0">
+                    <div className="flex items-center justify-between md:justify-end gap-6 border-t md:border-t-0 md:border-l border-slate-300 dark:border-slate-800 pt-4 md:pt-0 md:pl-6 shrink-0">
                       <div className="text-center">
                         <span className="block text-2xl font-bold text-slate-800 dark:text-slate-100">
                           {event.jumlah_pendaftar}
                         </span>
-                        <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-widest">
+                        <span className="text-[10px] text-[#475569] dark:text-slate-400 uppercase font-bold tracking-widest">
                           Pendaftar
                         </span>
                       </div>

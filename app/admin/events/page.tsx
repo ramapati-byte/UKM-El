@@ -237,7 +237,7 @@ export default function ManageEventsPage() {
       width: "28%",
       render: (event) => (
         <div className="flex items-center gap-3">
-          <div className="h-12 w-20 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0 flex items-center justify-center">
+          <div className="h-12 w-20 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-400 dark:border-slate-700 overflow-hidden shrink-0 flex items-center justify-center">
             {event.poster ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -247,7 +247,7 @@ export default function ManageEventsPage() {
               />
             ) : (
               <i
-                className="bi bi-calendar-event text-slate-400 text-lg"
+                className="bi bi-calendar-event text-[#475569] text-lg"
                 aria-hidden="true"
               />
             )}
@@ -259,7 +259,7 @@ export default function ManageEventsPage() {
             >
               {event.judul}
             </h4>
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 block mt-0.5">
+            <span className="text-[10px] text-[#475569] dark:text-slate-400 block mt-0.5">
               Dibuat: {new Date(event.created_at).toLocaleDateString("id-ID")}
             </span>
           </div>
@@ -272,7 +272,7 @@ export default function ManageEventsPage() {
       render: (event) => (
         <div className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
           <i
-            className="bi bi-building text-slate-400 shrink-0"
+            className="bi bi-building text-[#475569] shrink-0"
             aria-hidden="true"
           />
           <span>
@@ -397,7 +397,7 @@ export default function ManageEventsPage() {
               </Button>
             </>
           ) : (
-            <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">
+            <span className="text-xs text-[#475569] dark:text-slate-400 font-medium">
               Telah Ditinjau
             </span>
           )}

@@ -148,10 +148,10 @@ export default function LettersPage() {
         />
 
         {/* Filter bar */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl p-4 shadow-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-semibold text-[#475569] dark:text-slate-400 mb-1">
                 Pencarian
               </label>
               <Input
@@ -163,7 +163,7 @@ export default function LettersPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-semibold text-[#475569] dark:text-slate-400 mb-1">
                 Jenis Surat
               </label>
               <Select
@@ -178,7 +178,7 @@ export default function LettersPage() {
               </Select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-semibold text-[#475569] dark:text-slate-400 mb-1">
                 Status
               </label>
               <Select
@@ -217,12 +217,12 @@ export default function LettersPage() {
         </div>
 
         {error ? (
-          <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+          <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl">
             <p className="text-danger mb-4">{error}</p>
             <Button onClick={load}>Coba Lagi</Button>
           </div>
         ) : (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+          <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
             <DataTable
               loading={loading}
               columns={[
@@ -253,7 +253,7 @@ export default function LettersPage() {
                         {row.perihal}
                       </p>
                       {row.tujuan && (
-                        <p className="text-xs text-slate-500 truncate">
+                        <p className="text-xs text-[#475569] truncate">
                           Tujuan: {row.tujuan}
                         </p>
                       )}
@@ -299,8 +299,8 @@ export default function LettersPage() {
             />
 
             {totalPages > 1 && (
-              <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
-                <span className="text-xs text-slate-500">
+              <div className="p-4 border-t border-slate-400 dark:border-slate-800 flex justify-between items-center">
+                <span className="text-xs text-[#475569]">
                   Total {total} surat
                 </span>
                 <Pagination
@@ -411,7 +411,7 @@ export default function LettersPage() {
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex justify-end gap-2 pt-4 border-t border-slate-300 dark:border-slate-800">
               <Button
                 type="button"
                 variant="outline"

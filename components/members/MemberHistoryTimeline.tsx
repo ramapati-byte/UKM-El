@@ -22,14 +22,14 @@ interface Props {
 export default function MemberHistoryTimeline({ history }: Props) {
   if (history.length === 0) {
     return (
-      <p className="text-sm text-slate-500 dark:text-slate-400 py-4 text-center">
+      <p className="text-sm text-[#475569] dark:text-slate-400 py-4 text-center">
         Belum ada riwayat periode keanggotaan sebelumnya.
       </p>
     );
   }
 
   return (
-    <ol className="relative border-l border-slate-200 dark:border-slate-700 pl-6 space-y-6">
+    <ol className="relative border-l border-slate-400 dark:border-slate-700 pl-6 space-y-6">
       {history.map((item, idx) => (
         <li key={idx} className="relative">
           {/* dot */}
@@ -44,7 +44,7 @@ export default function MemberHistoryTimeline({ history }: Props) {
             aria-hidden="true"
           />
 
-          <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 border border-slate-100 dark:border-slate-800">
+          <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 border border-slate-300 dark:border-slate-800">
             <div className="flex flex-wrap items-start justify-between gap-2 mb-1">
               <p className="font-semibold text-sm text-slate-800 dark:text-slate-100">
                 {item.ukmNama}
@@ -58,7 +58,7 @@ export default function MemberHistoryTimeline({ history }: Props) {
               </p>
             )}
 
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[#475569] dark:text-slate-400">
               <i className="bi bi-calendar3 mr-1" aria-hidden="true" />
               {formatTanggal(item.periodeGabung)}
               {item.periodeKeluar ? ` – ${formatTanggal(item.periodeKeluar)}` : " – Sekarang"}

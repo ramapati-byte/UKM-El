@@ -129,7 +129,7 @@ export default function IsiKuesionerPage() {
         <div>
           <Link
             href="/mahasiswa/sertifikat"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#475569] hover:text-slate-800 dark:hover:text-slate-200 transition"
           >
             <i className="bi bi-arrow-left" aria-hidden="true" />
             Kembali ke Sertifikat
@@ -194,7 +194,7 @@ export default function IsiKuesionerPage() {
                       {q.options?.split(",").map((opt: string) => (
                         <label
                           key={opt.trim()}
-                          className="flex items-center gap-3 p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700 cursor-pointer transition-all"
+                          className="flex items-center gap-3 p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-400 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700 cursor-pointer transition-all"
                         >
                           <input
                             type="radio"

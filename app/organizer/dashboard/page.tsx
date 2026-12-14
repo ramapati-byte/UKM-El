@@ -151,7 +151,7 @@ export default function OrganizerDashboard() {
       key: "tanggal_waktu",
       header: "Tanggal",
       render: (ev) => (
-        <span className="inline-flex items-center gap-1.5 text-[#64748B] dark:text-slate-400 whitespace-nowrap">
+        <span className="inline-flex items-center gap-1.5 text-[#475569] dark:text-slate-400 whitespace-nowrap">
           <i className="bi bi-calendar3 text-xs" aria-hidden="true" />
           {new Date(ev.tanggal_waktu).toLocaleDateString("id-ID", {
             day: "numeric",
@@ -192,7 +192,7 @@ export default function OrganizerDashboard() {
       render: (ev) => (
         <Link
           href={`/organizer/pendaftar/${ev.id}`}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CBD5E1] dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-[#4F46E5] dark:text-indigo-400 hover:bg-[#F1F5F9] hover:border-[#4F46E5]/50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#94A3B8] dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-[#4F46E5] dark:text-indigo-400 hover:bg-[#F1F5F9] hover:border-[#4F46E5]/50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
         >
           Kelola
           <i className="bi bi-arrow-right-short" aria-hidden="true" />
@@ -221,7 +221,7 @@ export default function OrganizerDashboard() {
                 <h2 className="text-2xl sm:text-[28px] font-extrabold text-[#0F172A] dark:text-slate-100 leading-tight tracking-tight">
                   Selamat datang, {user?.name ?? "Penyelenggara"}
                 </h2>
-                <p className="text-sm text-[#64748B] dark:text-slate-400 mt-1.5 leading-relaxed max-w-xl">
+                <p className="text-sm text-[#334155] dark:text-slate-300 mt-1.5 leading-relaxed max-w-xl">
                   Pantau event, pendaftar, dan pendapatan Anda dalam satu tempat.
                   Semua ringkasan kegiatan BEM El Rahma tersedia di sini.
                 </p>
@@ -238,7 +238,7 @@ export default function OrganizerDashboard() {
         </Card>
 
         {/* Export Bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-800 rounded-2xl p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06)]">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white dark:bg-slate-900 border border-[#94A3B8] dark:border-slate-800 rounded-2xl p-5 shadow-[0_2px_8px_rgba(15,23,42,0.08)]">
           <div className="flex items-start gap-3.5 min-w-0">
             <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60 flex items-center justify-center shrink-0 text-lg">
               <i className="bi bi-file-earmark-bar-graph" aria-hidden="true" />
@@ -247,7 +247,7 @@ export default function OrganizerDashboard() {
               <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
                 Laporan Kegiatan &amp; Evaluasi
               </h2>
-              <p className="text-xs sm:text-[13px] text-[#64748B] dark:text-slate-400 mt-0.5 leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-[#475569] dark:text-slate-400 mt-0.5 leading-relaxed">
                 Unduh rekapitulasi kegiatan, pendaftar, dan keuangan organisasi
               </p>
             </div>
@@ -326,7 +326,7 @@ export default function OrganizerDashboard() {
                 </div>
                 <Link
                   href="/organizer/events"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#CBD5E1] dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-[#4F46E5] dark:text-indigo-400 hover:bg-indigo-50 hover:border-[#4F46E5]/50 dark:hover:bg-indigo-950/40 transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#94A3B8] dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-[#4F46E5] dark:text-indigo-400 hover:bg-indigo-50 hover:border-[#4F46E5]/50 dark:hover:bg-indigo-950/40 transition-colors shrink-0"
                 >
                   Lihat Semua
                   <i className="bi bi-arrow-right" aria-hidden="true" />
@@ -385,7 +385,7 @@ export default function OrganizerDashboard() {
                     {[0, 1, 2].map((i) => (
                       <div
                         key={i}
-                        className="p-3.5 bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#CBD5E1] dark:border-slate-800 rounded-xl space-y-2.5"
+                        className="p-3.5 bg-[#F1F5F9] dark:bg-slate-800/60 border border-[#94A3B8] dark:border-slate-800 rounded-xl space-y-2.5"
                       >
                         <div className="flex items-center justify-between">
                           <div className="h-5 w-16 bg-slate-200 dark:bg-slate-700 rounded-full" />
@@ -403,7 +403,7 @@ export default function OrganizerDashboard() {
                     <p className="text-sm font-bold text-[#0F172A] dark:text-slate-100">
                       Tidak ada tugas tertunda
                     </p>
-                    <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1 leading-relaxed">
+                    <p className="text-xs text-[#475569] dark:text-slate-400 mt-1 leading-relaxed">
                       Semua tugas selesai. Pekerjaan baru akan muncul di sini.
                     </p>
                   </div>
@@ -411,7 +411,7 @@ export default function OrganizerDashboard() {
                   tasks.map((task) => (
                     <div
                       key={task.id}
-                      className="p-3.5 bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#CBD5E1] dark:border-slate-800 rounded-xl space-y-2 hover:border-slate-400 dark:hover:border-slate-600 transition-colors"
+                      className="p-3.5 bg-[#F1F5F9] dark:bg-slate-800/60 border border-[#94A3B8] dark:border-slate-800 rounded-xl space-y-2 hover:border-slate-400 dark:hover:border-slate-600 transition-colors"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <Badge
@@ -427,7 +427,7 @@ export default function OrganizerDashboard() {
                         >
                           {task.prioritas.toUpperCase()}
                         </Badge>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#64748B] dark:text-slate-400 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#475569] dark:text-slate-400 whitespace-nowrap">
                           <i className="bi bi-calendar3" aria-hidden="true" />
                           {formatDateShort(task.deadline)}
                         </span>
@@ -435,7 +435,7 @@ export default function OrganizerDashboard() {
                       <p className="text-sm font-semibold text-[#0F172A] dark:text-slate-100 leading-snug">
                         {task.judul}
                       </p>
-                      <p className="text-[11px] font-medium text-[#64748B] dark:text-slate-400 capitalize">
+                      <p className="text-[11px] font-medium text-[#475569] dark:text-slate-400 capitalize">
                         Status: {task.status}
                       </p>
                     </div>

@@ -231,7 +231,7 @@ export default function EventLPJPage() {
                   Formulir Laporan Pertanggungjawaban
                 </CardTitle>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-500">
+                  <span className="text-xs font-semibold text-[#475569]">
                     Status: <b className="uppercase">{lpj?.status || "Draft"}</b>
                   </span>
                 </div>
@@ -251,7 +251,7 @@ export default function EventLPJPage() {
                     placeholder="Uraikan jalannya kegiatan, pencapaian target, kendala yang dihadapi, serta evaluasi umum pelaksanaan..."
                     className="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 disabled:bg-slate-50 dark:disabled:bg-slate-800/60 transition"
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-[11px] text-[#475569] mt-1">
                     Jelaskan secara ringkas dan objektif untuk bahan evaluasi BEM/Kemahasiswaan.
                   </p>
                 </div>
@@ -271,13 +271,13 @@ export default function EventLPJPage() {
                       icon="bi-people"
                     />
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-[11px] text-[#475569] mt-1">
                     Otomatis sinkron dengan hasil scan presensi QR (Total pendaftar: {event.counts?.registrants || 0} orang).
                   </p>
                 </div>
 
                 {/* 3. Anggaran Rencana vs Realisasi Aktual */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-300 dark:border-slate-800">
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                       Anggaran Rencana (Rp)
@@ -291,7 +291,7 @@ export default function EventLPJPage() {
                       icon="bi-cash"
                       placeholder="0"
                     />
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-[11px] text-[#475569] mt-1">
                       {formatRupiah(budgetPlanned)}
                     </p>
                   </div>
@@ -309,14 +309,14 @@ export default function EventLPJPage() {
                       icon="bi-receipt"
                       placeholder="0"
                     />
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-[11px] text-[#475569] mt-1">
                       {formatRupiah(budgetRealized)}
                     </p>
                   </div>
                 </div>
 
                 {/* Selisih Anggaran */}
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-400 dark:border-slate-800 flex items-center justify-between text-xs">
                   <span className="font-semibold text-slate-600 dark:text-slate-300">
                     Selisih Anggaran (Rencana - Realisasi):
                   </span>
@@ -332,13 +332,13 @@ export default function EventLPJPage() {
                 </div>
 
                 {/* 4. Unggah Lampiran Berkas LPJ */}
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                <div className="pt-2 border-t border-slate-300 dark:border-slate-800 space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                         Lampiran Berkas LPJ ({attachments.length})
                       </label>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-[11px] text-[#475569]">
                         Upload nota pengeluaran, laporan keuangan PDF, atau foto kegiatan.
                       </p>
                     </div>
@@ -358,7 +358,7 @@ export default function EventLPJPage() {
                   </div>
 
                   {attachments.length === 0 ? (
-                    <div className="p-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">
+                    <div className="p-4 rounded-xl border border-dashed border-slate-400 dark:border-slate-800 text-center text-xs text-[#475569]">
                       Belum ada lampiran diunggah. Klik tombol &ldquo;Unggah Berkas&rdquo; di atas.
                     </div>
                   ) : (
@@ -366,7 +366,7 @@ export default function EventLPJPage() {
                       {attachments.map((att) => (
                         <div
                           key={att.id}
-                          className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 flex items-center justify-between text-xs"
+                          className="p-3 rounded-xl border border-slate-400 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 flex items-center justify-between text-xs"
                         >
                           <div className="flex items-center gap-2.5 truncate">
                             <i className="bi bi-file-earmark-pdf text-indigo-600 text-base" aria-hidden="true" />
@@ -374,7 +374,7 @@ export default function EventLPJPage() {
                               <p className="font-bold text-slate-800 dark:text-slate-100 truncate">
                                 {att.filename}
                               </p>
-                              <p className="text-[10px] text-slate-400">
+                              <p className="text-[10px] text-[#475569]">
                                 {att.size_kb} KB • Diunggah {formatDateLong(att.uploaded_at)}
                               </p>
                             </div>
@@ -384,7 +384,7 @@ export default function EventLPJPage() {
                             <button
                               type="button"
                               onClick={() => handleRemoveAttachment(att.id)}
-                              className="p-1.5 text-slate-400 hover:text-red-600 transition"
+                              className="p-1.5 text-[#475569] hover:text-red-600 transition"
                               title="Hapus berkas"
                             >
                               <i className="bi bi-trash" aria-hidden="true" />
@@ -449,17 +449,17 @@ export default function EventLPJPage() {
                 <p className="text-slate-600 dark:text-slate-300">
                   Data kas kegiatan terhubung langsung dengan sistem registrasi tiket dan denda peserta:
                 </p>
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-400 dark:border-slate-800 space-y-1.5">
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Tipe Registrasi:</span>
+                    <span className="text-[#475569]">Tipe Registrasi:</span>
                     <span className="font-bold text-slate-800 dark:text-slate-100 capitalize">{event.type}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Harga Tiket:</span>
+                    <span className="text-[#475569]">Harga Tiket:</span>
                     <span className="font-bold text-slate-800 dark:text-slate-100">{formatRupiah(event.price)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Total Pendaftar:</span>
+                    <span className="text-[#475569]">Total Pendaftar:</span>
                     <span className="font-bold text-slate-800 dark:text-slate-100">{event.counts?.registrants || 0} Orang</span>
                   </div>
                 </div>

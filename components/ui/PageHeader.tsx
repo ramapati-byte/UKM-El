@@ -29,7 +29,7 @@ export default function PageHeader({
       <div>
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-2">
-            <ol className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 p-0 m-0 list-none">
+            <ol className="flex items-center gap-2 text-xs text-[#475569] dark:text-slate-400 p-0 m-0 list-none">
               <li>
                 <Link
                   href="/"
@@ -72,7 +72,7 @@ export default function PageHeader({
         </div>
 
         {subtitle && (
-          <p className="text-sm text-[#64748B] dark:text-slate-400 mt-1 leading-relaxed">
+          <p className="text-sm text-[#475569] dark:text-slate-400 mt-1 leading-relaxed">
             {subtitle}
           </p>
         )}

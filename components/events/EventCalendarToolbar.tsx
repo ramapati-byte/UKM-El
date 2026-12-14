@@ -75,7 +75,7 @@ export default function EventCalendarToolbar({
 
       {/* Sisi Kanan: Switcher Mode, Filter Status, & Tombol Buat */}
       <div className="flex flex-wrap items-center gap-2.5">
-        <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-50 dark:bg-slate-800">
+        <div className="inline-flex rounded-xl border border-slate-400 dark:border-slate-700 p-0.5 bg-slate-50 dark:bg-slate-800">
           <button
             type="button"
             onClick={() => onViewModeChange("month")}
@@ -106,7 +106,7 @@ export default function EventCalendarToolbar({
         <select
           value={selectedStatus}
           onChange={(e) => onStatusChange(e.target.value)}
-          className="text-xs font-medium px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer"
+          className="text-xs font-medium px-3 py-2 rounded-xl border border-slate-400 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer"
         >
           {STATUS_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>

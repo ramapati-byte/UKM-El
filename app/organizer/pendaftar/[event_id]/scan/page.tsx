@@ -156,7 +156,7 @@ export default function ScanCheckinPage() {
             <i className="bi bi-arrow-left" aria-hidden="true" />
             <span>Kembali</span>
           </Link>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#475569] dark:text-slate-400">
             <i className="bi bi-camera-video" aria-hidden="true" />
             Kamera aktif
           </span>
@@ -168,7 +168,7 @@ export default function ScanCheckinPage() {
           </CardHeader>
 
           <CardBody className="relative space-y-3">
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[#475569] dark:text-slate-400">
               Arahkan kamera ke QR tiket peserta untuk mencatat kehadiran.
             </p>
 
@@ -185,7 +185,7 @@ export default function ScanCheckinPage() {
                   setManualCode("");
                 }
               }}
-              className="pt-2 border-t border-slate-100 dark:border-slate-800 flex gap-2"
+              className="pt-2 border-t border-slate-300 dark:border-slate-800 flex gap-2"
             >
               <input
                 type="text"
@@ -209,7 +209,7 @@ export default function ScanCheckinPage() {
                     <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-1 text-center">
                       {scanResult.message}
                     </h3>
-                    <p className="text-slate-500 dark:text-slate-400 font-medium mb-6 text-center">
+                    <p className="text-[#475569] dark:text-slate-400 font-medium mb-6 text-center">
                       {scanResult.data?.nama_peserta}
                     </p>
                   </>

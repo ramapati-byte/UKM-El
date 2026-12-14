@@ -55,7 +55,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         {label && (
           <label
             htmlFor={selectId}
-            className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5"
+            className="block text-xs font-bold uppercase tracking-wider text-[#334155] dark:text-slate-300 mb-1.5"
           >
             {label}
             {required && <span className="text-red-500 ml-1">*</span>}
@@ -72,7 +72,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             className={`block w-full appearance-none px-4 py-2.5 pr-10 text-sm rounded-xl border bg-white dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 transition-all focus:outline-none focus:ring-2 disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 disabled:cursor-not-allowed shadow-2xs ${
               error
                 ? "border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20"
-                : "border-[#CBD5E1] dark:border-slate-700 focus:border-[#4F46E5] focus:ring-[#4F46E5]/20"
+                : "border-[#64748B] dark:border-slate-700 focus:border-[#4F46E5] focus:ring-[#4F46E5]/20"
             } ${className}`}
             {...props}
           >
@@ -90,7 +90,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
               : children}
           </select>
 
-          <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+          <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[#475569] dark:text-slate-400">
             <i className="bi bi-chevron-down text-xs" aria-hidden="true" />
           </div>
         </div>
@@ -103,7 +103,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         )}
 
         {!error && helper && (
-          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1.5 text-xs text-[#475569] dark:text-slate-400">
             {helper}
           </p>
         )}

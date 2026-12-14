@@ -61,7 +61,7 @@ export default function CommitteeTable({
               {committees.length} Orang
             </span>
           </h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-[#475569] dark:text-slate-400 mt-0.5">
             Panitia yang terdaftar memiliki hak akses kelola presensi scan QR event ini.
           </p>
         </div>
@@ -80,17 +80,17 @@ export default function CommitteeTable({
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden md:block overflow-hidden border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 shadow-xs">
+      <div className="hidden md:block overflow-hidden border border-slate-400 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 shadow-xs">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
-            <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-400 dark:border-slate-800 text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-slate-400">
               <th className="px-4 py-3.5">Nama & Kontak</th>
               <th className="px-4 py-3.5">Peran / Jabatan</th>
               <th className="px-4 py-3.5">Divisi</th>
               {canManage && <th className="px-4 py-3.5 text-right">Aksi</th>}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+          <tbody className="divide-y divide-slate-300 dark:divide-slate-800">
             {committees.map((c) => (
               <tr
                 key={c.id}
@@ -104,10 +104,10 @@ export default function CommitteeTable({
                     </div>
                     <div>
                       <p className="font-bold text-slate-800 dark:text-slate-100">{c.name}</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2 mt-0.5">
+                      <p className="text-xs text-[#475569] dark:text-slate-400 flex items-center gap-2 mt-0.5">
                         {c.email && (
                           <span className="flex items-center gap-1">
-                            <i className="bi bi-envelope text-slate-400" aria-hidden="true" />
+                            <i className="bi bi-envelope text-[#475569]" aria-hidden="true" />
                             <span>{c.email}</span>
                           </span>
                         )}
@@ -160,7 +160,7 @@ export default function CommitteeTable({
         {committees.map((c) => (
           <div
             key={c.id}
-            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-2.5"
+            className="p-4 rounded-xl border border-slate-400 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-2.5"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5">
@@ -169,7 +169,7 @@ export default function CommitteeTable({
                 </div>
                 <div>
                   <p className="font-bold text-xs text-slate-800 dark:text-slate-100">{c.name}</p>
-                  <p className="text-[11px] text-slate-500">{c.email || c.phone || "Mahasiswa"}</p>
+                  <p className="text-[11px] text-[#475569]">{c.email || c.phone || "Mahasiswa"}</p>
                 </div>
               </div>
 
@@ -185,9 +185,9 @@ export default function CommitteeTable({
               )}
             </div>
 
-            <div className="flex items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800 text-xs">
+            <div className="flex items-center gap-2 pt-1 border-t border-slate-300 dark:border-slate-800 text-xs">
               <Badge variant="primary" size="sm">{c.role}</Badge>
-              <span className="text-[11px] font-semibold text-slate-500">
+              <span className="text-[11px] font-semibold text-[#475569]">
                 Divisi: {c.division || "Umum"}
               </span>
             </div>

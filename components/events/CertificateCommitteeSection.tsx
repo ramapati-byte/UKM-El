@@ -222,7 +222,7 @@ export default function CertificateCommitteeSection({
 
       <CardBody className="space-y-6">
         {/* Form Pengaturan Singkat Format Sertifikat */}
-        <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="p-4 rounded-xl border border-slate-400 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Input
             label="Prefix Penomoran Sertifikat"
             value={prefix}
@@ -243,7 +243,7 @@ export default function CertificateCommitteeSection({
           />
 
           <div className="flex flex-col justify-end pb-1">
-            <span className="text-xs text-slate-500 mb-1.5 font-semibold">Status Generator</span>
+            <span className="text-xs text-[#475569] mb-1.5 font-semibold">Status Generator</span>
             <span className="inline-flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 font-bold">
               <i className="bi bi-check-circle-fill" aria-hidden="true" />
               <span>Otomatisasi Canvas Aktif</span>
@@ -254,20 +254,20 @@ export default function CertificateCommitteeSection({
         {/* Tabel Panitia & Tombol Unduh Sertifikat */}
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#475569]">
               Daftar Panitia Siap Terbit Sertifikat ({committees.length})
             </h4>
           </div>
 
           {committees.length === 0 ? (
-            <div className="text-center py-8 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 p-4 text-xs text-slate-500">
+            <div className="text-center py-8 rounded-xl border border-dashed border-slate-400 dark:border-slate-800 p-4 text-xs text-[#475569]">
               Belum ada panitia terdaftar untuk event ini. Tambahkan panitia di tab &quot;Panitia Pelaksana&quot; untuk menerbitkan sertifikat.
             </div>
           ) : (
-            <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+            <div className="border border-slate-400 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
               <table className="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-400 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-[#475569]">
                     <th className="px-4 py-3">Nama Panitia</th>
                     <th className="px-4 py-3">Peran / Jabatan</th>
                     <th className="px-4 py-3">Divisi</th>
@@ -275,7 +275,7 @@ export default function CertificateCommitteeSection({
                     <th className="px-4 py-3 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-300 dark:divide-slate-800">
                   {committees.map((c) => (
                     <tr
                       key={c.id}
@@ -356,7 +356,7 @@ export default function CertificateCommitteeSection({
           }
         >
           <div className="space-y-3 text-center">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#475569]">
               Pratinjau sertifikat penghargaan untuk <b>{previewMember.name}</b> sebagai{" "}
               <b>{previewMember.role}</b>:
             </p>

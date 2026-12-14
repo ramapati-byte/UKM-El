@@ -283,7 +283,7 @@ export default function EventReportExport({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Opsi 1: PDF / Cetak */}
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex flex-col justify-between gap-3 text-left">
+            <div className="p-4 rounded-xl border border-slate-400 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex flex-col justify-between gap-3 text-left">
               <div>
                 <div className="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-950/60 text-red-600 flex items-center justify-center text-xl mb-2">
                   <i className="bi bi-file-earmark-pdf-fill" aria-hidden="true" />
@@ -291,7 +291,7 @@ export default function EventReportExport({
                 <h5 className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                   Dokumen Cetak / PDF
                 </h5>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <p className="text-[11px] text-[#475569] mt-0.5">
                   Format dokumen siap cetak resmi dilengkapi kop surat, tabel rekap, dan kolom tanda tangan.
                 </p>
               </div>
@@ -308,7 +308,7 @@ export default function EventReportExport({
             </div>
 
             {/* Opsi 2: Excel CSV */}
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex flex-col justify-between gap-3 text-left">
+            <div className="p-4 rounded-xl border border-slate-400 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex flex-col justify-between gap-3 text-left">
               <div>
                 <div className="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center text-xl mb-2">
                   <i className="bi bi-file-earmark-excel-fill" aria-hidden="true" />
@@ -316,7 +316,7 @@ export default function EventReportExport({
                 <h5 className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                   Lembar Kerja Excel (CSV)
                 </h5>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <p className="text-[11px] text-[#475569] mt-0.5">
                   Format data mentah untuk analisis angka anggaran, data panitia, dan perbandingan kehadiran.
                 </p>
               </div>

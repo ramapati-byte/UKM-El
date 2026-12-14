@@ -138,10 +138,10 @@ export default function AnnouncementsPage() {
         />
 
         {/* Filter Bar */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl p-4 shadow-xs">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-semibold text-[#475569] dark:text-slate-400 mb-1">
                 Pencarian
               </label>
               <Input
@@ -153,7 +153,7 @@ export default function AnnouncementsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-semibold text-[#475569] dark:text-slate-400 mb-1">
                 Target Sasaran
               </label>
               <Select
@@ -189,12 +189,12 @@ export default function AnnouncementsPage() {
         </div>
 
         {error ? (
-          <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+          <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl">
             <p className="text-danger mb-4">{error}</p>
             <Button onClick={load}>Coba Lagi</Button>
           </div>
         ) : (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+          <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
             <DataTable
               loading={loading}
               columns={[
@@ -206,7 +206,7 @@ export default function AnnouncementsPage() {
                       <p className="font-semibold text-slate-900 dark:text-white">
                         {row.judul}
                       </p>
-                      <p className="text-xs text-slate-500 line-clamp-1 max-w-md">
+                      <p className="text-xs text-[#475569] line-clamp-1 max-w-md">
                         {row.isi}
                       </p>
                     </div>
@@ -268,8 +268,8 @@ export default function AnnouncementsPage() {
             />
 
             {totalPages > 1 && (
-              <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
-                <span className="text-xs text-slate-500">
+              <div className="p-4 border-t border-slate-400 dark:border-slate-800 flex justify-between items-center">
+                <span className="text-xs text-[#475569]">
                   Total {total} pengumuman
                 </span>
                 <Pagination
@@ -357,7 +357,7 @@ export default function AnnouncementsPage() {
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex justify-end gap-2 pt-4 border-t border-slate-300 dark:border-slate-800">
               <Button
                 type="button"
                 variant="outline"

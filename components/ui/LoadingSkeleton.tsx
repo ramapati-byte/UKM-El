@@ -33,7 +33,7 @@ export default function LoadingSkeleton({
         {Array.from({ length: count }).map((_, i) => (
           <div
             key={i}
-            className="bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-800 rounded-2xl p-6 space-y-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.06)]"
+            className="bg-white dark:bg-slate-900 border border-[#94A3B8] dark:border-slate-800 rounded-2xl p-6 space-y-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.06)]"
           >
             <div className="h-36 bg-slate-200/70 dark:bg-slate-800 rounded-xl w-full" />
             <div className="h-4 bg-slate-200/70 dark:bg-slate-800 rounded-lg w-3/4" />
@@ -48,7 +48,7 @@ export default function LoadingSkeleton({
   if (variant === "calendar") {
     return (
       <div
-        className={`bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-800 rounded-2xl p-6 space-y-4 animate-pulse shadow-[0_1px_3px_rgba(15,23,42,0.06)] ${className}`}
+        className={`bg-white dark:bg-slate-900 border border-[#94A3B8] dark:border-slate-800 rounded-2xl p-6 space-y-4 animate-pulse shadow-[0_1px_3px_rgba(15,23,42,0.06)] ${className}`}
       >
         <div className="h-8 bg-slate-200/70 dark:bg-slate-800 rounded-xl w-1/4 mb-4" />
         <div className="grid grid-cols-7 gap-2.5">
@@ -66,9 +66,9 @@ export default function LoadingSkeleton({
   // Default: table
   return (
     <div
-      className={`bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-800 rounded-2xl overflow-hidden animate-pulse shadow-[0_1px_3px_rgba(15,23,42,0.06)] ${className}`}
+      className={`bg-white dark:bg-slate-900 border border-[#94A3B8] dark:border-slate-800 rounded-2xl overflow-hidden animate-pulse shadow-[0_1px_3px_rgba(15,23,42,0.06)] ${className}`}
     >
-      <div className="h-12 bg-[#F1F5F9] dark:bg-slate-800/80 border-b border-[#CBD5E1] dark:border-slate-800" />
+      <div className="h-12 bg-[#F1F5F9] dark:bg-slate-800/80 border-b border-[#94A3B8] dark:border-slate-800" />
       <div className="p-5 space-y-3.5">
         {Array.from({ length: rows }).map((_, i) => (
           <div key={i} className="flex items-center gap-4">

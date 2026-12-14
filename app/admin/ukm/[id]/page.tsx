@@ -132,18 +132,18 @@ export default function UkmDetailPage({ params: paramsProp }: { params: Promise<
     <AppShell title="Detail UKM" subtitle={ukm.nama}>
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
         <div className="md:col-span-8">
-          <div className="p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded">
+          <div className="p-6 bg-white dark:bg-slate-800 border border-slate-400 dark:border-slate-700 rounded">
             <div className="flex items-center gap-4 mb-6">
               {ukm.logoUrl ? (
                 <img src={ukm.logoUrl} alt={ukm.nama} className="w-16 h-16 rounded object-cover" />
               ) : (
                 <div className="w-16 h-16 bg-slate-200 dark:bg-slate-700 rounded flex items-center justify-center">
-                  <i className="bi bi-building text-slate-500 text-2xl"></i>
+                  <i className="bi bi-building text-[#475569] text-2xl"></i>
                 </div>
               )}
               <div>
                 <h1 className="text-xl font-bold text-slate-900 dark:text-white">{ukm.nama}</h1>
-                <p className="text-sm text-slate-500 dark:text-slate-400">@{ukm.ukmSlug}</p>
+                <p className="text-sm text-[#475569] dark:text-slate-400">@{ukm.ukmSlug}</p>
               </div>
               <Badge variant={statusVariant[ukm.status] ?? "secondary"}>
                 {ukm.status}
@@ -151,38 +151,38 @@ export default function UkmDetailPage({ params: paramsProp }: { params: Promise<
             </div>
 
             <div className="space-y-4">
-              <div className="flex justify-between border-b border-slate-100 dark:border-slate-700 py-3">
-                <span className="text-slate-500">Kategori</span>
+              <div className="flex justify-between border-b border-slate-300 dark:border-slate-700 py-3">
+                <span className="text-[#475569]">Kategori</span>
                 <span className="font-medium">{ukm.kategori}</span>
               </div>
-              <div className="flex justify-between border-b border-slate-100 dark:border-slate-700 py-3">
-                <span className="text-slate-500">Status</span>
+              <div className="flex justify-between border-b border-slate-300 dark:border-slate-700 py-3">
+                <span className="text-[#475569]">Status</span>
                 <Badge variant={statusVariant[ukm.status] ?? "secondary"}>{ukm.status}</Badge>
               </div>
-              <div className="flex justify-between border-b border-slate-100 dark:border-slate-700 py-3">
-                <span className="text-slate-500">Kontak Person</span>
+              <div className="flex justify-between border-b border-slate-300 dark:border-slate-700 py-3">
+                <span className="text-[#475569]">Kontak Person</span>
                 <span className="font-medium">{ukm.kontakPerson || "-"}</span>
               </div>
-              <div className="flex justify-between border-b border-slate-100 dark:border-slate-700 py-3">
-                <span className="text-slate-500">Email</span>
+              <div className="flex justify-between border-b border-slate-300 dark:border-slate-700 py-3">
+                <span className="text-[#475569]">Email</span>
                 <span className="font-medium">{ukm.email || "-"}</span>
               </div>
-              <div className="flex justify-between border-b border-slate-100 dark:border-slate-700 py-3">
-                <span className="text-slate-500">Telepon</span>
+              <div className="flex justify-between border-b border-slate-300 dark:border-slate-700 py-3">
+                <span className="text-[#475569]">Telepon</span>
                 <span className="font-medium">{ukm.noHp || "-"}</span>
               </div>
-              <div className="flex justify-between border-b border-slate-100 dark:border-slate-700 py-3">
-                <span className="text-slate-500">Alamat</span>
+              <div className="flex justify-between border-b border-slate-300 dark:border-slate-700 py-3">
+                <span className="text-[#475569]">Alamat</span>
                 <span className="font-medium">{ukm.alamat || "-"}</span>
               </div>
               {ukm.visi && (
-                <div className="pt-4 border-t border-slate-100 dark:border-slate-700">
+                <div className="pt-4 border-t border-slate-300 dark:border-slate-700">
                   <h4 className="text-sm font-semibold text-slate-900 dark:text-white mb-2">Visi</h4>
                   <p className="text-slate-600 dark:text-slate-400">{ukm.visi}</p>
                 </div>
               )}
               {ukm.misi && (
-                <div className="pt-4 border-t border-slate-100 dark:border-slate-700">
+                <div className="pt-4 border-t border-slate-300 dark:border-slate-700">
                   <h4 className="text-sm font-semibold text-slate-900 dark:text-white mb-2">Misi</h4>
                   <p className="text-slate-600 dark:text-slate-400">{ukm.misi}</p>
                 </div>
@@ -192,7 +192,7 @@ export default function UkmDetailPage({ params: paramsProp }: { params: Promise<
         </div>
         <div className="md:col-span-4">
           <div className="space-y-4">
-            <div className="p-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded">
+            <div className="p-4 bg-white dark:bg-slate-800 border border-slate-400 dark:border-slate-700 rounded">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Aksi</h3>
               {ukm.status === "pending" && can("ukm.verify") && (
                 <div className="space-y-2">
@@ -261,7 +261,7 @@ export default function UkmDetailPage({ params: paramsProp }: { params: Promise<
               className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
             />
           </div>
-          <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex justify-end gap-2 pt-3 border-t border-slate-300 dark:border-slate-800">
             <Button type="button" variant="outline" onClick={() => setEditOpen(false)}>
               Batal
             </Button>

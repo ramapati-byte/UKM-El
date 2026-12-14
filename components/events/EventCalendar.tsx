@@ -100,7 +100,7 @@ export default function EventCalendar() {
           )}
 
           {/* Legenda Warna Status Kalender */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl text-xs text-[#475569] dark:text-slate-400">
             <span className="font-semibold text-slate-700 dark:text-slate-300">
               Legenda Status:
             </span>
@@ -122,7 +122,7 @@ export default function EventCalendar() {
                 <span>Selesai</span>
               </span>
             </div>
-            <span className="text-[11px] text-slate-400 italic">
+            <span className="text-[11px] text-[#475569] italic">
               *Klik pada nama event untuk melihat ringkasan
             </span>
           </div>
@@ -142,8 +142,8 @@ export default function EventCalendar() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-300 dark:border-slate-800 pb-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                   Agenda Tanggal
@@ -155,7 +155,7 @@ export default function EventCalendar() {
               <button
                 type="button"
                 onClick={() => setSelectedDayEvents(null)}
-                className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="p-1.5 text-[#475569] hover:text-slate-600 dark:hover:text-slate-200"
               >
                 <i className="bi bi-x-lg" aria-hidden="true" />
               </button>
@@ -163,7 +163,7 @@ export default function EventCalendar() {
 
             <div className="space-y-2 max-h-80 overflow-y-auto">
               {selectedDayEvents.events.length === 0 ? (
-                <p className="text-xs text-slate-500 text-center py-6">
+                <p className="text-xs text-[#475569] text-center py-6">
                   Tidak ada agenda kegiatan pada tanggal ini.
                 </p>
               ) : (
@@ -174,12 +174,12 @@ export default function EventCalendar() {
                       setSelectedDayEvents(null);
                       setActiveEvent(ev);
                     }}
-                    className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 cursor-pointer transition bg-slate-50 dark:bg-slate-800/60"
+                    className="p-3 rounded-xl border border-slate-400 dark:border-slate-800 hover:border-indigo-400 cursor-pointer transition bg-slate-50 dark:bg-slate-800/60"
                   >
                     <p className="font-bold text-xs text-slate-800 dark:text-slate-100 truncate">
                       {ev.title}
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-2">
+                    <p className="text-[11px] text-[#475569] dark:text-slate-400 mt-1 flex items-center gap-2">
                       <span>{ev.ukm_name}</span>
                       <span>•</span>
                       <span>{ev.room_name || "Kampus"}</span>

@@ -59,7 +59,7 @@ export default function RankingPage() {
               <h3 className="font-bold text-slate-900 dark:text-white">
                 {ranking[1].nama_lengkap}
               </h3>
-              <p className="text-xs text-slate-500 mb-2">{ranking[1].nim}</p>
+              <p className="text-xs text-[#475569] mb-2">{ranking[1].nim}</p>
               <Badge variant="secondary">{ranking[1].poin_keaktifan} Poin</Badge>
             </div>
 
@@ -83,7 +83,7 @@ export default function RankingPage() {
               <h3 className="font-bold text-slate-900 dark:text-white">
                 {ranking[2].nama_lengkap}
               </h3>
-              <p className="text-xs text-slate-500 mb-2">{ranking[2].nim}</p>
+              <p className="text-xs text-[#475569] mb-2">{ranking[2].nim}</p>
               <Badge variant="secondary">{ranking[2].poin_keaktifan} Poin</Badge>
             </div>
           </div>
@@ -110,7 +110,7 @@ export default function RankingPage() {
                   <p className="font-semibold text-slate-900 dark:text-white">
                     {row.nama_lengkap}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#475569]">
                     {row.nim} {row.prodi ? `• ${row.prodi}` : ""}
                   </p>
                 </div>

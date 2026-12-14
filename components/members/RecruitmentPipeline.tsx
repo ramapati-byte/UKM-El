@@ -77,10 +77,10 @@ export default function RecruitmentPipeline({ applicants, onMove }: Props) {
           return (
             <div
               key={stage.key}
-              className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs border-t-4 ${stage.color}`}
+              className={`bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs border-t-4 ${stage.color}`}
             >
               {/* Kolom header */}
-              <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div className="px-4 py-3 border-b border-slate-300 dark:border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
                   <i className={`bi ${stage.icon}`} aria-hidden="true" />
                   {stage.label}
@@ -93,7 +93,7 @@ export default function RecruitmentPipeline({ applicants, onMove }: Props) {
               {/* Cards */}
               <div className="p-3 space-y-2 min-h-[120px]">
                 {cards.length === 0 && (
-                  <p className="text-xs text-slate-400 dark:text-slate-500 text-center py-4">
+                  <p className="text-xs text-[#475569] dark:text-slate-400 text-center py-4">
                     Tidak ada pendaftar
                   </p>
                 )}
@@ -153,13 +153,13 @@ export default function RecruitmentPipeline({ applicants, onMove }: Props) {
                 <p className="font-semibold text-slate-900 dark:text-slate-100">
                   {detail.applicant.namaLengkap}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#475569] dark:text-slate-400">
                   {detail.applicant.nim && <span className="mr-2">NIM: {detail.applicant.nim}</span>}
                   {detail.applicant.email}
                 </p>
                 <div className="mt-1 flex items-center gap-2">
                   <ApplicantStatusBadge status={detail.applicant.status} />
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-[#475569]">
                     Tahap: {STAGES.find((s) => s.key === detail.applicant!.stage)?.label}
                   </span>
                 </div>
@@ -169,7 +169,7 @@ export default function RecruitmentPipeline({ applicants, onMove }: Props) {
             {/* Jawaban form */}
             {detail.applicant.formAnswers.length > 0 && (
               <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 space-y-3">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-slate-400">
                   Jawaban Formulir
                 </p>
                 {detail.applicant.formAnswers.map((ans) => (
@@ -178,7 +178,7 @@ export default function RecruitmentPipeline({ applicants, onMove }: Props) {
                       {ans.fieldLabel}
                     </p>
                     <p className="text-sm text-slate-800 dark:text-slate-100 whitespace-pre-line">
-                      {ans.value || <span className="italic text-slate-400">—</span>}
+                      {ans.value || <span className="italic text-[#475569]">—</span>}
                     </p>
                   </div>
                 ))}
@@ -189,7 +189,7 @@ export default function RecruitmentPipeline({ applicants, onMove }: Props) {
             {detail.nextStage && (
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                  Catatan Admin <span className="text-slate-400 font-normal">(opsional)</span>
+                  Catatan Admin <span className="text-[#475569] font-normal">(opsional)</span>
                 </label>
                 <textarea
                   rows={2}
@@ -242,7 +242,7 @@ function ApplicantCard({
           ? "border-red-200 dark:border-red-800/50 bg-red-50/50 dark:bg-red-950/10 opacity-60"
           : isLolosLast
           ? "border-emerald-200 dark:border-emerald-800/50 bg-emerald-50/50 dark:bg-emerald-950/10"
-          : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-sm"
+          : "border-slate-400 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-sm"
       }`}
       onClick={onClick}
     >
@@ -254,12 +254,12 @@ function ApplicantCard({
       </div>
 
       {applicant.nim && (
-        <p className="text-[10px] text-slate-500 dark:text-slate-400 mb-1.5">
+        <p className="text-[10px] text-[#475569] dark:text-slate-400 mb-1.5">
           {applicant.nim}
         </p>
       )}
 
-      <p className="text-[10px] text-slate-400 dark:text-slate-500 mb-2">
+      <p className="text-[10px] text-[#475569] dark:text-slate-400 mb-2">
         <i className="bi bi-clock mr-1" aria-hidden="true" />
         {new Date(applicant.submittedAt).toLocaleDateString("id-ID", {
           day: "numeric",

@@ -135,7 +135,7 @@ export default function MembersPage() {
           </div>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">{m.namaLengkap}</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{m.email}</p>
+            <p className="text-xs text-[#475569] dark:text-slate-400 truncate">{m.email}</p>
           </div>
         </div>
       ),
@@ -151,7 +151,7 @@ export default function MembersPage() {
       render: (m) => (
         <div className="text-xs">
           <p className="font-medium text-slate-700 dark:text-slate-200">{m.divisi ?? "—"}</p>
-          {m.jabatan && <p className="text-slate-400">{m.jabatan}</p>}
+          {m.jabatan && <p className="text-[#475569]">{m.jabatan}</p>}
         </div>
       ),
     },
@@ -164,7 +164,7 @@ export default function MembersPage() {
       key: "periodeGabung",
       header: "Bergabung",
       render: (m) => (
-        <span className="text-xs text-slate-500 dark:text-slate-400">
+        <span className="text-xs text-[#475569] dark:text-slate-400">
           {new Date(m.periodeGabung).toLocaleDateString("id-ID", { month: "short", year: "numeric" })}
         </span>
       ),
@@ -243,7 +243,7 @@ export default function MembersPage() {
               <select
                 value={statusFilter}
                 onChange={(e) => { setStatus(e.target.value as MemberStatus | "all"); setPage(1); }}
-                className="text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                className="text-xs rounded-lg border border-slate-400 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
               >
                 {STATUS_OPTIONS.map((o) => (
                   <option key={o.value} value={o.value}>{o.label}</option>
@@ -255,13 +255,13 @@ export default function MembersPage() {
           {/* Search */}
           <div className="px-5 pt-4 pb-2">
             <div className="relative max-w-xs">
-              <i className="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" />
+              <i className="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-[#475569] text-sm" />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => { setSearch(e.target.value); setPage(1); }}
                 placeholder="Cari nama, NIM, email..."
-                className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                className="w-full pl-9 pr-3 py-2 text-sm border border-slate-400 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
               />
             </div>
           </div>
@@ -279,7 +279,7 @@ export default function MembersPage() {
                 emptyTitle="Belum ada anggota"
                 emptyMessage="Tambahkan anggota melalui fitur open recruitment."
                 renderMobileCard={(m) => (
-                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+                  <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl p-4 space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 font-bold text-sm">
@@ -287,12 +287,12 @@ export default function MembersPage() {
                         </div>
                         <div>
                           <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{m.namaLengkap}</p>
-                          <p className="text-xs text-slate-500">{m.nim}</p>
+                          <p className="text-xs text-[#475569]">{m.nim}</p>
                         </div>
                       </div>
                       <MemberStatusBadge status={m.status} />
                     </div>
-                    <p className="text-xs text-slate-500">{m.prodi} {m.divisi ? `• ${m.divisi}` : ""}</p>
+                    <p className="text-xs text-[#475569]">{m.prodi} {m.divisi ? `• ${m.divisi}` : ""}</p>
                     <div className="flex gap-2 pt-1">
                       <button
                         type="button"
@@ -347,7 +347,7 @@ export default function MembersPage() {
               </div>
               <div>
                 <p className="font-bold text-slate-900 dark:text-slate-100">{selected.namaLengkap}</p>
-                <p className="text-sm text-slate-500 dark:text-slate-400">{selected.nim} • {selected.email}</p>
+                <p className="text-sm text-[#475569] dark:text-slate-400">{selected.nim} • {selected.email}</p>
               </div>
             </div>
 
@@ -361,7 +361,7 @@ export default function MembersPage() {
                 { label: "Keluar",    value: selected.periodeKeluar ? new Date(selected.periodeKeluar).toLocaleDateString("id-ID", { dateStyle: "long" }) : "—" },
               ].map((row) => (
                 <div key={row.label}>
-                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-0.5">{row.label}</p>
+                  <p className="text-xs font-semibold text-[#475569] dark:text-slate-400 mb-0.5">{row.label}</p>
                   <p className="text-slate-800 dark:text-slate-200">{row.value ?? "—"}</p>
                 </div>
               ))}

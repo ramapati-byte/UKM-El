@@ -71,7 +71,7 @@ export default function EventPublicHeader({
                 icon="bi-search"
                 value={filter.search}
                 onChange={(e) => onChangeFilter({ search: e.target.value })}
-                className="bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-xs sm:text-sm"
+                className="bg-slate-50 dark:bg-slate-800/80 border-slate-400 dark:border-slate-700 text-xs sm:text-sm"
               />
             </div>
 
@@ -80,7 +80,7 @@ export default function EventPublicHeader({
               <select
                 value={filter.ukm}
                 onChange={(e) => onChangeFilter({ ukm: e.target.value })}
-                className="w-full text-xs font-medium px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer"
+                className="w-full text-xs font-medium px-3.5 py-2.5 rounded-xl border border-slate-400 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer"
               >
                 {VISIBILITY_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -95,7 +95,7 @@ export default function EventPublicHeader({
               <select
                 value={filter.type}
                 onChange={(e) => onChangeFilter({ type: e.target.value })}
-                className="w-full text-xs font-medium px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer"
+                className="w-full text-xs font-medium px-3.5 py-2.5 rounded-xl border border-slate-400 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer"
               >
                 {TYPE_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>

@@ -90,13 +90,13 @@ export default function EventCard({ event, className = "" }: EventCardProps) {
           <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors line-clamp-2 leading-snug">
             {event.title}
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+          <p className="text-xs text-[#475569] dark:text-slate-400 line-clamp-2 leading-relaxed">
             {event.description || "Tidak ada deskripsi detail kegiatan."}
           </p>
         </div>
 
         {/* Metadata Details */}
-        <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400">
+        <div className="space-y-2 pt-3 border-t border-slate-300 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400">
           <div className="flex items-center gap-2">
             <i className="bi bi-calendar3 text-rose-500 shrink-0" aria-hidden="true" />
             <span className="truncate">

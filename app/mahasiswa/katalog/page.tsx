@@ -56,7 +56,7 @@ export default function KatalogEventPage() {
         <div className="flex flex-col md:flex-row gap-3">
           <div className="flex-grow relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <i className="bi bi-search text-slate-400" aria-hidden="true" />
+              <i className="bi bi-search text-[#475569]" aria-hidden="true" />
             </div>
             <input
               type="text"
@@ -119,7 +119,7 @@ export default function KatalogEventPage() {
                   </div>
 
                   <CardBody className="flex-1 flex flex-col">
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mb-2">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#475569] dark:text-slate-400 mb-2">
                       <span className="inline-flex items-center gap-1.5">
                         <i className="bi bi-calendar3" aria-hidden="true" />
                         {new Date(row.tanggal_waktu).toLocaleDateString("id-ID", {
@@ -140,7 +140,7 @@ export default function KatalogEventPage() {
                     <h3 className="font-semibold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">
                       {row.judul}
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-[#475569] dark:text-slate-400 mt-2 line-clamp-2 leading-relaxed">
                       {row.deskripsi ? `${row.deskripsi.substring(0, 100)}...` : ""}
                     </p>
 

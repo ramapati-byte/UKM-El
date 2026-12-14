@@ -122,18 +122,18 @@ export default function DiskusiPage() {
         <Card className="overflow-hidden">
           <div className="h-[calc(100vh-18rem)] min-h-[560px] flex flex-col md:flex-row">
             <div
-              className={`w-full md:w-1/3 lg:w-1/4 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col ${
+              className={`w-full md:w-1/3 lg:w-1/4 bg-white dark:bg-slate-900 border-r border-slate-400 dark:border-slate-800 flex flex-col ${
                 selectedEventId ? "hidden md:flex" : "flex"
               }`}
             >
-              <div className="p-5 border-b border-slate-100 dark:border-slate-800">
+              <div className="p-5 border-b border-slate-300 dark:border-slate-800">
                 <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-4 flex items-center gap-2">
                   <i className="bi bi-chat-dots text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
                   Ruang Diskusi
                 </h2>
                 <div className="relative">
                   <i
-                    className="bi bi-search text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 text-sm"
+                    className="bi bi-search text-[#475569] absolute left-3 top-1/2 -translate-y-1/2 text-sm"
                     aria-hidden="true"
                   />
                   <input
@@ -146,7 +146,7 @@ export default function DiskusiPage() {
 
               <div className="flex-1 overflow-y-auto">
                 {tikets.length > 0 ? (
-                  <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <div className="divide-y divide-slate-300 dark:divide-slate-800">
                     {tikets.map((t: any) => (
                       <button
                         key={t.id}
@@ -181,7 +181,7 @@ export default function DiskusiPage() {
                           >
                             {t.judul}
                           </h3>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">
+                          <p className="text-xs text-[#475569] dark:text-slate-400 mt-1 truncate">
                             {new Date(t.tanggal_waktu).toLocaleDateString("id-ID", {
                               day: "numeric",
                               month: "short",
@@ -193,7 +193,7 @@ export default function DiskusiPage() {
                     ))}
                   </div>
                 ) : (
-                  <div className="p-8 text-center text-slate-400">
+                  <div className="p-8 text-center text-[#475569]">
                     <i className="bi bi-people text-4xl block mb-3 opacity-30" aria-hidden="true" />
                     <p className="text-sm">Belum ada kelas yang Anda ikuti.</p>
                   </div>
@@ -207,7 +207,7 @@ export default function DiskusiPage() {
               }`}
             >
               {!selectedEventId ? (
-                <div className="flex-1 flex flex-col items-center justify-center text-slate-400 p-6">
+                <div className="flex-1 flex flex-col items-center justify-center text-[#475569] p-6">
                   <div className="w-20 h-20 bg-indigo-50 dark:bg-indigo-950/60 rounded-full flex items-center justify-center mb-5">
                     <i className="bi bi-chat-dots text-4xl text-indigo-300 dark:text-indigo-700" aria-hidden="true" />
                   </div>
@@ -221,10 +221,10 @@ export default function DiskusiPage() {
                 </div>
               ) : (
                 <>
-                  <div className="bg-white dark:bg-slate-900 px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-4">
+                  <div className="bg-white dark:bg-slate-900 px-5 py-4 border-b border-slate-400 dark:border-slate-800 flex items-center gap-4">
                     <button
                       onClick={() => setSelectedEventId(null)}
-                      className="md:hidden p-2 -ml-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"
+                      className="md:hidden p-2 -ml-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-[#475569]"
                       aria-label="Kembali"
                     >
                       <i className="bi bi-arrow-left" aria-hidden="true" />
@@ -247,7 +247,7 @@ export default function DiskusiPage() {
                       <h2 className="font-semibold text-slate-800 dark:text-slate-100 leading-snug line-clamp-1">
                         {selectedEvent?.judul}
                       </h2>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-[#475569] dark:text-slate-400">
                         Ruang Diskusi Resmi
                       </p>
                     </div>
@@ -259,7 +259,7 @@ export default function DiskusiPage() {
                         <i className="bi bi-arrow-repeat animate-spin text-2xl text-indigo-400" aria-hidden="true" />
                       </div>
                     ) : chats.length === 0 ? (
-                      <div className="flex flex-col items-center justify-center h-full text-slate-400">
+                      <div className="flex flex-col items-center justify-center h-full text-[#475569]">
                         <i className="bi bi-chat-dots text-4xl mb-3 opacity-30" aria-hidden="true" />
                         <p className="text-sm">Belum ada obrolan. Jadilah yang pertama menyapa!</p>
                       </div>
@@ -272,7 +272,7 @@ export default function DiskusiPage() {
                             key={c.id}
                             className={`flex flex-col ${isMe ? "items-end" : "items-start"}`}
                           >
-                            <span className="text-[10px] text-slate-400 font-bold mb-1 ml-1 mr-1 flex items-center gap-2">
+                            <span className="text-[10px] text-[#475569] font-bold mb-1 ml-1 mr-1 flex items-center gap-2">
                               {isMe ? "Anda" : c.nama_pengirim}
                               {isAdmin && (
                                 <Badge variant="primary" size="sm">
@@ -284,12 +284,12 @@ export default function DiskusiPage() {
                               className={`px-4 py-3 rounded-2xl max-w-[85%] md:max-w-[70%] text-sm shadow-xs ${
                                 isMe
                                   ? "bg-indigo-600 text-white rounded-br-none"
-                                  : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 rounded-bl-none"
+                                  : "bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 text-slate-900 dark:text-slate-100 rounded-bl-none"
                               }`}
                             >
                               {c.message}
                             </div>
-                            <span className="text-[9px] text-slate-400 mt-1">
+                            <span className="text-[9px] text-[#475569] mt-1">
                               {new Date(c.created_at).toLocaleTimeString("id-ID", {
                                 hour: "2-digit",
                                 minute: "2-digit",
@@ -304,7 +304,7 @@ export default function DiskusiPage() {
 
                   <form
                     onSubmit={sendChat}
-                    className="p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800"
+                    className="p-4 bg-white dark:bg-slate-900 border-t border-slate-400 dark:border-slate-800"
                   >
                     <div className="flex items-end gap-2 max-w-4xl mx-auto">
                       <div className="flex-1 relative">
@@ -332,8 +332,8 @@ export default function DiskusiPage() {
             </div>
 
             {selectedEventId && (
-              <div className="w-full md:w-80 bg-white dark:bg-slate-900 border-t md:border-t-0 md:border-l border-slate-200 dark:border-slate-800 flex flex-col">
-                <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40 shrink-0">
+              <div className="w-full md:w-80 bg-white dark:bg-slate-900 border-t md:border-t-0 md:border-l border-slate-400 dark:border-slate-800 flex flex-col">
+                <div className="p-5 border-b border-slate-300 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40 shrink-0">
                   <h3 className="font-bold text-xs text-slate-800 dark:text-slate-100 flex items-center gap-1.5 uppercase tracking-wider">
                     <i className="bi bi-file-earmark-text text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
                     Materi &amp; Berkas Event
@@ -343,13 +343,13 @@ export default function DiskusiPage() {
                 <div className="flex-1 overflow-y-auto p-4">
                   {loadingMaterials ? (
                     <div className="flex justify-center py-6">
-                      <i className="bi bi-arrow-repeat animate-spin text-xl text-slate-400" aria-hidden="true" />
+                      <i className="bi bi-arrow-repeat animate-spin text-xl text-[#475569]" aria-hidden="true" />
                     </div>
                   ) : materials.length === 0 ? (
-                    <div className="text-center py-12 text-slate-400">
+                    <div className="text-center py-12 text-[#475569]">
                       <i className="bi bi-file-earmark-text text-3xl block mb-2 opacity-30" aria-hidden="true" />
                       <p className="text-[11px] font-bold">Belum ada materi dibagikan.</p>
-                      <p className="text-[10px] text-slate-400 mt-1">
+                      <p className="text-[10px] text-[#475569] mt-1">
                         Penyelenggara belum mengunggah berkas untuk event ini.
                       </p>
                     </div>
@@ -358,7 +358,7 @@ export default function DiskusiPage() {
                       {materials.map((m: any) => (
                         <div
                           key={m.id}
-                          className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex items-start gap-2.5"
+                          className="p-3 bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex items-start gap-2.5"
                         >
                           <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center shrink-0 border border-indigo-100 dark:border-indigo-900/50">
                             <i className="bi bi-file-earmark-arrow-down text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
@@ -369,7 +369,7 @@ export default function DiskusiPage() {
                               {m.judul_materi}
                             </h4>
                             {m.deskripsi ? (
-                              <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">
+                              <p className="text-[10px] text-[#475569] dark:text-slate-400 mt-0.5 line-clamp-2">
                                 {m.deskripsi}
                               </p>
                             ) : null}

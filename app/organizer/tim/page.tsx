@@ -213,7 +213,7 @@ export default function KelolaTimPage() {
             <p className="font-semibold text-slate-800 dark:text-slate-100 truncate">
               {anggota.nama_lengkap}
             </p>
-            <span className="text-xs text-slate-500 dark:text-slate-400 inline-flex items-center gap-1">
+            <span className="text-xs text-[#475569] dark:text-slate-400 inline-flex items-center gap-1">
               <i className="bi bi-telephone" aria-hidden="true" />
               {anggota.no_whatsapp || "-"}
             </span>
@@ -334,7 +334,7 @@ export default function KelolaTimPage() {
                 </Button>
               }
               renderMobileCard={(anggota) => (
-                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs space-y-3">
+                <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl p-4 shadow-xs space-y-3">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-10 h-10 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 flex items-center justify-center font-bold shrink-0">
@@ -344,7 +344,7 @@ export default function KelolaTimPage() {
                         <p className="font-semibold text-slate-800 dark:text-slate-100 text-sm truncate">
                           {anggota.nama_lengkap}
                         </p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-[#475569] dark:text-slate-400">
                           {anggota.no_whatsapp || "-"}
                         </p>
                       </div>
@@ -426,25 +426,25 @@ export default function KelolaTimPage() {
               />
 
               {searching && (
-                <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <p className="text-xs text-[#475569] dark:text-slate-400 flex items-center gap-1.5">
                   <i className="bi bi-arrow-repeat animate-spin" aria-hidden="true" />
                   Mencari mahasiswa...
                 </p>
               )}
 
               {searchResults.length > 0 && (
-                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs max-h-60 overflow-y-auto">
+                <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs max-h-60 overflow-y-auto">
                   {searchResults.map((mhs) => (
                     <button
                       key={mhs.id}
                       type="button"
                       onClick={() => handleSelectMahasiswa(mhs)}
-                      className="w-full text-left px-4 py-3 hover:bg-indigo-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0 transition-colors"
+                      className="w-full text-left px-4 py-3 hover:bg-indigo-50 dark:hover:bg-slate-800 border-b border-slate-300 dark:border-slate-800 last:border-0 transition-colors"
                     >
                       <div className="font-semibold text-sm text-slate-800 dark:text-slate-100">
                         {mhs.nama_lengkap}
                       </div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">
+                      <div className="text-xs text-[#475569] dark:text-slate-400">
                         {mhs.nim || '-'} • {mhs.email}
                       </div>
                     </button>

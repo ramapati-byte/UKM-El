@@ -215,7 +215,7 @@ export default function KelolaAdsonPage() {
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               Souvenir &amp; Penjualan
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[#475569] dark:text-slate-400 mt-0.5">
               Atur barang tambahan (Adson) yang bisa dibeli peserta.
             </p>
           </div>
@@ -246,7 +246,7 @@ export default function KelolaAdsonPage() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={adson.gambar.startsWith('blob:') ? adson.gambar : `${getBackendBaseUrl()}${adson.gambar}`} alt={adson.nama_barang} className="w-full h-full object-cover" />
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
+                    <div className="w-full h-full flex flex-col items-center justify-center text-[#475569]">
                       <i className="bi bi-image text-3xl mb-2 opacity-60" aria-hidden="true" />
                       <span className="text-xs font-semibold uppercase tracking-wider">No Image</span>
                     </div>
@@ -275,11 +275,11 @@ export default function KelolaAdsonPage() {
                   <h4 className="font-bold text-slate-900 dark:text-slate-100 text-base mb-1 line-clamp-1" title={adson.nama_barang}>
                     {adson.nama_barang}
                   </h4>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 flex-grow mb-4">
+                  <p className="text-sm text-[#475569] dark:text-slate-400 line-clamp-2 flex-grow mb-4">
                     {adson.deskripsi || "Tidak ada deskripsi."}
                   </p>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800 mt-auto">
+                  <div className="flex items-center justify-between pt-4 border-t border-slate-300 dark:border-slate-800 mt-auto">
                     <div className="flex items-center gap-1.5 text-indigo-700 dark:text-indigo-400">
                       <i className="bi bi-cash-coin text-base" aria-hidden="true" />
                       <span className="font-bold text-base">Rp {adson.harga.toLocaleString('id-ID')}</span>
@@ -364,12 +364,12 @@ export default function KelolaAdsonPage() {
                 type="file"
                 accept="image/*"
                 onChange={handleFileChange}
-                className="w-full text-sm text-slate-500 dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 dark:file:bg-indigo-950/60 file:text-indigo-700 dark:file:text-indigo-300 file:font-semibold border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 cursor-pointer"
+                className="w-full text-sm text-[#475569] dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 dark:file:bg-indigo-950/60 file:text-indigo-700 dark:file:text-indigo-300 file:font-semibold border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 cursor-pointer"
               />
               {formData.gambar && (
                 <div className="mt-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={formData.gambar.startsWith('blob:') ? formData.gambar : `${getBackendBaseUrl()}${formData.gambar}`} alt="Preview" className="h-24 w-auto rounded-lg object-cover border border-slate-200 dark:border-slate-700" />
+                  <img src={formData.gambar.startsWith('blob:') ? formData.gambar : `${getBackendBaseUrl()}${formData.gambar}`} alt="Preview" className="h-24 w-auto rounded-lg object-cover border border-slate-400 dark:border-slate-700" />
                 </div>
               )}
             </div>

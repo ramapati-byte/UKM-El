@@ -228,7 +228,7 @@ export default function EventDetailHubPage() {
               <div className="space-y-6">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
                   {/* Poster Preview */}
-                  <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 aspect-video lg:aspect-[4/3] relative">
+                  <div className="rounded-2xl overflow-hidden border border-slate-400 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 aspect-video lg:aspect-[4/3] relative">
                     {posterSrc ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -237,7 +237,7 @@ export default function EventDetailHubPage() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-slate-400">
+                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-[#475569]">
                         <i className="bi bi-image text-4xl mb-2" aria-hidden="true" />
                         <span className="text-xs font-semibold">Belum ada poster</span>
                       </div>
@@ -250,51 +250,51 @@ export default function EventDetailHubPage() {
                   {/* Informasi Detail */}
                   <div className="lg:col-span-2 space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                      <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 space-y-1">
-                        <p className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
+                      <div className="p-3.5 rounded-xl border border-slate-400 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 space-y-1">
+                        <p className="font-bold text-[#475569] uppercase tracking-wider text-[10px]">
                           Waktu Pelaksanaan
                         </p>
                         <p className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                           {formatDateLong(event.starts_at)}
                         </p>
-                        <p className="text-slate-500">
+                        <p className="text-[#475569]">
                           Pukul {formatTime(event.starts_at)}
                           {event.ends_at && ` - ${formatTime(event.ends_at)}`}
                         </p>
                       </div>
 
-                      <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 space-y-1">
-                        <p className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
+                      <div className="p-3.5 rounded-xl border border-slate-400 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 space-y-1">
+                        <p className="font-bold text-[#475569] uppercase tracking-wider text-[10px]">
                           Lokasi & Ruangan
                         </p>
                         <p className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                           {event.location}
                         </p>
-                        <p className="text-slate-500">
+                        <p className="text-[#475569]">
                           {event.room_name ? `Ruangan: ${event.room_name}` : "Ruangan Mandiri"}
                         </p>
                       </div>
 
-                      <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 space-y-1">
-                        <p className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
+                      <div className="p-3.5 rounded-xl border border-slate-400 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 space-y-1">
+                        <p className="font-bold text-[#475569] uppercase tracking-wider text-[10px]">
                           Tipe & Biaya Registrasi
                         </p>
                         <p className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                           {event.type === "free" ? "Gratis (Free)" : formatRupiah(event.price)}
                         </p>
-                        <p className="text-slate-500">
+                        <p className="text-[#475569]">
                           Visibilitas: <span className="capitalize font-semibold">{event.visibility}</span>
                         </p>
                       </div>
 
-                      <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 space-y-1">
-                        <p className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
+                      <div className="p-3.5 rounded-xl border border-slate-400 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 space-y-1">
+                        <p className="font-bold text-[#475569] uppercase tracking-wider text-[10px]">
                           Kebijakan Denda
                         </p>
                         <p className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                           {event.penalty_amount > 0 ? formatRupiah(event.penalty_amount) : "Tidak Ada Denda"}
                         </p>
-                        <p className="text-slate-500">
+                        <p className="text-[#475569]">
                           {event.penalty_amount > 0 ? "Denda jika mangkir tanpa kabar" : "Bebas denda kehadiran"}
                         </p>
                       </div>
@@ -302,7 +302,7 @@ export default function EventDetailHubPage() {
 
                     {/* Deskripsi */}
                     <div className="space-y-1.5 pt-2">
-                      <p className="font-bold text-xs uppercase tracking-wider text-slate-500">
+                      <p className="font-bold text-xs uppercase tracking-wider text-[#475569]">
                         Deskripsi Kegiatan:
                       </p>
                       <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed">
@@ -314,15 +314,15 @@ export default function EventDetailHubPage() {
 
                 {/* Sponsor */}
                 {event.sponsors && event.sponsors.length > 0 && (
-                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2">
-                    <p className="font-bold text-xs uppercase tracking-wider text-slate-500">
+                  <div className="pt-4 border-t border-slate-300 dark:border-slate-800 space-y-2">
+                    <p className="font-bold text-xs uppercase tracking-wider text-[#475569]">
                       Sponsor & Mitra Event ({event.sponsors.length}):
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {event.sponsors.map((sp) => (
                         <span
                           key={sp.id}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-400 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"
                         >
                           <i className="bi bi-award-fill text-amber-500" aria-hidden="true" />
                           <span>{sp.name}</span>
@@ -367,21 +367,21 @@ export default function EventDetailHubPage() {
                   <h4 className="text-sm font-bold text-slate-800 dark:text-slate-100 mb-1">
                     Pusat Kontrol Fitur Event
                   </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-[#475569] dark:text-slate-400">
                     Akses cepat ke konfigurasi formulir, evaluasi kuesioner, template sertifikat, dan rekap keuangan event ini.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {/* 1. Atur Form Pendaftaran */}
-                  <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-indigo-400 transition">
+                  <div className="p-4 rounded-xl border border-slate-400 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-indigo-400 transition">
                     <div className="flex items-start gap-3">
                       <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 flex items-center justify-center text-lg shrink-0">
                         <i className="bi bi-ui-checks" aria-hidden="true" />
                       </div>
                       <div>
                         <h5 className="font-bold text-sm text-slate-800 dark:text-slate-100">Formulir Khusus</h5>
-                        <p className="text-xs text-slate-500 mt-0.5">Kelola field formulir pendaftaran dinamis.</p>
+                        <p className="text-xs text-[#475569] mt-0.5">Kelola field formulir pendaftaran dinamis.</p>
                       </div>
                     </div>
                     <Link href={`/organizer/events/form/${encodedId}`}>
@@ -392,14 +392,14 @@ export default function EventDetailHubPage() {
                   </div>
 
                   {/* 2. Kuesioner Evaluasi */}
-                  <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-indigo-400 transition">
+                  <div className="p-4 rounded-xl border border-slate-400 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-indigo-400 transition">
                     <div className="flex items-start gap-3">
                       <div className="w-10 h-10 rounded-lg bg-sky-50 dark:bg-sky-950 text-sky-600 flex items-center justify-center text-lg shrink-0">
                         <i className="bi bi-question-circle" aria-hidden="true" />
                       </div>
                       <div>
                         <h5 className="font-bold text-sm text-slate-800 dark:text-slate-100">Kuesioner Feedback</h5>
-                        <p className="text-xs text-slate-500 mt-0.5">Pertanyaan evaluasi kepuasan peserta.</p>
+                        <p className="text-xs text-[#475569] mt-0.5">Pertanyaan evaluasi kepuasan peserta.</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -417,14 +417,14 @@ export default function EventDetailHubPage() {
                   </div>
 
                   {/* 3. Sertifikat Peserta */}
-                  <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-indigo-400 transition">
+                  <div className="p-4 rounded-xl border border-slate-400 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-indigo-400 transition">
                     <div className="flex items-start gap-3">
                       <div className="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center text-lg shrink-0">
                         <i className="bi bi-award" aria-hidden="true" />
                       </div>
                       <div>
                         <h5 className="font-bold text-sm text-slate-800 dark:text-slate-100">E-Sertifikat</h5>
-                        <p className="text-xs text-slate-500 mt-0.5">Template & tata letak nomor sertifikat otomatis.</p>
+                        <p className="text-xs text-[#475569] mt-0.5">Template & tata letak nomor sertifikat otomatis.</p>
                       </div>
                     </div>
                     <Link href={`/organizer/events/sertifikat/${encodedId}`}>
@@ -435,14 +435,14 @@ export default function EventDetailHubPage() {
                   </div>
 
                   {/* 4. Kelola Adson / Merchandise */}
-                  <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-indigo-400 transition">
+                  <div className="p-4 rounded-xl border border-slate-400 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-indigo-400 transition">
                     <div className="flex items-start gap-3">
                       <div className="w-10 h-10 rounded-lg bg-amber-50 dark:bg-amber-950 text-amber-600 flex items-center justify-center text-lg shrink-0">
                         <i className="bi bi-gift" aria-hidden="true" />
                       </div>
                       <div>
                         <h5 className="font-bold text-sm text-slate-800 dark:text-slate-100">Add-on / Merchandise</h5>
-                        <p className="text-xs text-slate-500 mt-0.5">Kaos, stiker, dan opsi barang tambahan.</p>
+                        <p className="text-xs text-[#475569] mt-0.5">Kaos, stiker, dan opsi barang tambahan.</p>
                       </div>
                     </div>
                     <Link href={`/organizer/events/adson/${encodedId}`}>
@@ -453,14 +453,14 @@ export default function EventDetailHubPage() {
                   </div>
 
                   {/* 5. Rekap Keuangan Event */}
-                  <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-indigo-400 transition">
+                  <div className="p-4 rounded-xl border border-slate-400 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-indigo-400 transition">
                     <div className="flex items-start gap-3">
                       <div className="w-10 h-10 rounded-lg bg-teal-50 dark:bg-teal-950 text-teal-600 flex items-center justify-center text-lg shrink-0">
                         <i className="bi bi-cash-stack" aria-hidden="true" />
                       </div>
                       <div>
                         <h5 className="font-bold text-sm text-slate-800 dark:text-slate-100">Rekap Keuangan</h5>
-                        <p className="text-xs text-slate-500 mt-0.5">Laporan pemasukan tiket & denda event.</p>
+                        <p className="text-xs text-[#475569] mt-0.5">Laporan pemasukan tiket & denda event.</p>
                       </div>
                     </div>
                     <Link href={`/organizer/pendaftar/${event.id}/keuangan`}>
@@ -471,14 +471,14 @@ export default function EventDetailHubPage() {
                   </div>
 
                   {/* 6. Scan Presensi QR */}
-                  <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-indigo-400 transition">
+                  <div className="p-4 rounded-xl border border-slate-400 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-indigo-400 transition">
                     <div className="flex items-start gap-3">
                       <div className="w-10 h-10 rounded-lg bg-purple-50 dark:bg-purple-950 text-purple-600 flex items-center justify-center text-lg shrink-0">
                         <i className="bi bi-qr-code-scan" aria-hidden="true" />
                       </div>
                       <div>
                         <h5 className="font-bold text-sm text-slate-800 dark:text-slate-100">Presensi Scan QR</h5>
-                        <p className="text-xs text-slate-500 mt-0.5">Scan tiket peserta pada hari pelaksanaan.</p>
+                        <p className="text-xs text-[#475569] mt-0.5">Scan tiket peserta pada hari pelaksanaan.</p>
                       </div>
                     </div>
                     <Link href={`/organizer/pendaftar/${event.id}/scan`}>
@@ -489,14 +489,14 @@ export default function EventDetailHubPage() {
                   </div>
 
                   {/* 7. Form & Pengesahan LPJ */}
-                  <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-amber-400 transition">
+                  <div className="p-4 rounded-xl border border-slate-400 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-3 shadow-xs hover:border-amber-400 transition">
                     <div className="flex items-start gap-3">
                       <div className="w-10 h-10 rounded-lg bg-amber-50 dark:bg-amber-950 text-amber-600 flex items-center justify-center text-lg shrink-0">
                         <i className="bi bi-file-earmark-check" aria-hidden="true" />
                       </div>
                       <div>
                         <h5 className="font-bold text-sm text-slate-800 dark:text-slate-100">LPJ & Pelaporan</h5>
-                        <p className="text-xs text-slate-500 mt-0.5">Formulir realisasi, lampiran nota, dan timeline.</p>
+                        <p className="text-xs text-[#475569] mt-0.5">Formulir realisasi, lampiran nota, dan timeline.</p>
                       </div>
                     </div>
                     <Link href={`/organizer/events/lpj/${event.id}`}>

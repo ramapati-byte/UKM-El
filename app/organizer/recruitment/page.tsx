@@ -314,12 +314,12 @@ function RecruitmentFormCard({
 
       <CardBody className="flex-1 space-y-3">
         {form.deskripsi && (
-          <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+          <p className="text-xs text-[#475569] dark:text-slate-400 line-clamp-2">
             {form.deskripsi}
           </p>
         )}
 
-        <div className="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+        <div className="space-y-1 text-xs text-[#475569] dark:text-slate-400">
           <div className="flex items-center gap-1.5">
             <i className="bi bi-calendar-range" />
             <span>{formatDate(form.periodeAwal)} – {formatDate(form.periodeAkhir)}</span>

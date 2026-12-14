@@ -274,7 +274,7 @@ export default function EditEventPage() {
               <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2">
                 Tersimpan!
               </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-sm text-[#475569] dark:text-slate-400">
                 Event berhasil diperbarui. Mengarahkan ke halaman Kelola Event...
               </p>
             </CardBody>
@@ -298,7 +298,7 @@ export default function EditEventPage() {
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               Informasi Event
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[#475569] dark:text-slate-400 mt-0.5">
               Perbarui detail, tiket, poster, dan sponsor event.
             </p>
           </div>
@@ -390,24 +390,24 @@ export default function EditEventPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <label className="cursor-pointer relative">
                     <input type="radio" name="is_public" value="public" checked={eventData.is_public === 'public'} onChange={handleEventChange} className="peer sr-only" />
-                    <div className="p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/50 peer-checked:border-indigo-500 peer-checked:bg-indigo-50/50 dark:peer-checked:bg-indigo-950/30 transition-all">
+                    <div className="p-4 rounded-xl border-2 border-slate-400 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/50 peer-checked:border-indigo-500 peer-checked:bg-indigo-50/50 dark:peer-checked:bg-indigo-950/30 transition-all">
                       <span className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100 mb-1">
                         <i className="bi bi-globe2 text-indigo-600" aria-hidden="true" />
                         Publik
                       </span>
-                      <span className="block text-xs text-slate-500 dark:text-slate-400">
+                      <span className="block text-xs text-[#475569] dark:text-slate-400">
                         Ditampilkan ke semua orang di halaman depan.
                       </span>
                     </div>
                   </label>
                   <label className="cursor-pointer relative">
                     <input type="radio" name="is_public" value="internal" checked={eventData.is_public === 'internal'} onChange={handleEventChange} className="peer sr-only" />
-                    <div className="p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/50 peer-checked:border-indigo-500 peer-checked:bg-indigo-50/50 dark:peer-checked:bg-indigo-950/30 transition-all">
+                    <div className="p-4 rounded-xl border-2 border-slate-400 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/50 peer-checked:border-indigo-500 peer-checked:bg-indigo-50/50 dark:peer-checked:bg-indigo-950/30 transition-all">
                       <span className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100 mb-1">
                         <i className="bi bi-lock text-indigo-600" aria-hidden="true" />
                         Internal
                       </span>
-                      <span className="block text-xs text-slate-500 dark:text-slate-400">
+                      <span className="block text-xs text-[#475569] dark:text-slate-400">
                         Hanya untuk orang yang memiliki akun dan login.
                       </span>
                     </div>
@@ -426,7 +426,7 @@ export default function EditEventPage() {
                 helper="Isi 0 jika tidak ada batasan kapasitas untuk event ini."
               />
 
-              <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="pt-4 border-t border-slate-300 dark:border-slate-800">
                 <label className="flex items-center cursor-pointer mb-4 w-fit">
                   <div className="relative">
                     <input type="checkbox" name="enable_penalty" checked={eventData.enable_penalty} onChange={handleEventChange} className="sr-only peer" />
@@ -509,7 +509,7 @@ export default function EditEventPage() {
                   <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                     Poster Event
                   </label>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-[#475569] dark:text-slate-400">
                     Format: JPG/PNG. Maks 2MB.
                   </p>
                 </div>
@@ -521,11 +521,11 @@ export default function EditEventPage() {
                         <img src={posterPreview} alt="Preview" className="h-40 w-auto rounded-lg object-contain shadow-md" />
                       ) : (
                         <>
-                          <i className="bi bi-image text-3xl mb-3 text-slate-400" aria-hidden="true" />
-                          <p className="mb-2 text-sm text-slate-500 dark:text-slate-400 font-medium">
+                          <i className="bi bi-image text-3xl mb-3 text-[#475569]" aria-hidden="true" />
+                          <p className="mb-2 text-sm text-[#475569] dark:text-slate-400 font-medium">
                             <span className="text-indigo-600 dark:text-indigo-400">Klik untuk upload</span> atau drag and drop
                           </p>
-                          <p className="text-xs text-slate-400 font-medium">PNG, JPG or GIF</p>
+                          <p className="text-xs text-[#475569] font-medium">PNG, JPG or GIF</p>
                         </>
                       )}
                     </div>
@@ -575,7 +575,7 @@ export default function EditEventPage() {
                 sponsors.map((sp, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col md:flex-row gap-4 md:items-end bg-slate-50/60 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200 dark:border-slate-800"
+                    className="flex flex-col md:flex-row gap-4 md:items-end bg-slate-50/60 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-400 dark:border-slate-800"
                   >
                     <div className="flex-1 w-full">
                       <Input
@@ -593,9 +593,9 @@ export default function EditEventPage() {
                       <div className="flex items-center gap-3">
                         {sp.logoPreview ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={sp.logoPreview} alt="Logo preview" className="h-11 w-11 object-contain rounded-lg border border-slate-200 dark:border-slate-700 p-1 bg-white dark:bg-slate-900 shrink-0" />
+                          <img src={sp.logoPreview} alt="Logo preview" className="h-11 w-11 object-contain rounded-lg border border-slate-400 dark:border-slate-700 p-1 bg-white dark:bg-slate-900 shrink-0" />
                         ) : (
-                          <div className="h-11 w-11 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-400 shrink-0">
+                          <div className="h-11 w-11 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-[#475569] shrink-0">
                             <i className="bi bi-image" aria-hidden="true" />
                           </div>
                         )}
@@ -604,7 +604,7 @@ export default function EditEventPage() {
                           required={!sp.logo_lama && !sp.logoPreview}
                           accept="image/*"
                           onChange={(e) => handleSponsorLogoChange(idx, e)}
-                          className="w-full text-xs text-slate-500 dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 dark:file:bg-indigo-950/60 file:text-indigo-700 dark:file:text-indigo-300 file:font-semibold border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 cursor-pointer"
+                          className="w-full text-xs text-[#475569] dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 dark:file:bg-indigo-950/60 file:text-indigo-700 dark:file:text-indigo-300 file:font-semibold border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 cursor-pointer"
                         />
                       </div>
                     </div>

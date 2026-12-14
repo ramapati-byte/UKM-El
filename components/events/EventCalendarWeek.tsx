@@ -79,12 +79,12 @@ export default function EventCalendarWeek({
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
+    <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
       <div className="overflow-x-auto">
         <div className="min-w-[760px]">
           {/* Header Hari dalam Minggu */}
-          <div className="grid grid-cols-[60px_repeat(7,1fr)] border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 sticky top-0 z-10">
-            <div className="p-3 text-center text-[10px] font-bold text-slate-400 uppercase">
+          <div className="grid grid-cols-[60px_repeat(7,1fr)] border-b border-slate-400 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 sticky top-0 z-10">
+            <div className="p-3 text-center text-[10px] font-bold text-[#475569] uppercase">
               Waktu
             </div>
             {weekDays.map((day, idx) => {
@@ -92,11 +92,11 @@ export default function EventCalendarWeek({
               return (
                 <div
                   key={idx}
-                  className={`p-3 text-center border-l border-slate-200 dark:border-slate-800 ${
+                  className={`p-3 text-center border-l border-slate-400 dark:border-slate-800 ${
                     today ? "bg-indigo-50/50 dark:bg-indigo-950/30" : ""
                   }`}
                 >
-                  <p className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] font-bold uppercase text-[#475569] dark:text-slate-400">
                     {DAY_NAMES_SHORT[day.getDay() === 0 ? 6 : day.getDay() - 1]}
                   </p>
                   <span
@@ -116,12 +116,12 @@ export default function EventCalendarWeek({
           {/* Grid Jam & Event Columns */}
           <div className="grid grid-cols-[60px_repeat(7,1fr)] relative">
             {/* Kolom Sumbu Waktu (Kiri) */}
-            <div className="divide-y divide-slate-100 dark:divide-slate-800/60 text-right pr-2">
+            <div className="divide-y divide-slate-300 dark:divide-slate-800/60 text-right pr-2">
               {CALENDAR_HOURS.map((hour) => (
                 <div
                   key={hour}
                   style={{ height: `${HOUR_HEIGHT}px` }}
-                  className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 pt-1 select-none"
+                  className="text-[10px] font-semibold text-[#475569] dark:text-slate-400 pt-1 select-none"
                 >
                   {String(hour).padStart(2, "0")}:00
                 </div>
@@ -137,14 +137,14 @@ export default function EventCalendarWeek({
               return (
                 <div
                   key={dayIdx}
-                  className="relative border-l border-slate-100 dark:divide-slate-800/60 border-slate-200 dark:border-slate-800"
+                  className="relative border-l border-slate-300 dark:divide-slate-800/60 border-slate-400 dark:border-slate-800"
                 >
                   {/* Garis Horizontal Tiap Jam */}
                   {CALENDAR_HOURS.map((hour) => (
                     <div
                       key={hour}
                       style={{ height: `${HOUR_HEIGHT}px` }}
-                      className="border-b border-slate-100 dark:border-slate-800/50"
+                      className="border-b border-slate-300 dark:border-slate-800/50"
                     />
                   ))}
 

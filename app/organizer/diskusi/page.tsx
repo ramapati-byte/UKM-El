@@ -262,7 +262,7 @@ export default function OrganizerDiskusiPage() {
 
           <CardBody className="p-0 flex-1 overflow-y-auto min-h-0">
             {events.length > 0 ? (
-              <div className="divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="divide-y divide-slate-300 dark:divide-slate-800">
                 {events.map((e: Event) => (
                   <button
                     key={e.id}
@@ -273,7 +273,7 @@ export default function OrganizerDiskusiPage() {
                         : ""
                     }`}
                   >
-                    <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 shrink-0 overflow-hidden flex items-center justify-center text-slate-400">
+                    <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 shrink-0 overflow-hidden flex items-center justify-center text-[#475569]">
                       {e.poster ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -295,7 +295,7 @@ export default function OrganizerDiskusiPage() {
                       >
                         {e.judul}
                       </h3>
-                      <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1">
+                      <p className="text-[10px] text-[#475569] dark:text-slate-400 mt-1">
                         {new Date(e.tanggal_waktu).toLocaleDateString("id-ID")}
                       </p>
                     </div>
@@ -343,7 +343,7 @@ export default function OrganizerDiskusiPage() {
                     onClick={() => setSelectedEventId(null)}
                     aria-label="Kembali ke daftar event"
                   />
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 shrink-0 overflow-hidden flex items-center justify-center text-slate-400">
+                  <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 shrink-0 overflow-hidden flex items-center justify-center text-[#475569]">
                     {selectedEvent?.poster ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -359,7 +359,7 @@ export default function OrganizerDiskusiPage() {
                     <h2 className="font-bold text-sm text-slate-800 dark:text-slate-100 leading-snug truncate">
                       {selectedEvent?.judul}
                     </h2>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[10px] text-[#475569] dark:text-slate-400">
                       Interaksi Publik & Mahasiswa Terdaftar
                     </p>
                   </div>
@@ -382,7 +382,7 @@ export default function OrganizerDiskusiPage() {
                     const isMhs = c.user_type === "mahasiswa";
                     return (
                       <div key={c.id} className={`flex flex-col ${isMe ? "items-end" : "items-start"}`}>
-                        <span className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold mb-1 mx-1 flex items-center gap-1.5">
+                        <span className="text-[10px] text-[#475569] dark:text-slate-400 font-semibold mb-1 mx-1 flex items-center gap-1.5">
                           {isMe ? "Anda (Penyelenggara)" : c.nama_pengirim}
                           {!isMhs && !isMe && (
                             <Badge variant="primary" size="sm">
@@ -394,12 +394,12 @@ export default function OrganizerDiskusiPage() {
                           className={`px-4 py-2.5 rounded-2xl max-w-[85%] md:max-w-[70%] text-xs shadow-xs leading-relaxed ${
                             isMe
                               ? "bg-indigo-600 text-white rounded-br-none"
-                              : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-bl-none"
+                              : "bg-white dark:bg-slate-800 border border-slate-400 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-bl-none"
                           }`}
                         >
                           {c.message}
                         </div>
-                        <span className="text-[9px] text-slate-400 dark:text-slate-500 mt-1 mx-1">
+                        <span className="text-[9px] text-[#475569] dark:text-slate-400 mt-1 mx-1">
                           {new Date(c.created_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}
                         </span>
                       </div>
@@ -410,7 +410,7 @@ export default function OrganizerDiskusiPage() {
               </div>
 
               {/* Chat Input */}
-              <form onSubmit={sendChat} className="p-4 bg-slate-50/70 dark:bg-slate-900/60 border-t border-slate-100 dark:border-slate-800">
+              <form onSubmit={sendChat} className="p-4 bg-slate-50/70 dark:bg-slate-900/60 border-t border-slate-300 dark:border-slate-800">
                 <div className="flex items-end gap-2">
                   <Input
                     value={chatMessage}
@@ -463,7 +463,7 @@ export default function OrganizerDiskusiPage() {
                   {materials.map((m: Material) => (
                     <div
                       key={m.id}
-                      className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors flex items-start gap-2.5"
+                      className="p-3 bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors flex items-start gap-2.5"
                     >
                       <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center shrink-0 border border-indigo-100 dark:border-indigo-900/50 text-indigo-600 dark:text-indigo-400">
                         <i className="bi bi-file-earmark-arrow-down" aria-hidden="true" />
@@ -477,7 +477,7 @@ export default function OrganizerDiskusiPage() {
                           {m.judul_materi}
                         </h4>
                         {m.deskripsi ? (
-                          <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">
+                          <p className="text-[10px] text-[#475569] dark:text-slate-400 mt-0.5 line-clamp-2">
                             {m.deskripsi}
                           </p>
                         ) : null}
@@ -563,7 +563,7 @@ export default function OrganizerDiskusiPage() {
               type="file"
               required
               onChange={(e) => setUploadFile(e.target.files ? e.target.files[0] : null)}
-              className="block w-full text-xs text-slate-500 dark:text-slate-400 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 cursor-pointer file:mr-3 file:py-2 file:px-3 file:border-0 file:bg-indigo-50 dark:file:bg-indigo-950/60 file:text-indigo-700 dark:file:text-indigo-300 file:font-semibold"
+              className="block w-full text-xs text-[#475569] dark:text-slate-400 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 cursor-pointer file:mr-3 file:py-2 file:px-3 file:border-0 file:bg-indigo-50 dark:file:bg-indigo-950/60 file:text-indigo-700 dark:file:text-indigo-300 file:font-semibold"
             />
           </div>
         </form>

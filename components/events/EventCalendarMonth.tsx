@@ -48,7 +48,7 @@ const COLOR_MAP: Record<CalendarEvent["color_token"], { bg: string; text: string
   secondary: {
     bg: "bg-slate-100 dark:bg-slate-800",
     text: "text-slate-700 dark:text-slate-300",
-    border: "border-slate-200 dark:border-slate-700",
+    border: "border-slate-400 dark:border-slate-700",
   },
 };
 
@@ -65,13 +65,13 @@ export default function EventCalendarMonth({
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
+    <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
       {/* Header Nama Hari (Sen - Min) */}
-      <div className="grid grid-cols-7 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
+      <div className="grid grid-cols-7 border-b border-slate-400 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
         {DAY_NAMES_SHORT.map((name, idx) => (
           <div
             key={idx}
-            className="py-2.5 text-center text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+            className="py-2.5 text-center text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-slate-400"
           >
             {name}
           </div>
@@ -79,7 +79,7 @@ export default function EventCalendarMonth({
       </div>
 
       {/* Grid 6 Minggu x 7 Hari */}
-      <div className="grid grid-cols-7 divide-x divide-y divide-slate-100 dark:divide-slate-800/80">
+      <div className="grid grid-cols-7 divide-x divide-y divide-slate-300 dark:divide-slate-800/80">
         {monthDays.flat().map((day, idx) => {
           const inMonth = isSameMonth(day, currentDate);
           const today = isToday(day);
@@ -106,7 +106,7 @@ export default function EventCalendarMonth({
                       ? "bg-indigo-600 text-white shadow-xs"
                       : inMonth
                       ? "text-slate-700 dark:text-slate-200"
-                      : "text-slate-400 dark:text-slate-500"
+                      : "text-[#475569] dark:text-slate-400"
                   }`}
                 >
                   {day.getDate()}

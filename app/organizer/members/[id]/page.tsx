@@ -121,7 +121,7 @@ export default function MemberDetailPage() {
                 {member.namaLengkap.charAt(0).toUpperCase()}
               </div>
               <p className="text-lg font-bold text-slate-900 dark:text-slate-100">{member.namaLengkap}</p>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mb-3">{member.email}</p>
+              <p className="text-sm text-[#475569] dark:text-slate-400 mb-3">{member.email}</p>
               <MemberStatusBadge status={member.status} />
             </CardBody>
           </Card>
@@ -181,7 +181,7 @@ export default function MemberDetailPage() {
                   },
                 ].map((row) => (
                   <div key={row.label} className="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-3">
-                    <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-0.5">
+                    <dt className="text-xs font-semibold text-[#475569] dark:text-slate-400 mb-0.5">
                       {row.label}
                     </dt>
                     <dd className="font-medium text-slate-800 dark:text-slate-100">{row.value}</dd>

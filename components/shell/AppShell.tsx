@@ -160,7 +160,7 @@ export default function AppShell({
           <div className="w-12 h-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/[0.08] shadow-md flex items-center justify-center">
             <AntigravitySpark size={22} animated />
           </div>
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-semibold text-[#475569] dark:text-slate-400">
             Memverifikasi sesi BEM El Rahma...
           </p>
         </div>
@@ -172,7 +172,7 @@ export default function AppShell({
 
   return (
     <OrgProvider>
-      <div className="min-h-screen bg-[#F1F5F9] dark:bg-slate-950 text-[#0F172A] dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+      <div className="min-h-screen bg-[#E2E8F0] dark:bg-slate-950 text-[#0F172A] dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
         <div className="flex-1 flex flex-row relative overflow-x-hidden">
           <Sidebar
             sections={sections}
@@ -204,11 +204,11 @@ export default function AppShell({
                 <div>
                   {breadcrumbs && breadcrumbs.length > 0 && (
                     <nav aria-label="Breadcrumb" className="mb-1">
-                      <ol className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 p-0 m-0 list-none">
+                      <ol className="flex items-center gap-2 text-xs text-[#475569] dark:text-slate-400 p-0 m-0 list-none">
                         <li>
                           <Link
                             href="/"
-                            className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                            className="hover:text-[#4F46E5] dark:hover:text-blue-400 transition-colors"
                           >
                             <i className="bi bi-house-door" aria-hidden="true" />
                           </Link>
@@ -219,7 +219,7 @@ export default function AppShell({
                             {b.href ? (
                               <Link
                                 href={b.href}
-                                className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
+                                className="hover:text-[#4F46E5] dark:hover:text-blue-400 transition-colors font-medium"
                               >
                                 {b.label}
                               </Link>
@@ -250,7 +250,7 @@ export default function AppShell({
         </div>
 
         {/* Mobile Bottom Navigation */}
-        <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-slate-950/95 backdrop-blur-lg border-t border-[#CBD5E1] dark:border-white/[0.08] z-40 flex justify-around items-center h-16 px-1 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
+        <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-[#F8FAFC]/95 dark:bg-slate-950/95 backdrop-blur-lg border-t border-[#94A3B8] dark:border-white/[0.08] z-40 flex justify-around items-center h-16 px-1 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
           {mobileBottomItems.map((item, index) => {
             const isActive =
               pathname === item.href ||
@@ -266,7 +266,7 @@ export default function AppShell({
                 className={`flex flex-1 flex-col items-center justify-center h-full space-y-1 relative transition-all duration-150 active:scale-95 ${
                   isActive
                     ? "text-[#4F46E5] dark:text-indigo-400 font-bold"
-                    : "text-[#64748B] dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-slate-200"
+                    : "text-[#475569] dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-slate-200"
                 }`}
               >
                 {isActive && (
@@ -286,7 +286,7 @@ export default function AppShell({
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="flex flex-1 flex-col items-center justify-center h-full space-y-1 text-[#64748B] dark:text-slate-400 hover:text-[#4F46E5] dark:hover:text-indigo-400 active:scale-95 transition-colors"
+              className="flex flex-1 flex-col items-center justify-center h-full space-y-1 text-[#475569] dark:text-slate-400 hover:text-[#4F46E5] dark:hover:text-indigo-400 active:scale-95 transition-colors"
             >
               <i className="bi bi-grid text-lg leading-none" />
               <span className="text-[10px] font-semibold tracking-tight text-center leading-none">

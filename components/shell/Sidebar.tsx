@@ -131,7 +131,7 @@ export default function Sidebar({
             type="button"
             onClick={onToggleCollapse}
             aria-label={collapsed ? "Buka sidebar" : "Tutup sidebar"}
-            className="hidden lg:flex absolute -right-3.5 top-6 w-7 h-7 bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-700 rounded-full shadow-sm items-center justify-center text-[#172554] dark:text-slate-300 hover:bg-[#4F46E5] hover:text-white hover:border-[#4F46E5] transition-all z-30 active:scale-95"
+            className="hidden lg:flex absolute -right-3.5 top-6 w-7 h-7 bg-white dark:bg-slate-900 border border-[#94A3B8] dark:border-slate-700 rounded-full shadow-sm items-center justify-center text-[#172554] dark:text-slate-300 hover:bg-[#4F46E5] hover:text-white hover:border-[#4F46E5] transition-all z-30 active:scale-95"
           >
             <i
               className={`bi ${collapsed ? "bi-chevron-right" : "bi-chevron-left"} text-[10px]`}
@@ -150,7 +150,7 @@ export default function Sidebar({
               }`}
             >
               {(!collapsed || mobileOpen) && (
-                <p className="px-3 text-[10px] font-bold tracking-[0.14em] text-indigo-200/70 uppercase mb-2 flex items-center justify-between">
+                <p className="px-3 text-[10px] font-bold tracking-[0.14em] text-indigo-200 uppercase mb-2 flex items-center justify-between">
                   <span>{sec.section}</span>
                 </p>
               )}
@@ -225,7 +225,7 @@ export default function Sidebar({
                 <p className="text-xs font-bold text-white truncate leading-tight">
                   {user.name}
                 </p>
-                <p className="text-[11px] text-indigo-200/75 truncate mt-0.5">
+                <p className="text-[11px] text-indigo-200/90 truncate mt-0.5">
                   {user.email}
                 </p>
               </div>
