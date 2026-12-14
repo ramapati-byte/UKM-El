@@ -414,10 +414,7 @@ export default function PreviewEV0Page() {
           </CardBody>
 
           <CardFooter>
-            <span>Antigravity UI Kit — Next.js 16 + React 19 + Tailwind 4</span>
-            <span className="font-semibold text-blue-600 dark:text-blue-400">
-              Built with Gemini
-            </span>
+            <span>Antigravity UI Kit �?" Next.js 16 + React 19 + Tailwind 4</span>
           </CardFooter>
         </Card>
 

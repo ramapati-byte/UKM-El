@@ -1,6 +1,4 @@
-// components/shell/Footer.tsx — Antigravity × Gemini Footer for BEM El Rahma
-
-import AntigravitySpark from "../ui/AntigravitySpark";
+﻿// components/shell/Footer.tsx
 
 export default function Footer() {
   return (
@@ -16,10 +14,6 @@ export default function Footer() {
 
       <div className="flex items-center gap-3 text-[11px] text-[#475569] dark:text-slate-500">
         <span>&copy; {new Date().getFullYear()} BEM STIKOM El Rahma</span>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F1F5F9] dark:bg-slate-900 border border-[#94A3B8] dark:border-white/[0.08] font-semibold text-[#0F172A] dark:text-slate-300">
-          <AntigravitySpark size={11} />
-          <span>Built with Gemini &bull; Antigravity</span>
-        </span>
       </div>
     </footer>
   );
