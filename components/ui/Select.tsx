@@ -69,10 +69,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             disabled={disabled}
             required={required}
             onChange={handleChange}
-            className={`block w-full appearance-none px-4 py-2.5 pr-10 text-sm rounded-xl border bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-all focus:outline-none focus:ring-2 disabled:bg-slate-50 dark:disabled:bg-slate-800 disabled:text-slate-400 disabled:cursor-not-allowed shadow-2xs ${
+            className={`block w-full appearance-none px-4 py-2.5 pr-10 text-sm rounded-xl border bg-white dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 transition-all focus:outline-none focus:ring-2 disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 disabled:cursor-not-allowed shadow-2xs ${
               error
-                ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/20"
-                : "border-slate-200 dark:border-slate-700/80 focus:border-blue-500 focus:ring-blue-500/20"
+                ? "border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20"
+                : "border-[#CBD5E1] dark:border-slate-700 focus:border-[#4F46E5] focus:ring-[#4F46E5]/20"
             } ${className}`}
             {...props}
           >

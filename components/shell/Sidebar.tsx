@@ -68,14 +68,14 @@ export default function Sidebar({
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-xs lg:hidden transition-opacity duration-300"
+          className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs lg:hidden transition-opacity duration-300"
           onClick={onCloseMobile}
           aria-hidden="true"
         />
       )}
 
       <aside
-        className={`fixed top-0 inset-y-0 left-0 z-40 flex flex-col h-screen shrink-0 bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl border-r border-slate-200/80 dark:border-white/[0.08] transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 inset-y-0 left-0 z-40 flex flex-col h-screen shrink-0 bg-[#172554] text-slate-100 border-r border-[#1E3A8A]/80 shadow-xl transition-all duration-300 ease-in-out ${
           collapsed ? "lg:w-20 w-20" : "lg:w-68 w-68"
         } ${
           mobileOpen
@@ -84,30 +84,30 @@ export default function Sidebar({
         }`}
       >
         {/* Brand Header */}
-        <div className="h-18 px-5 flex items-center justify-between border-b border-slate-100 dark:border-white/[0.06] shrink-0 relative">
+        <div className="h-18 px-5 flex items-center justify-between border-b border-white/10 shrink-0 relative bg-[#131F48]">
           <Link
             href="/"
             className="flex items-center gap-3 overflow-hidden text-decoration-none group"
           >
-            <div className="relative w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-500/15 via-indigo-500/20 to-violet-500/20 border border-blue-200/70 dark:border-blue-800/50 flex items-center justify-center p-1.5 shrink-0 transition-transform duration-200 group-hover:scale-105 shadow-2xs">
+            <div className="relative w-10 h-10 rounded-xl bg-white border border-indigo-200/30 flex items-center justify-center p-1.5 shrink-0 transition-transform duration-200 group-hover:scale-105 shadow-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={brandLogo}
                 alt="Logo BEM El Rahma"
                 className="w-full h-full object-contain"
               />
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-white dark:bg-slate-900 flex items-center justify-center shadow-2xs border border-slate-200/80 dark:border-slate-700">
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#4F46E5] flex items-center justify-center shadow-xs border border-[#172554]">
                 <AntigravitySpark size={9} />
               </span>
             </div>
             {(!collapsed || mobileOpen) && (
               <div className="flex flex-col min-w-0">
-                <span className="font-extrabold text-base tracking-tight text-slate-900 dark:text-slate-100 truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                <span className="font-extrabold text-base tracking-tight text-white truncate group-hover:text-indigo-200 transition-colors">
                   {brandTitle}
                 </span>
                 <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 leading-tight">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-indigo-200/90 leading-tight">
                     {getRoleLabel(userRole || user?.role)}
                   </span>
                 </div>
@@ -118,7 +118,7 @@ export default function Sidebar({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="lg:hidden p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="lg:hidden p-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
             aria-label="Tutup sidebar"
           >
             <i className="bi bi-x-lg text-base" aria-hidden="true" />
@@ -131,7 +131,7 @@ export default function Sidebar({
             type="button"
             onClick={onToggleCollapse}
             aria-label={collapsed ? "Buka sidebar" : "Tutup sidebar"}
-            className="hidden lg:flex absolute -right-3.5 top-6 w-7 h-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full shadow-xs items-center justify-center text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-300 dark:hover:border-blue-600 transition-all z-30 active:scale-95"
+            className="hidden lg:flex absolute -right-3.5 top-6 w-7 h-7 bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-700 rounded-full shadow-sm items-center justify-center text-[#172554] dark:text-slate-300 hover:bg-[#4F46E5] hover:text-white hover:border-[#4F46E5] transition-all z-30 active:scale-95"
           >
             <i
               className={`bi ${collapsed ? "bi-chevron-right" : "bi-chevron-left"} text-[10px]`}
@@ -141,13 +141,17 @@ export default function Sidebar({
         )}
 
         {/* Navigation Sections */}
-        <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-6 custom-scrollbar overflow-x-hidden">
+        <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5 custom-scrollbar overflow-x-hidden">
           {sections.map((sec, sIdx) => (
-            <div key={sIdx} className="space-y-1">
+            <div
+              key={sIdx}
+              className={`space-y-1.5 ${
+                sIdx > 0 ? "pt-4 border-t border-white/10" : ""
+              }`}
+            >
               {(!collapsed || mobileOpen) && (
-                <p className="px-3.5 text-[10px] font-bold tracking-[0.16em] text-slate-400 dark:text-slate-500 uppercase mb-2 flex items-center justify-between">
+                <p className="px-3 text-[10px] font-bold tracking-[0.14em] text-indigo-200/70 uppercase mb-2 flex items-center justify-between">
                   <span>{sec.section}</span>
-                  <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
                 </p>
               )}
               <ul className="space-y-1 list-none p-0 m-0">
@@ -161,42 +165,42 @@ export default function Sidebar({
                         onClick={() => onCloseMobile()}
                         aria-current={isActive ? "page" : undefined}
                         title={collapsed && !mobileOpen ? item.label : undefined}
-                        className={`group relative flex items-center gap-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
+                        className={`group relative flex items-center gap-3 py-2.5 rounded-xl text-sm transition-all duration-150 ${
                           collapsed && !mobileOpen
                             ? "px-0 justify-center"
-                            : "px-3.5 justify-start"
+                            : "px-3 justify-start"
                         } ${
                           isActive
-                            ? "bg-gradient-to-r from-blue-50 via-indigo-50/90 to-violet-50/70 dark:from-blue-950/60 dark:via-indigo-950/60 dark:to-violet-950/40 text-blue-700 dark:text-blue-300 font-bold shadow-2xs border border-blue-200/60 dark:border-blue-800/40"
-                            : "text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100"
+                            ? "bg-[#4F46E5] text-white font-semibold shadow-sm shadow-indigo-950/50"
+                            : "text-slate-300 font-medium hover:bg-white/[0.08] hover:text-white"
                         }`}
                       >
                         {isActive && (!collapsed || mobileOpen) && (
                           <span
-                            className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-gradient-to-b from-blue-600 via-indigo-600 to-cyan-500 rounded-r-full"
+                            className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-white rounded-r-full"
                             aria-hidden="true"
                           />
                         )}
 
                         <div
-                          className={`shrink-0 flex items-center justify-center transition-transform duration-150 group-hover:scale-110 ${
+                          className={`w-5 h-5 shrink-0 flex items-center justify-center transition-colors duration-150 ${
                             isActive
-                              ? "text-blue-600 dark:text-blue-400"
-                              : "text-slate-400 dark:text-slate-500 group-hover:text-blue-600 dark:group-hover:text-blue-400"
+                              ? "text-white"
+                              : "text-indigo-200/75 group-hover:text-white"
                           }`}
                         >
-                          <i className={`bi ${item.icon} text-base`} aria-hidden="true" />
+                          <i className={`bi ${item.icon} text-base leading-none`} aria-hidden="true" />
                         </div>
 
                         {(!collapsed || mobileOpen) && (
-                          <span className="truncate text-sm whitespace-nowrap">
+                          <span className="truncate text-[13.5px] leading-snug whitespace-nowrap">
                             {item.label}
                           </span>
                         )}
 
                         {isActive && (!collapsed || mobileOpen) && (
                           <i
-                            className="bi bi-chevron-right ml-auto text-[11px] text-blue-500 dark:text-blue-400 transition-transform group-hover:translate-x-0.5"
+                            className="bi bi-chevron-right ml-auto text-[11px] text-indigo-200 transition-transform group-hover:translate-x-0.5"
                             aria-hidden="true"
                           />
                         )}
@@ -211,17 +215,17 @@ export default function Sidebar({
 
         {/* User Summary Footer */}
         {(!collapsed || mobileOpen) && user && (
-          <div className="p-3 border-t border-slate-100 dark:border-white/[0.06] shrink-0">
-            <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-gradient-to-r from-blue-50/70 via-indigo-50/60 to-violet-50/60 dark:from-slate-900 dark:to-slate-800/60 border border-blue-100/80 dark:border-white/[0.08] shadow-2xs">
-              <div className="relative w-8.5 h-8.5 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
+          <div className="p-3 border-t border-white/10 shrink-0 bg-[#131F48]">
+            <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.06] border border-white/10">
+              <div className="relative w-9 h-9 rounded-full bg-[#4F46E5] text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs ring-2 ring-indigo-400/30">
                 {user.name ? user.name.charAt(0).toUpperCase() : "U"}
-                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full" />
+                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#131F48] rounded-full" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate leading-none">
+                <p className="text-xs font-bold text-white truncate leading-tight">
                   {user.name}
                 </p>
-                <p className="text-[10px] text-slate-400 dark:text-slate-500 truncate mt-1">
+                <p className="text-[11px] text-indigo-200/75 truncate mt-0.5">
                   {user.email}
                 </p>
               </div>

@@ -27,24 +27,24 @@ export interface ButtonProps
 
 const VARIANT_MAP: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-r from-blue-600 via-indigo-600 to-indigo-700 hover:from-blue-700 hover:via-indigo-700 hover:to-indigo-800 text-white shadow-sm shadow-blue-600/20 focus:ring-blue-500/30",
+    "bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] text-white shadow-sm shadow-indigo-600/20 focus:ring-[#4F46E5]/30",
   gemini:
-    "bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-700 hover:via-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-600/25 focus:ring-indigo-500/30 font-bold",
+    "bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] text-white shadow-sm shadow-indigo-600/20 focus:ring-[#4F46E5]/30 font-bold",
   sunrise:
-    "bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:via-orange-600 hover:to-rose-600 text-white shadow-md shadow-orange-500/25 focus:ring-orange-500/30 font-bold",
+    "bg-[#D97706] hover:bg-[#B45309] active:bg-[#92400E] text-white shadow-sm shadow-amber-600/20 focus:ring-[#D97706]/30 font-bold",
   secondary:
-    "bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white shadow-xs focus:ring-slate-500/30",
+    "bg-[#0F172A] hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white shadow-xs focus:ring-slate-500/30",
   success:
-    "bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs shadow-emerald-600/20 focus:ring-emerald-500/30",
+    "bg-[#059669] hover:bg-[#047857] text-white shadow-xs shadow-emerald-600/20 focus:ring-[#059669]/30",
   danger:
-    "bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white shadow-xs shadow-rose-600/20 focus:ring-rose-500/30",
+    "bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-xs shadow-red-600/20 focus:ring-[#DC2626]/30",
   warning:
-    "bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-bold shadow-xs shadow-amber-500/20 focus:ring-amber-500/30",
-  info: "bg-gradient-to-r from-sky-500 to-cyan-600 hover:from-sky-600 hover:to-cyan-700 text-white shadow-xs shadow-sky-500/20 focus:ring-sky-500/30",
+    "bg-[#D97706] hover:bg-[#B45309] text-white font-bold shadow-xs shadow-amber-500/20 focus:ring-[#D97706]/30",
+  info: "bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-xs shadow-blue-600/20 focus:ring-[#2563EB]/30",
   outline:
-    "border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/60 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 focus:ring-blue-500/20 shadow-2xs hover:border-slate-300 dark:hover:border-slate-600",
+    "border border-[#CBD5E1] dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 text-[#0F172A] dark:text-slate-200 focus:ring-[#4F46E5]/20 shadow-2xs hover:border-slate-400 dark:hover:border-slate-600",
   ghost:
-    "hover:bg-slate-100/80 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-300 focus:ring-slate-400/20",
+    "hover:bg-[#F1F5F9] dark:hover:bg-slate-800/70 text-[#0F172A] dark:text-slate-300 focus:ring-slate-400/20",
 };
 
 const SIZE_MAP: Record<ButtonSize, string> = {

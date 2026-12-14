@@ -53,12 +53,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             disabled={disabled}
             required={required}
-            className={`block w-full px-4 py-2.5 text-sm rounded-xl border bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-all focus:outline-none focus:ring-2 disabled:bg-slate-50 dark:disabled:bg-slate-800 disabled:text-slate-400 disabled:cursor-not-allowed shadow-2xs ${
+            className={`block w-full px-4 py-2.5 text-sm rounded-xl border bg-white dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 placeholder-[#64748B]/70 dark:placeholder-slate-500 transition-all focus:outline-none focus:ring-2 disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 disabled:cursor-not-allowed shadow-2xs ${
               icon ? "pl-10" : ""
             } ${
               error
-                ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/20"
-                : "border-slate-200 dark:border-slate-700/80 focus:border-blue-500 focus:ring-blue-500/20"
+                ? "border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20"
+                : "border-[#CBD5E1] dark:border-slate-700 focus:border-[#4F46E5] focus:ring-[#4F46E5]/20"
             } ${className}`}
             {...props}
           />

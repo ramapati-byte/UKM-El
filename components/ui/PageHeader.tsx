@@ -60,11 +60,11 @@ export default function PageHeader({
         )}
 
         <div className="flex items-center gap-3 flex-wrap">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] dark:text-slate-100 min-w-0 break-words">
             {title}
           </h1>
           {badge && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-blue-50 via-indigo-50 to-violet-50 text-indigo-700 dark:from-blue-950/60 dark:to-violet-950/60 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-[#4F46E5] dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 shadow-2xs">
               <AntigravitySpark size={12} />
               {badge}
             </span>
@@ -72,7 +72,7 @@ export default function PageHeader({
         </div>
 
         {subtitle && (
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+          <p className="text-sm text-[#64748B] dark:text-slate-400 mt-1 leading-relaxed">
             {subtitle}
           </p>
         )}

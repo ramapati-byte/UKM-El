@@ -11,13 +11,13 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const ACCENT_STRIP_MAP: Record<CardOutlineColor, string> = {
-  primary: "before:bg-gradient-to-r before:from-blue-600 before:to-indigo-600",
-  gemini: "before:bg-gradient-to-r before:from-blue-600 before:via-indigo-600 before:to-cyan-500",
-  sunrise: "before:bg-gradient-to-r before:from-amber-400 before:via-orange-500 before:to-indigo-600",
-  success: "before:bg-emerald-500",
-  warning: "before:bg-amber-500",
-  danger: "before:bg-rose-500",
-  info: "before:bg-sky-500",
+  primary: "before:bg-[#2563EB]",
+  gemini: "before:bg-[#4F46E5]",
+  sunrise: "before:bg-[#D97706]",
+  success: "before:bg-[#059669]",
+  warning: "before:bg-[#D97706]",
+  danger: "before:bg-[#DC2626]",
+  info: "before:bg-[#2563EB]",
 };
 
 export function Card({
@@ -34,7 +34,7 @@ export function Card({
 
   return (
     <div
-      className={`bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/80 dark:border-white/[0.08] rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden transition-all duration-200 ${
+      className={`bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-800 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden transition-all duration-200 ${
         hoverable ? "card-hover-antigravity cursor-pointer" : ""
       } ${accentClass} ${className}`}
       {...props}
@@ -51,7 +51,7 @@ export function CardHeader({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`px-6 py-4 border-b border-slate-100 dark:border-white/[0.06] flex items-center justify-between gap-4 ${className}`}
+      className={`px-6 py-4 bg-slate-50/70 dark:bg-slate-900/60 border-b border-[#CBD5E1]/80 dark:border-slate-800 flex items-center justify-between gap-4 ${className}`}
       {...props}
     >
       {children}
@@ -62,13 +62,13 @@ export function CardHeader({
 export function CardTitle({
   children,
   icon,
-  iconBg = "bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-100/80 dark:border-blue-800/40",
+  iconBg = "bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400 border border-indigo-200/80 dark:border-indigo-800/40",
   className = "",
   ...props
 }: React.HTMLAttributes<HTMLHeadingElement> & { icon?: string; iconBg?: string }) {
   return (
     <h3
-      className={`text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2.5 m-0 leading-tight tracking-tight ${className}`}
+      className={`text-base font-bold text-[#0F172A] dark:text-slate-100 flex items-center gap-2.5 m-0 leading-tight tracking-tight ${className}`}
       {...props}
     >
       {icon && (
@@ -112,7 +112,7 @@ export function CardFooter({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`px-6 py-3.5 bg-slate-50/75 dark:bg-slate-950/50 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 ${className}`}
+      className={`px-6 py-3.5 bg-[#F1F5F9]/80 dark:bg-slate-950/50 border-t border-[#CBD5E1]/80 dark:border-white/[0.06] flex items-center justify-between text-xs text-[#64748B] dark:text-slate-400 ${className}`}
       {...props}
     >
       {children}

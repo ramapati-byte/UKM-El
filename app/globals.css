@@ -11,19 +11,21 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0b1120;
+  --background: #f1f5f9;
+  --foreground: #0f172a;
   --surface: #ffffff;
-  --surface-muted: #f1f5f9;
-  --border-subtle: rgba(148, 163, 184, 0.24);
+  --surface-muted: #e2e8f0;
+  --border-subtle: #cbd5e1;
 
-  /* Gemini × Antigravity Prismatic Tokens */
+  /* Modern High Contrast SaaS Tokens */
   --ag-cobalt: #2563eb;
   --ag-indigo: #4f46e5;
+  --ag-indigo-hover: #4338ca;
   --ag-violet: #7c3aed;
   --ag-cyan: #06b6d4;
-  --ag-amber: #f59e0b;
-  --ag-coral: #f97316;
+  --ag-amber: #d97706;
+  --ag-coral: #dc2626;
+  --ag-navy: #172554;
 }
 
 .dark,
@@ -54,14 +56,10 @@ body {
 
 /* ─── Google Antigravity × Gemini Surface & Motion Utilities ───────────────── */
 @layer utilities {
-  /* Luminous Ambient Mesh for App Workspace */
+  /* Balanced Soft Slate Workspace Canvas */
   .bg-antigravity-mesh,
   .bg-sunrise-mesh {
-    background-color: #f8fafc;
-    background-image:
-      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 52%),
-      radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.07) 0px, transparent 48%),
-      radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.06) 0px, transparent 55%);
+    background-color: #f1f5f9;
   }
 
   .dark .bg-antigravity-mesh,
@@ -108,43 +106,41 @@ body {
     contain-intrinsic-size: 0 400px;
   }
 
-  /* Frosted Glass Surfaces */
+  /* High-Contrast Top Header & Card Surfaces */
   .glass-header {
-    background-color: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
   .dark .glass-header,
   [data-theme="dark"] .glass-header {
-    background-color: rgba(11, 17, 32, 0.78);
+    background-color: rgba(11, 17, 32, 0.86);
   }
 
   .glass-card {
-    background-color: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background-color: #ffffff;
   }
 
   .dark .glass-card,
   [data-theme="dark"] .glass-card {
-    background-color: rgba(13, 20, 36, 0.86);
+    background-color: rgba(13, 20, 36, 0.9);
   }
 
-  /* Precision Lift Card Hover */
+  /* Precision Lift Card Hover (Restrained Soft Shadow) */
   .card-hover-antigravity,
   .card-hover-sunrise {
-    transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 0.26s ease;
+    transition: transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
   }
 
   .card-hover-antigravity:hover,
   .card-hover-sunrise:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow:
-      0 18px 36px -14px rgba(37, 99, 235, 0.14),
-      0 6px 16px -6px rgba(124, 58, 237, 0.09);
+      0 10px 24px -10px rgba(15, 23, 42, 0.12),
+      0 4px 10px -4px rgba(15, 23, 42, 0.06);
   }
 
   .dark .card-hover-antigravity:hover,

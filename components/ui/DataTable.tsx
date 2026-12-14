@@ -82,13 +82,13 @@ export default function DataTable<T extends Record<string, any>>({
   const getActionVariantClass = (variant?: RowAction<T>["variant"]) => {
     switch (variant) {
       case "danger":
-        return "text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300";
+        return "text-[#DC2626] hover:text-[#B91C1C] dark:text-red-400 dark:hover:text-red-300";
       case "warning":
-        return "text-amber-600 hover:text-amber-700 dark:text-amber-400";
+        return "text-[#D97706] hover:text-[#B45309] dark:text-amber-400";
       case "success":
-        return "text-emerald-600 hover:text-emerald-700 dark:text-emerald-400";
+        return "text-[#059669] hover:text-[#047857] dark:text-emerald-400";
       default:
-        return "text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300";
+        return "text-[#4F46E5] hover:text-[#4338CA] dark:text-indigo-400 dark:hover:text-indigo-300";
     }
   };
 
@@ -102,18 +102,18 @@ export default function DataTable<T extends Record<string, any>>({
 
   return (
     <div
-      className={`w-full bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-white/[0.08] rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden ${className}`}
+      className={`w-full bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-800 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.06)] overflow-hidden ${className}`}
     >
       {/* ─── Desktop Table View (>= md) ────────────────── */}
       <div className="hidden md:block overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200/80 dark:border-slate-800">
+            <tr className="bg-[#F1F5F9] dark:bg-slate-800/60 border-b border-[#CBD5E1] dark:border-slate-800">
               {allColumns.map((col) => (
                 <th
                   key={col.key}
                   style={{ width: col.width }}
-                  className={`px-5 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ${getAlignClass(
+                  className={`px-5 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400 ${getAlignClass(
                     col.align
                   )}`}
                 >
@@ -122,16 +122,16 @@ export default function DataTable<T extends Record<string, any>>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+          <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
             {data.map((row, idx) => (
               <tr
                 key={getKey(row, idx)}
-                className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
+                className="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/40 transition-colors"
               >
                 {columns.map((col) => (
                   <td
                     key={col.key}
-                    className={`px-5 py-4 text-slate-700 dark:text-slate-200 align-middle ${getAlignClass(
+                    className={`px-5 py-4 text-[#334155] dark:text-slate-200 align-middle ${getAlignClass(
                       col.align
                     )}`}
                   >
@@ -180,17 +180,17 @@ export default function DataTable<T extends Record<string, any>>({
           return (
             <div
               key={getKey(row, idx)}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-2xs space-y-2.5"
+              className="bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-800 rounded-2xl p-4 shadow-[0_1px_3px_rgba(15,23,42,0.06)] space-y-2.5"
             >
               {columns.map((col) => (
                 <div
                   key={col.key}
                   className="flex items-center justify-between text-xs gap-3"
                 >
-                  <span className="font-semibold text-slate-400 dark:text-slate-500">
+                  <span className="font-semibold text-[#64748B] dark:text-slate-400">
                     {getColLabel(col)}
                   </span>
-                  <div className="text-slate-800 dark:text-slate-100 font-medium text-right">
+                  <div className="text-[#0F172A] dark:text-slate-100 font-medium text-right">
                     {col.render
                       ? col.render(row, idx)
                       : (row[col.key] as React.ReactNode) ?? "-"}
@@ -198,7 +198,7 @@ export default function DataTable<T extends Record<string, any>>({
                 </div>
               ))}
               {hasActions && (
-                <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                   {rowActions.map((action, aIdx) => {
                     const lbl = resolveLabel(action, row);
                     if (!lbl || lbl === "-") return null;
