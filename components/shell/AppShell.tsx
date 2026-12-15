@@ -190,14 +190,7 @@ export default function AppShell({
               collapsed ? "lg:ml-20" : "lg:ml-68"
             }`}
           >
-            <Header
-              user={user}
-              onToggleMobile={() => setMobileOpen(true)}
-              onLogout={handleLogout}
-              title={title}
-              subtitle={subtitle}
-              actions={actions}
-            />
+            <Header title={title} subtitle={subtitle} />
 
             {(breadcrumbs || (title && !subtitle)) && (
               <div className="px-4 sm:px-6 lg:px-8 pt-5 pb-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 max-w-7xl w-full mx-auto">
