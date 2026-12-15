@@ -37,6 +37,7 @@ export default function DocumentsPage() {
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [selectedFolderId, setSelectedFolderId] = useState<string>("");
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
   const [form, setForm] = useState<{
     judul: string;
@@ -87,16 +88,27 @@ export default function DocumentsPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!selectedFile) {
+      alert("Silakan pilih file dokumen terlebih dahulu.");
+      return;
+    }
+    if (selectedFile.size > 5 * 1024 * 1024) {
+      alert("Ukuran file maksimal 5MB.");
+      return;
+    }
+
     const fd = new FormData();
     fd.append("judul", form.judul);
     fd.append("tipe", form.tipe);
     if (form.folderId) fd.append("folderId", form.folderId);
     if (form.deskripsi) fd.append("deskripsi", form.deskripsi);
+    fd.append("file", selectedFile);
 
     try {
       await documentService.upload(fd);
       setOpen(false);
       setForm({ judul: "", tipe: "lainnya", folderId: "", deskripsi: "" });
+      setSelectedFile(null);
       load();
     } catch (err: unknown) {
       const message =
@@ -108,10 +120,21 @@ export default function DocumentsPage() {
   const handleDownload = async (id: string, judul: string) => {
     try {
       const blob = await documentService.download(id);
+      const mimeToExt: Record<string, string> = {
+        "application/pdf": "pdf",
+        "image/png": "png",
+        "image/jpeg": "jpg",
+        "image/webp": "webp",
+        "application/zip": "zip",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
+      };
+      const ext = mimeToExt[blob.type] || "pdf";
+      const safeName = judul.replace(/[^a-zA-Z0-9_-]+/g, "_");
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${judul}.pdf`;
+      a.download = safeName.endsWith(`.${ext}`) ? safeName : `${safeName}.${ext}`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -394,12 +417,20 @@ export default function DocumentsPage() {
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                File Dokumen (PDF, DOCX, ZIP max 10MB)
+                File Dokumen (PDF, DOCX, Gambar, ZIP max 5MB) *
               </label>
               <input
                 type="file"
+                required
+                accept=".pdf,.doc,.docx,.xls,.xlsx,.zip,.png,.jpg,.jpeg,.webp"
+                onChange={(e) => setSelectedFile(e.target.files?.[0] ?? null)}
                 className="w-full text-xs text-[#475569] file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 dark:file:bg-indigo-950 dark:file:text-indigo-300"
               />
+              {selectedFile && (
+                <p className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 font-medium">
+                  File terpilih: {selectedFile.name} ({Math.round(selectedFile.size / 1024)} KB)
+                </p>
+              )}
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">

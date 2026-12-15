@@ -55,8 +55,7 @@ export default function RoomSelect({
     { value: "custom", label: "Lokasi Lainnya / Luar Kampus" },
   ];
 
-  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const selectedId = e.target.value;
+  const handleChange = (selectedId: string) => {
     const room = rooms.find((r) => r.id === selectedId);
     onChange(selectedId, room?.name);
   };

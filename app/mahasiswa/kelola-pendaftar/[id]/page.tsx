@@ -114,8 +114,9 @@ export default function DetailPendaftarMahasiswaPage() {
           <div>
             <label class="block text-sm font-bold text-gray-700 mb-1">Status Kehadiran</label>
             <select id="status_kehadiran" class="w-full p-2 border rounded">
-              <option value="belum_hadir" ${current_kehadiran === "belum_hadir" ? "selected" : ""}>Belum Hadir</option>
+              <option value="absen" ${current_kehadiran !== "hadir" && current_kehadiran !== "tidak_hadir" ? "selected" : ""}>Belum Hadir</option>
               <option value="hadir" ${current_kehadiran === "hadir" ? "selected" : ""}>Hadir</option>
+              <option value="tidak_hadir" ${current_kehadiran === "tidak_hadir" ? "selected" : ""}>Tidak Hadir</option>
             </select>
           </div>
           <div>

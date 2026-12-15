@@ -16,6 +16,8 @@ import Callout from "@/components/ui/Callout";
 import LPJStatusTimeline from "@/components/events/LPJStatusTimeline";
 import EventReportExport from "@/components/events/EventReportExport";
 import { eventService } from "@/services/event.service";
+import api from "@/lib/api";
+import { getStoredUser, subscribeSessionChange } from "@/lib/session";
 import type { EventEntity, EventCommittee, EventLPJ, LPJAttachment } from "@/types/event";
 import { formatRupiah, formatDateLong } from "@/lib/format";
 
@@ -29,6 +31,12 @@ export default function EventLPJPage() {
   const [lpj, setLpj] = useState<EventLPJ | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [userRole, setUserRole] = useState<string>("");
+
+  useEffect(() => {
+    setUserRole(getStoredUser()?.role || "");
+    return subscribeSessionChange(() => setUserRole(getStoredUser()?.role || ""));
+  }, []);
 
   // Form State
   const [summary, setSummary] = useState("");
@@ -75,18 +83,29 @@ export default function EventLPJPage() {
     fetchLPJData();
   }, [fetchLPJData]);
 
-  // Tambah lampiran berkas tiruan (simulasi upload client)
+  // Konversi lampiran ke Data URL agar tersimpan permanen di backend
   const handleAddAttachment = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
-      const newAtt: LPJAttachment = {
-        id: Date.now(),
-        filename: file.name,
-        url: URL.createObjectURL(file),
-        size_kb: Math.round(file.size / 1024),
-        uploaded_at: new Date().toISOString(),
+      if (file.size > 2 * 1024 * 1024) {
+        Swal.fire("Ukuran Terlalu Besar", "Maksimal ukuran lampiran LPJ adalah 2MB per berkas.", "warning");
+        e.target.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const dataUrl = typeof reader.result === "string" ? reader.result : "";
+        if (!dataUrl) return;
+        const newAtt: LPJAttachment = {
+          id: Date.now(),
+          filename: file.name,
+          url: dataUrl,
+          size_kb: Math.max(1, Math.round(file.size / 1024)),
+          uploaded_at: new Date().toISOString(),
+        };
+        setAttachments((prev) => [...prev, newAtt]);
       };
-      setAttachments((prev) => [...prev, newAtt]);
+      reader.readAsDataURL(file);
       e.target.value = "";
     }
   };
@@ -120,12 +139,12 @@ export default function EventLPJPage() {
         participant_count: participantCount,
         budget_planned: budgetPlanned,
         budget_realized: budgetRealized,
+        attachments,
         submit: isSubmit,
       });
 
-      // Update attachments di state lokal
-      updated.attachments = attachments;
       setLpj(updated);
+      setAttachments(updated.attachments || attachments);
 
       Swal.fire({
         icon: "success",
@@ -138,6 +157,39 @@ export default function EventLPJPage() {
       });
     } catch {
       Swal.fire("Gagal", "Terjadi kesalahan saat menyimpan LPJ.", "error");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleReviewLpj = async (nextStatus: "approved" | "rejected") => {
+    const confirm = await Swal.fire({
+      title: nextStatus === "approved" ? "Sahkan LPJ Kegiatan?" : "Tolak / Revisi LPJ?",
+      text:
+        nextStatus === "approved"
+          ? "LPJ yang disahkan akan dikunci sebagai laporan resmi."
+          : "LPJ akan dikembalikan ke penyelenggara untuk diperbaiki.",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: nextStatus === "approved" ? "Ya, Sahkan" : "Ya, Tolak",
+      cancelButtonText: "Batal",
+    });
+    if (!confirm.isConfirmed) return;
+
+    setSaving(true);
+    try {
+      const res = await api.patch<{ lpj: EventLPJ }>(`/events/${eventId}/lpj/status`, {
+        status: nextStatus,
+      });
+      setLpj(res.data.lpj);
+      Swal.fire({
+        icon: "success",
+        title: nextStatus === "approved" ? "LPJ Disahkan" : "LPJ Ditolak",
+        timer: 1800,
+        showConfirmButton: false,
+      });
+    } catch {
+      Swal.fire("Gagal", "Gagal memperbarui status pengesahan LPJ.", "error");
     } finally {
       setSaving(false);
     }
@@ -380,16 +432,28 @@ export default function EventLPJPage() {
                             </div>
                           </div>
 
-                          {!isApproved && (
-                            <button
-                              type="button"
-                              onClick={() => handleRemoveAttachment(att.id)}
-                              className="p-1.5 text-[#475569] hover:text-red-600 transition"
-                              title="Hapus berkas"
-                            >
-                              <i className="bi bi-trash" aria-hidden="true" />
-                            </button>
-                          )}
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            {att.url && (
+                              <a
+                                href={att.url}
+                                download={att.filename}
+                                className="p-1.5 text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 transition"
+                                title="Unduh berkas"
+                              >
+                                <i className="bi bi-download" aria-hidden="true" />
+                              </a>
+                            )}
+                            {!isApproved && (
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveAttachment(att.id)}
+                                className="p-1.5 text-[#475569] hover:text-red-600 transition"
+                                title="Hapus berkas"
+                              >
+                                <i className="bi bi-trash" aria-hidden="true" />
+                              </button>
+                            )}
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -405,7 +469,29 @@ export default function EventLPJPage() {
                 </Link>
 
                 {!isApproved && (
-                  <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                    {userRole === "superadmin" && lpj?.status === "submitted" && (
+                      <>
+                        <Button
+                          variant="danger"
+                          size="sm"
+                          loading={saving}
+                          icon="bi-x-circle"
+                          onClick={() => handleReviewLpj("rejected")}
+                        >
+                          Tolak LPJ
+                        </Button>
+                        <Button
+                          variant="success"
+                          size="sm"
+                          loading={saving}
+                          icon="bi-patch-check"
+                          onClick={() => handleReviewLpj("approved")}
+                        >
+                          Sahkan LPJ
+                        </Button>
+                      </>
+                    )}
                     <Button
                       variant="outline"
                       size="sm"

@@ -343,10 +343,13 @@ class InventoryRealService implements InventoryService {
   }
 
   async approveLoan(id: string, payload: LoanApprovalPayload): Promise<InventoryLoan> {
+    await api.patch(`/organizer/inventory/loans/${id}/status`, {
+      status: payload.status,
+    });
     const { data } = await this.listLoans({ limit: 200 });
     const found = data.find((l) => l.id === id);
     if (!found) throw new Error("Data peminjaman tidak ditemukan");
-    return { ...found, status: payload.status, updatedAt: new Date().toISOString() };
+    return found;
   }
 
   async returnLoan(id: string, kondisi: InventoryCondition, catatan?: string): Promise<InventoryLoan> {

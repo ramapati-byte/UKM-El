@@ -178,6 +178,7 @@ export interface LPJSavePayload {
   participant_count: number;
   budget_planned: number;
   budget_realized: number;
+  attachments?: LPJAttachment[];
   submit?: boolean;
 }
 

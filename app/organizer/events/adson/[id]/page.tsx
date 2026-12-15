@@ -1,5 +1,5 @@
 "use client";
-import { getBackendBaseUrl } from "@/lib/axios";
+import { resolveUploadUrl } from "@/lib/axios";
 
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
@@ -244,7 +244,7 @@ export default function KelolaAdsonPage() {
                 <div className="h-44 bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
                   {adson.gambar ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={adson.gambar.startsWith('blob:') ? adson.gambar : `${getBackendBaseUrl()}${adson.gambar}`} alt={adson.nama_barang} className="w-full h-full object-cover" />
+                    <img src={adson.gambar.startsWith('blob:') ? adson.gambar : resolveUploadUrl(adson.gambar)} alt={adson.nama_barang} className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center text-[#475569]">
                       <i className="bi bi-image text-3xl mb-2 opacity-60" aria-hidden="true" />
@@ -369,7 +369,7 @@ export default function KelolaAdsonPage() {
               {formData.gambar && (
                 <div className="mt-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={formData.gambar.startsWith('blob:') ? formData.gambar : `${getBackendBaseUrl()}${formData.gambar}`} alt="Preview" className="h-24 w-auto rounded-lg object-cover border border-slate-400 dark:border-slate-700" />
+                  <img src={formData.gambar.startsWith('blob:') ? formData.gambar : resolveUploadUrl(formData.gambar)} alt="Preview" className="h-24 w-auto rounded-lg object-cover border border-slate-400 dark:border-slate-700" />
                 </div>
               )}
             </div>

@@ -26,7 +26,7 @@ import {
   formatDateLong,
   formatTime,
 } from "@/lib/format";
-import { getBackendBaseUrl } from "@/lib/env";
+import { resolveUploadUrl } from "@/lib/axios";
 
 export default function EventDetailHubPage() {
   const params = useParams();
@@ -161,11 +161,7 @@ export default function EventDetailHubPage() {
     );
   }
 
-  const posterSrc = event.poster_url
-    ? event.poster_url.startsWith("http")
-      ? event.poster_url
-      : `${getBackendBaseUrl()}${event.poster_url.startsWith("/") ? "" : "/"}${event.poster_url}`
-    : null;
+  const posterSrc = event.poster_url ? resolveUploadUrl(event.poster_url) : null;
 
   return (
     <AppShell

@@ -13,11 +13,9 @@ export interface SelectProps
   placeholder?: string;
   fullWidth?: boolean;
   /**
-   * Handler perubahan nilai.
-   * - Jika fungsi dengan 1 argumen string: dipanggil dengan value langsung.
-   * - Jika fungsi dengan ChangeEvent: dipanggil seperti onChange HTML biasa.
+   * Handler perubahan nilai yang dipanggil dengan value string terpilih.
    */
-  onChange?: ((value: string) => void) | React.ChangeEventHandler<HTMLSelectElement>;
+  onChange?: (value: string) => void;
 }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
@@ -42,12 +40,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     const selectId = id || (label ? label.toLowerCase().replace(/\s+/g, "-") : undefined);
 
     const handleChange: React.ChangeEventHandler<HTMLSelectElement> = (e) => {
-      if (!onChange) return;
-      if (onChange.length <= 1) {
-        (onChange as (value: string) => void)(e.target.value);
-      } else {
-        (onChange as React.ChangeEventHandler<HTMLSelectElement>)(e);
-      }
+      onChange?.(e.target.value);
     };
 
     return (

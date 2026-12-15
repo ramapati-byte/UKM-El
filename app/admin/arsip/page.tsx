@@ -32,22 +32,24 @@ export default function BemArchivePage() {
     api
       .get<{
         data?: Array<{
-          id: number;
+          id: number | string;
+          kode?: string;
           judul: string;
+          kategori?: ArchiveItem["kategori"];
           tanggal_waktu?: string;
           ukm_penyelenggara?: string;
           penyelenggara_nama?: string;
           status?: string;
         }>;
-      }>("/admin/arsip", { params: { limit: 100 } })
+      }>("/admin/arsip", { params: { limit: 200 } })
       .then((res) => {
         const rows = res.data?.data ?? [];
         setData(
           rows.map((r) => ({
             id: String(r.id),
-            kode: `BEM-${r.id}`,
+            kode: r.kode || `BEM-${r.id}`,
             judul: r.judul,
-            kategori: "event",
+            kategori: r.kategori || "event",
             tahun: r.tanggal_waktu ? String(new Date(r.tanggal_waktu).getFullYear()) : "-",
             penyelenggaraAsal: r.ukm_penyelenggara || r.penyelenggara_nama || "BEM El Rahma",
             statusArsip: r.status === "approved" ? "selesai" : "terarsip",

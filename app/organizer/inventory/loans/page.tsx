@@ -68,9 +68,13 @@ export default function InventoryLoansPage() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await inventoryService.listLoans(query);
+      const [res, itemsRes] = await Promise.all([
+        inventoryService.listLoans(query),
+        inventoryService.list({ limit: 100 }),
+      ]);
       setLoans(res.data);
       setTotal(res.total);
+      setItems(itemsRes.data);
       setError(null);
     } catch (err: unknown) {
       const message =
@@ -85,17 +89,16 @@ export default function InventoryLoansPage() {
     load();
   }, [load]);
 
-  useEffect(() => {
-    inventoryService
-      .list({ limit: 100 })
-      .then((res) => setItems(res.data))
-      .catch(() => {});
-  }, []);
-
   const handleCreateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.itemId) {
       alert("Pilih barang atau ruang yang ingin dipinjam.");
+      return;
+    }
+
+    const selectedItem = items.find((i) => i.id === form.itemId);
+    if (selectedItem && Number(form.jumlah) > selectedItem.stok) {
+      alert(`Stok tersedia untuk "${selectedItem.nama}" hanya ${selectedItem.stok}.`);
       return;
     }
 
@@ -108,7 +111,7 @@ export default function InventoryLoansPage() {
       );
       if (!available) {
         alert(
-          "Peringatan: Jadwal peminjaman bentrok dengan peminjaman lain. Peminjaman tidak dapat diajukan."
+          "Peringatan: Stok item sedang habis atau jadwal bentrok. Peminjaman tidak dapat diajukan."
         );
         return;
       }

@@ -10,6 +10,7 @@ import DashboardLayout from "../../../../../components/DashboardLayout";
 import ConflictCallout from "@/components/events/ConflictCallout";
 import RoomSelect from "@/components/events/RoomSelect";
 import { useEventConflict } from "@/hooks/useEventConflict";
+import { eventService } from "@/services/event.service";
 import Card, {
   CardBody,
   CardHeader,
@@ -110,7 +111,10 @@ export default function EditEventPage() {
   useEffect(() => {
     const fetchEvent = async () => {
       try {
-        const res = await api.get(`/events/${decoded_id}`);
+        const [res, rooms] = await Promise.all([
+          api.get(`/events/${decoded_id}`),
+          eventService.getRooms().catch(() => []),
+        ]);
         const data = res.data;
 
         const formatDateTime = (dateStr: string) => {
@@ -120,6 +124,13 @@ export default function EditEventPage() {
             const pad = (n: number) => n.toString().padStart(2, '0');
             return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
         };
+
+        const matchedRoom = rooms.find((r) => r.name === data.lokasi);
+        if (matchedRoom) {
+          setRoomId(matchedRoom.id);
+        } else if (data.lokasi) {
+          setRoomId("custom");
+        }
 
         setEventData({
           title: data.judul || "",
@@ -361,18 +372,33 @@ export default function EditEventPage() {
                   <RoomSelect
                     value={roomId}
                     onChange={(selectedId, selectedName) => {
+                      const prevRoomId = roomId;
                       setRoomId(selectedId);
                       if (selectedName) {
                         setEventData((prev) => ({ ...prev, location: selectedName }));
+                      } else if (selectedId === "custom" && prevRoomId && prevRoomId !== "custom") {
+                        setEventData((prev) => ({ ...prev, location: "" }));
+                      } else if (selectedId === "" && prevRoomId && prevRoomId !== "custom") {
+                        setEventData((prev) => ({ ...prev, location: "" }));
                       }
                     }}
                   />
                   <Input
+                    label="Nama Lokasi / Link"
                     type="text"
                     name="location"
                     required
+                    icon="bi-geo-alt"
                     value={eventData.location}
-                    onChange={handleEventChange}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setEventData((prev) => ({ ...prev, location: val }));
+                      if (val && roomId !== "custom") {
+                        setRoomId("custom");
+                      } else if (!val && roomId === "custom") {
+                        setRoomId("");
+                      }
+                    }}
                     placeholder="Atau ketik nama lokasi/link..."
                   />
                 </div>

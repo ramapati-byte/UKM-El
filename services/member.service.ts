@@ -612,8 +612,13 @@ class MemberRealService implements MemberService {
     await api.delete(`/organizer/members/${id}`);
   }
 
-  async getMemberHistory(_mahasiswaId: string): Promise<MemberHistoryItem[]> {
-    return [];
+  async getMemberHistory(mahasiswaId: string): Promise<MemberHistoryItem[]> {
+    try {
+      const res = await api.get<{ history?: MemberHistoryItem[] }>(`/organizer/members/${mahasiswaId}`);
+      return Array.isArray(res.data?.history) ? res.data.history : [];
+    } catch {
+      return [];
+    }
   }
 
   async getMemberStats(): Promise<MemberStats> {

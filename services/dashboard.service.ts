@@ -8,6 +8,7 @@ import type {
 } from "../types/dashboard";
 import api from "../lib/api";
 import { isMockEnabled } from "../lib/env";
+import { getStoredUser } from "../lib/session";
 import { buildSimplePdfBlob, buildCsvBlob } from "../lib/pdf";
 import { MOCK_DASHBOARD_STATS, MOCK_DASHBOARD_TASKS } from "../mocks/dashboard.mock";
 
@@ -40,38 +41,47 @@ class DashboardMockService implements DashboardService {
 
 class DashboardRealService implements DashboardService {
   async getStats(ukmId?: string): Promise<DashboardStats> {
-    try {
-      const res = await api.get<{
-        totalEvents?: number;
-        totalParticipants?: number;
-        totalRevenue?: number;
-        pendingEvents?: number;
-        totalMahasiswa?: number;
-      }>("/admin/dashboard/stats");
-      const d = res.data || {};
-      return {
-        totalAnggota: d.totalMahasiswa ?? d.totalParticipants ?? 0,
-        totalKegiatan: d.totalEvents ?? 0,
-        totalAnggaran: d.totalRevenue ?? 0,
-        tugasTertunda: d.pendingEvents ?? 0,
-        ukmId,
-      };
-    } catch {
-      const res = await api.get<{
-        totalEvents?: number;
-        totalParticipants?: number;
-        totalRevenue?: number;
-        pendingEvents?: number;
-      }>("/events/organizer/stats");
-      const d = res.data || {};
-      return {
-        totalAnggota: d.totalParticipants ?? 0,
-        totalKegiatan: d.totalEvents ?? 0,
-        totalAnggaran: d.totalRevenue ?? 0,
-        tugasTertunda: d.pendingEvents ?? 0,
-        ukmId,
-      };
+    const role = getStoredUser()?.role;
+    if (role === "superadmin") {
+      try {
+        const res = await api.get<{
+          stats?: {
+            active_students?: number;
+            total_students?: number;
+            active_organizers?: number;
+            published_events?: number;
+            pending_events?: number;
+          };
+        }>("/admin/dashboard/stats");
+        const s = res.data?.stats || {};
+        return {
+          totalAnggota: Number(s.active_students ?? s.total_students ?? 0),
+          totalKegiatan: Number((s.published_events ?? 0) + (s.pending_events ?? 0)),
+          totalAnggaran: 0,
+          tugasTertunda: Number(s.pending_events ?? 0),
+          ukmId,
+        };
+      } catch {
+        // fallback ke organizer stats
+      }
     }
+
+    const res = await api.get<{
+      stats?: {
+        active_events?: number;
+        draft_events?: number;
+        tickets_sold?: number;
+        estimated_revenue?: number;
+      };
+    }>("/events/organizer/stats");
+    const s = res.data?.stats || {};
+    return {
+      totalAnggota: Number(s.tickets_sold ?? 0),
+      totalKegiatan: Number((s.active_events ?? 0) + (s.draft_events ?? 0)),
+      totalAnggaran: Number(s.estimated_revenue ?? 0),
+      tugasTertunda: Number(s.draft_events ?? 0),
+      ukmId,
+    };
   }
 
   async getWidgets(ukmId?: string): Promise<DashboardWidget[]> {
@@ -86,7 +96,92 @@ class DashboardRealService implements DashboardService {
   }
 
   async getTasks(): Promise<TaskItem[]> {
-    return [];
+    const tasks: TaskItem[] = [];
+    const [evRes, progRes, loanRes] = await Promise.allSettled([
+      api.get<{
+        data?: Array<{
+          id: number;
+          judul: string;
+          tanggal_waktu: string;
+          status: string;
+          lpj_data?: { status?: string } | null;
+        }>;
+      }>("/events/manage", { params: { limit: 20 } }),
+      api.get<{
+        data?: Array<{
+          id: number;
+          nama_program: string;
+          target_tanggal?: string | null;
+          status: string;
+          progress?: number;
+        }>;
+      }>("/organizer/programs"),
+      api.get<{
+        data?: Array<{
+          id: number;
+          nama_barang?: string;
+          nama_peminjam?: string;
+          tanggal_kembali_rencana?: string | null;
+          status: string;
+        }>;
+      }>("/organizer/inventory/loans"),
+    ]);
+
+    if (evRes.status === "fulfilled") {
+      for (const ev of evRes.value.data?.data ?? []) {
+        if (ev.status === "draft") {
+          tasks.push({
+            id: `ev-draft-${ev.id}`,
+            judul: `Tinjau/Ajukan Event: ${ev.judul}`,
+            deadline: ev.tanggal_waktu,
+            prioritas: "tinggi",
+            status: "belum",
+          });
+        } else if (
+          ev.status === "approved" &&
+          new Date(ev.tanggal_waktu) < new Date() &&
+          (!ev.lpj_data || ev.lpj_data.status === "draft")
+        ) {
+          tasks.push({
+            id: `ev-lpj-${ev.id}`,
+            judul: `Lengkapi LPJ: ${ev.judul}`,
+            deadline: ev.tanggal_waktu,
+            prioritas: "tinggi",
+            status: "proses",
+          });
+        }
+      }
+    }
+
+    if (loanRes.status === "fulfilled") {
+      for (const loan of loanRes.value.data?.data ?? []) {
+        if (loan.status === "diajukan") {
+          tasks.push({
+            id: `loan-${loan.id}`,
+            judul: `Approval Pinjaman: ${loan.nama_barang || "Inventaris"} (${loan.nama_peminjam || "-"})`,
+            deadline: loan.tanggal_kembali_rencana || new Date().toISOString(),
+            prioritas: "normal",
+            status: "belum",
+          });
+        }
+      }
+    }
+
+    if (progRes.status === "fulfilled") {
+      for (const prog of progRes.value.data?.data ?? []) {
+        if (prog.status === "rencana" || (prog.status === "berjalan" && (prog.progress ?? 0) < 100)) {
+          tasks.push({
+            id: `prog-${prog.id}`,
+            judul: `Proker: ${prog.nama_program} (${prog.progress ?? 0}%)`,
+            deadline: prog.target_tanggal || new Date().toISOString(),
+            prioritas: prog.status === "berjalan" ? "normal" : "rendah",
+            status: prog.status === "berjalan" ? "proses" : "belum",
+          });
+        }
+      }
+    }
+
+    return tasks.slice(0, 6);
   }
 
   async exportPdf(): Promise<Blob> {

@@ -9,6 +9,7 @@ import type {
   DocumentType,
 } from "../types/document";
 import api from "../lib/api";
+import { resolveUploadUrl } from "../lib/axios";
 import { isMockEnabled } from "../lib/env";
 import { MOCK_DOCUMENT_FOLDERS, MOCK_DOCUMENTS, MOCK_DOCUMENT_VERSIONS } from "../mocks/document.mock";
 
@@ -169,11 +170,15 @@ class DocumentRealService implements DocumentService {
 
   async download(id: string): Promise<Blob> {
     const doc = await this.detail(id);
-    if (doc.fileUrl && doc.fileUrl.startsWith("data:")) {
-      const res = await fetch(doc.fileUrl);
-      return res.blob();
+    if (!doc.fileUrl) {
+      throw new Error("Dokumen ini belum memiliki file lampiran untuk diunduh.");
     }
-    return new Blob([doc.judul], { type: "application/pdf" });
+    const targetUrl = resolveUploadUrl(doc.fileUrl);
+    const res = await fetch(targetUrl);
+    if (!res.ok) {
+      throw new Error("Gagal mengunduh file dokumen dari server.");
+    }
+    return res.blob();
   }
 
   async delete(id: string): Promise<void> {

@@ -20,7 +20,7 @@ import {
   formatTime,
   relativeDate,
 } from "@/lib/format";
-import { getBackendBaseUrl } from "@/lib/env";
+import { resolveUploadUrl } from "@/lib/axios";
 
 export default function EventDetailClient() {
   const params = useParams();
@@ -129,11 +129,7 @@ export default function EventDetailClient() {
   }
 
   const isFree = event.type === "free" || event.price <= 0;
-  const posterSrc = event.poster_url
-    ? event.poster_url.startsWith("http")
-      ? event.poster_url
-      : `${getBackendBaseUrl()}${event.poster_url.startsWith("/") ? "" : "/"}${event.poster_url}`
-    : null;
+  const posterSrc = event.poster_url ? resolveUploadUrl(event.poster_url) : null;
 
   const isQuotaFull =
     event.max_participants > 0 &&
@@ -328,7 +324,7 @@ export default function EventDetailClient() {
                           {sp.logo_url ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
-                              src={sp.logo_url.startsWith("http") ? sp.logo_url : `${getBackendBaseUrl()}${sp.logo_url}`}
+                              src={resolveUploadUrl(sp.logo_url)}
                               alt={sp.name}
                               className="h-10 w-auto object-contain"
                             />

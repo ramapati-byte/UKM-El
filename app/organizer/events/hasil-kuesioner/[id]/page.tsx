@@ -16,6 +16,7 @@ import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import LoadingSkeleton from "@/components/ui/LoadingSkeleton";
 import EmptyState from "@/components/ui/EmptyState";
+import { buildCsvBlob } from "@/lib/pdf";
 
 interface Answer {
   question: string;
@@ -78,6 +79,37 @@ export default function HasilKuesionerPage() {
     ? results.reduce((acc, curr) => acc + curr.answers.length, 0)
     : 0;
 
+  const handleExportExcel = () => {
+    if (results.length === 0) return;
+    const rows: Array<Array<string | number>> = [];
+    results.forEach((res, idx) => {
+      res.answers.forEach((ans) => {
+        rows.push([
+          idx + 1,
+          res.participant_name,
+          formatDate(res.date),
+          ans.question,
+          ans.type,
+          ans.type === "rating" ? `${ans.rating ?? 0}/5` : ans.answer || "-",
+        ]);
+      });
+    });
+
+    const blob = buildCsvBlob(
+      ["No", "Nama Peserta", "Waktu Pengisian", "Pertanyaan", "Tipe", "Jawaban"],
+      rows
+    );
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const slug = (eventData?.judul || "event").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    a.href = url;
+    a.download = `hasil-kuesioner-${slug}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <DashboardLayout
       user={user}
@@ -96,7 +128,13 @@ export default function HasilKuesionerPage() {
               Rangkuman jawaban kuesioner yang diisi oleh peserta event.
             </p>
           </div>
-          <Button variant="outline" size="sm" icon="bi-download">
+          <Button
+            variant="outline"
+            size="sm"
+            icon="bi-download"
+            disabled={loading || results.length === 0}
+            onClick={handleExportExcel}
+          >
             Export Excel
           </Button>
         </div>

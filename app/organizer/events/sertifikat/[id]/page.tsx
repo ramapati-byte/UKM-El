@@ -1,5 +1,5 @@
 "use client";
-import { getBackendBaseUrl } from "@/lib/axios";
+import { resolveUploadUrl } from "@/lib/axios";
 
 import { useState, useEffect, useRef } from "react";
 import { useParams } from "next/navigation";
@@ -308,7 +308,7 @@ export default function SertifikatSettingPage() {
                   >
                     {formData.sertifikat_template ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={formData.sertifikat_template.startsWith('blob:') ? formData.sertifikat_template : `${getBackendBaseUrl()}${formData.sertifikat_template}`} alt="Preview" className="object-contain w-full h-full opacity-50 select-none pointer-events-none" />
+                      <img src={formData.sertifikat_template.startsWith('blob:') ? formData.sertifikat_template : resolveUploadUrl(formData.sertifikat_template)} alt="Preview" className="object-contain w-full h-full opacity-50 select-none pointer-events-none" />
                     ) : (
                       <span className="text-[#475569] font-medium text-sm">Pratinjau Gambar</span>
                     )}

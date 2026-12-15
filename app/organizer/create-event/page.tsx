@@ -293,9 +293,14 @@ export default function CreateEventPage() {
                   <RoomSelect
                     value={roomId}
                     onChange={(selectedId, selectedName) => {
+                      const prevRoomId = roomId;
                       setRoomId(selectedId);
                       if (selectedName) {
                         setEventData((prev) => ({ ...prev, location: selectedName }));
+                      } else if (selectedId === "custom" && prevRoomId && prevRoomId !== "custom") {
+                        setEventData((prev) => ({ ...prev, location: "" }));
+                      } else if (selectedId === "" && prevRoomId && prevRoomId !== "custom") {
+                        setEventData((prev) => ({ ...prev, location: "" }));
                       }
                     }}
                   />
@@ -305,7 +310,15 @@ export default function CreateEventPage() {
                     required
                     icon="bi-geo-alt"
                     value={eventData.location}
-                    onChange={handleEventChange}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setEventData((prev) => ({ ...prev, location: val }));
+                      if (val && roomId !== "custom") {
+                        setRoomId("custom");
+                      } else if (!val && roomId === "custom") {
+                        setRoomId("");
+                      }
+                    }}
                     placeholder="Atau ketik nama lokasi/link..."
                     helper="Pilih ruangan kampus di atas atau isi lokasi manual."
                   />

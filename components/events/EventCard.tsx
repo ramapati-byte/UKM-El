@@ -5,7 +5,7 @@ import Link from "next/link";
 import Badge from "../ui/Badge";
 import type { EventEntity } from "../../types/event";
 import { formatRupiah, formatDateShort, formatTime } from "../../lib/format";
-import { getBackendBaseUrl } from "../../lib/env";
+import { resolveUploadUrl } from "../../lib/axios";
 
 export interface EventCardProps {
   event: EventEntity;
@@ -14,11 +14,7 @@ export interface EventCardProps {
 
 export default function EventCard({ event, className = "" }: EventCardProps) {
   const isFree = event.type === "free" || event.price <= 0;
-  const posterSrc = event.poster_url
-    ? event.poster_url.startsWith("http")
-      ? event.poster_url
-      : `${getBackendBaseUrl()}${event.poster_url.startsWith("/") ? "" : "/"}${event.poster_url}`
-    : null;
+  const posterSrc = event.poster_url ? resolveUploadUrl(event.poster_url) : null;
 
   return (
     <article
