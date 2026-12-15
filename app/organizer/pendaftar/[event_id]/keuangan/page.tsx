@@ -117,6 +117,21 @@ export default function KeuanganEventPage() {
     }).format(num);
   };
 
+  const handleExportKeuangan = () => {
+    const rows = [
+      ["Peserta","NIM","Email","Tipe","Keterangan","Nominal","Status","Tanggal"],
+      ...filteredRecords.map((r) => [r.nama_peserta, r.nim, r.email, r.tipe, r.keterangan, r.nominal, r.status, r.tanggal ? new Date(r.tanggal).toLocaleDateString("id-ID") : ""]),
+    ];
+    const csv = "\uFEFF" + rows.map(r => r.map(v => '"' + String(v ?? "").replace(/"/g,'""') + '"').join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `laporan-keuangan-event-${event_id}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const filteredRecords = records.filter((rec) => {
     const matchesSearch =
       rec.nama_peserta.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -256,73 +271,55 @@ export default function KeuanganEventPage() {
           <CardHeader>
             <CardTitle icon="bi-cash-stack">Rincian Aliran Dana</CardTitle>
             <CardTools>
-              <Link
-                href="/organizer/pendaftar"
-                className="inline-flex items-center justify-center gap-2 text-sm font-medium px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              >
-                <i className="bi bi-arrow-left" aria-hidden="true" />
-                <span>Kembali</span>
-              </Link>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleExportKeuangan}
+                  className="inline-flex items-center justify-center gap-2 text-sm font-medium px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                >
+                  <i className="bi bi-download" aria-hidden="true" />
+                  <span>Ekspor CSV</span>
+                </button>
+                <Link
+                  href="/organizer/pendaftar"
+                  className="inline-flex items-center justify-center gap-2 text-sm font-medium px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                >
+                  <i className="bi bi-arrow-left" aria-hidden="true" />
+                  <span>Kembali</span>
+                </Link>
+              </div>
             </CardTools>
           </CardHeader>
           <CardBody>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:divide-x divide-slate-300 dark:divide-slate-800">
               <div className="space-y-3">
-                <h4 className="font-bold text-sm text-slate-700 dark:text-slate-200">
-                  1. Pemasukan Tiket Event
-                </h4>
+                <h4 className="font-bold text-sm text-slate-700 dark:text-slate-200">1. Pemasukan Tiket Event</h4>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-[#475569] dark:text-slate-400 font-semibold">Registrasi Lunas:</span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                    {formatRupiah(stats?.total_pendaftaran_lunas || 0)}
-                  </span>
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">{formatRupiah(stats?.total_pendaftaran_lunas || 0)}</span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-[#475569] dark:text-slate-400 font-semibold">
-                    Registrasi Tertunda (Belum Lunas):
-                  </span>
-                  <span className="font-bold text-amber-600 dark:text-amber-400">
-                    {formatRupiah(stats?.total_pendaftaran_belum_lunas || 0)}
-                  </span>
+                  <span className="text-[#475569] dark:text-slate-400 font-semibold">Registrasi Tertunda (Belum Lunas):</span>
+                  <span className="font-bold text-amber-600 dark:text-amber-400">{formatRupiah(stats?.total_pendaftaran_belum_lunas || 0)}</span>
                 </div>
                 <div className="border-t border-dashed border-slate-400 dark:border-slate-800 pt-2 flex justify-between items-center text-xs font-bold">
                   <span className="text-slate-700 dark:text-slate-200">Subtotal Tiket:</span>
-                  <span className="text-indigo-600 dark:text-indigo-400">
-                    {formatRupiah(
-                      (stats?.total_pendaftaran_lunas || 0) +
-                        (stats?.total_pendaftaran_belum_lunas || 0)
-                    )}
-                  </span>
+                  <span className="text-indigo-600 dark:text-indigo-400">{formatRupiah((stats?.total_pendaftaran_lunas || 0) + (stats?.total_pendaftaran_belum_lunas || 0))}</span>
                 </div>
               </div>
-
               <div className="space-y-3 md:pl-6 pt-4 md:pt-0 border-t md:border-t-0 border-slate-300 dark:border-slate-800">
-                <h4 className="font-bold text-sm text-slate-700 dark:text-slate-200">
-                  2. Pemasukan Denda Keterlambatan/Absen
-                </h4>
+                <h4 className="font-bold text-sm text-slate-700 dark:text-slate-200">2. Pemasukan Denda Keterlambatan/Absen</h4>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-[#475569] dark:text-slate-400 font-semibold">
-                    Denda Terbayar (Lunas):
-                  </span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                    {formatRupiah(stats?.total_denda_lunas || 0)}
-                  </span>
+                  <span className="text-[#475569] dark:text-slate-400 font-semibold">Denda Terbayar (Lunas):</span>
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">{formatRupiah(stats?.total_denda_lunas || 0)}</span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-[#475569] dark:text-slate-400 font-semibold">
-                    Denda Aktif (Belum Lunas):
-                  </span>
-                  <span className="font-bold text-amber-600 dark:text-amber-400">
-                    {formatRupiah(stats?.total_denda_belum_lunas || 0)}
-                  </span>
+                  <span className="text-[#475569] dark:text-slate-400 font-semibold">Denda Aktif (Belum Lunas):</span>
+                  <span className="font-bold text-amber-600 dark:text-amber-400">{formatRupiah(stats?.total_denda_belum_lunas || 0)}</span>
                 </div>
                 <div className="border-t border-dashed border-slate-400 dark:border-slate-800 pt-2 flex justify-between items-center text-xs font-bold">
                   <span className="text-slate-700 dark:text-slate-200">Subtotal Denda:</span>
-                  <span className="text-indigo-600 dark:text-indigo-400">
-                    {formatRupiah(
-                      (stats?.total_denda_lunas || 0) + (stats?.total_denda_belum_lunas || 0)
-                    )}
-                  </span>
+                  <span className="text-indigo-600 dark:text-indigo-400">{formatRupiah((stats?.total_denda_lunas || 0) + (stats?.total_denda_belum_lunas || 0))}</span>
                 </div>
               </div>
             </div>
@@ -331,48 +328,15 @@ export default function KeuanganEventPage() {
 
         <div className="flex flex-col lg:flex-row lg:items-center gap-3">
           <div className="w-full lg:max-w-md">
-            <Input
-              icon="bi-search"
-              value={searchTerm}
-              onChange={(e) => {
-                setSearchTerm(e.target.value);
-                setCurrentPage(1);
-              }}
-              placeholder="Cari nama atau NIM peserta..."
-            />
+            <Input icon="bi-search" value={searchTerm} onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }} placeholder="Cari nama atau NIM peserta..." />
           </div>
-
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#475569] dark:text-slate-400">
-              <i className="bi bi-funnel" aria-hidden="true" /> Filter:
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#475569] dark:text-slate-400"><i className="bi bi-funnel" aria-hidden="true" /> Filter:</div>
+            <div className="min-w-[200px]">
+              <Select value={filterTipe} onChange={(val: string) => { setFilterTipe(val as typeof filterTipe); setCurrentPage(1); }} options={[{ value: "all", label: "Semua Jenis Pemasukan" }, { value: "pendaftaran", label: "Pendaftaran Event" }, { value: "denda", label: "Denda" }]} />
             </div>
             <div className="min-w-[200px]">
-              <Select
-                value={filterTipe}
-                onChange={(val: string) => {
-                  setFilterTipe(val as typeof filterTipe);
-                  setCurrentPage(1);
-                }}
-                options={[
-                  { value: "all", label: "Semua Jenis Pemasukan" },
-                  { value: "pendaftaran", label: "Pendaftaran Event" },
-                  { value: "denda", label: "Denda" },
-                ]}
-              />
-            </div>
-            <div className="min-w-[200px]">
-              <Select
-                value={filterStatus}
-                onChange={(val: string) => {
-                  setFilterStatus(val as typeof filterStatus);
-                  setCurrentPage(1);
-                }}
-                options={[
-                  { value: "all", label: "Semua Status Pelunasan" },
-                  { value: "lunas", label: "Lunas" },
-                  { value: "belum_lunas", label: "Belum Lunas" },
-                ]}
-              />
+              <Select value={filterStatus} onChange={(val: string) => { setFilterStatus(val as typeof filterStatus); setCurrentPage(1); }} options={[{ value: "all", label: "Semua Status Pelunasan" }, { value: "lunas", label: "Lunas" }, { value: "belum_lunas", label: "Belum Lunas" }]} />
             </div>
           </div>
         </div>
@@ -380,32 +344,13 @@ export default function KeuanganEventPage() {
         <Card>
           <CardHeader>
             <CardTitle icon="bi-receipt">Transaksi Keuangan</CardTitle>
-            <CardTools>
-              <span className="text-xs font-semibold text-[#475569] dark:text-slate-400">
-                {filteredRecords.length} data
-              </span>
-            </CardTools>
+            <CardTools><span className="text-xs font-semibold text-[#475569] dark:text-slate-400">{filteredRecords.length} data</span></CardTools>
           </CardHeader>
-
           <CardBody className="p-0">
-            <DataTable
-              columns={columns}
-              data={paginatedRecords}
-              keyExtractor={(rec) => rec.id}
-              emptyTitle="Tidak ada data pemasukan"
-              emptyMessage="Tidak ada data pemasukan yang cocok dengan saringan filter."
-              className="rounded-none"
-            />
+            <DataTable columns={columns} data={paginatedRecords} keyExtractor={(rec) => rec.id} emptyTitle="Tidak ada data pemasukan" emptyMessage="Tidak ada data pemasukan yang cocok dengan saringan filter." className="rounded-none" />
           </CardBody>
-
           {totalPages > 1 && (
-            <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              totalRecords={filteredRecords.length}
-              onPageChange={setCurrentPage}
-              className="border-t border-slate-300 dark:border-slate-800"
-            />
+            <Pagination currentPage={currentPage} totalPages={totalPages} totalRecords={filteredRecords.length} onPageChange={setCurrentPage} className="border-t border-slate-300 dark:border-slate-800" />
           )}
         </Card>
       </div>

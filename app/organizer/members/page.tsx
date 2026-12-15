@@ -40,6 +40,17 @@ export default function MembersPage() {
   const [selected, setSelected]         = useState<MemberEntity | null>(null);
   const [updateStatus, setUpdateStatus] = useState<MemberStatus>("aktif");
   const [saving, setSaving]             = useState(false);
+
+  const [addOpen, setAddOpen]           = useState(false);
+  const [mhsQuery, setMhsQuery]         = useState("");
+  const [mhsResults, setMhsResults]     = useState<Array<{ id: number | string; nim?: string; nama_lengkap: string; email?: string; prodi?: string; sudah_anggota?: boolean }>>([]);
+  const [mhsLoading, setMhsLoading]     = useState(false);
+  const [selectedMhs, setSelectedMhs]   = useState<{ id: number | string; nama_lengkap: string; nim?: string } | null>(null);
+  const [addDivisi, setAddDivisi]       = useState("");
+  const [addJabatan, setAddJabatan]     = useState("");
+  const [addStatus, setAddStatus]       = useState<MemberStatus>("aktif");
+  const [addSaving, setAddSaving]       = useState(false);
+
   const [toast, setToast]               = useState<{ msg: string; type: "success" | "danger" } | null>(null);
 
   const showToast = (msg: string, type: "success" | "danger" = "success") => {
@@ -67,6 +78,47 @@ export default function MembersPage() {
 
   useEffect(() => { load(); }, [load]);
 
+  useEffect(() => {
+    if (!addOpen) return;
+    const q = mhsQuery.trim();
+    if (q.length < 2) { setMhsResults([]); return; }
+    const t = setTimeout(async () => {
+      setMhsLoading(true);
+      try {
+        const res = await memberService.searchMahasiswaForMember(q);
+        setMhsResults(res);
+      } catch {
+        setMhsResults([]);
+      } finally {
+        setMhsLoading(false);
+      }
+    }, 300);
+    return () => clearTimeout(t);
+  }, [mhsQuery, addOpen]);
+
+  const handleAddMember = async () => {
+    if (!selectedMhs) { showToast("Pilih mahasiswa dulu.", "danger"); return; }
+    setAddSaving(true);
+    try {
+      await memberService.addMemberDirect({
+        mahasiswa_id: selectedMhs.id,
+        divisi: addDivisi || undefined,
+        jabatan: addJabatan || undefined,
+        status: addStatus,
+        catatan: "Ditambahkan manual oleh pengurus",
+      });
+      showToast("Anggota berhasil ditambahkan.");
+      setAddOpen(false);
+      setMhsQuery(""); setMhsResults([]); setSelectedMhs(null);
+      setAddDivisi(""); setAddJabatan(""); setAddStatus("aktif");
+      load();
+    } catch (e: any) {
+      showToast(e?.response?.data?.message || "Gagal menambahkan anggota.", "danger");
+    } finally {
+      setAddSaving(false);
+    }
+  };
+
   const handleSaveStatus = async () => {
     if (!selected) return;
     setSaving(true);
@@ -83,14 +135,27 @@ export default function MembersPage() {
   };
 
   const handleDelete = async (id: string, nama: string) => {
-    if (!confirm(`Hapus anggota "${nama}" dari BEM El Rahma?`)) return;
+    const alasan = window.prompt(`Keluarkan "${nama}" dari keanggotaan?\nAlasan/catatan (opsional):`, "");
+    if (alasan === null) return;
     try {
-      await memberService.deleteMember(id);
-      showToast("Anggota berhasil dihapus.");
+      await memberService.deleteMember(id, { alasan: alasan || undefined, catatan: alasan || undefined });
+      showToast("Anggota dikeluarkan. Riwayat tersimpan.");
       load();
     } catch {
-      showToast("Gagal menghapus anggota.", "danger");
+      showToast("Gagal mengeluarkan anggota.", "danger");
     }
+  };
+
+  const handleExportRiwayat = async () => {
+    try {
+      const rows = await memberService.getMemberHistoryReport();
+      const header = ["Nama","NIM","Prodi","Aksi","Status Sebelum","Status Sesudah","Divisi","Jabatan","Periode Mulai","Periode Selesai","Catatan","Waktu"];
+      const body = (rows as any[]).map((r:any) => [r.nama_lengkap||"", r.nim||"", r.prodi||"", r.aksi||"", r.status_sebelum||"", r.status_sesudah||"", r.divisi||"", r.jabatan||"", r.periode_mulai||"", r.periode_selesai||"", r.catatan||"", r.created_at ? new Date(r.created_at).toLocaleString("id-ID") : ""]);
+      const csv = "\uFEFF" + [header, ...body].map((r:any[]) => r.map((v:any) => '"' + String(v ?? "").replace(/"/g,'""') + '"').join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="laporan-riwayat-keanggotaan.csv"; a.click(); URL.revokeObjectURL(url);
+      showToast("Laporan riwayat keanggotaan diunduh.");
+    } catch { showToast("Gagal mengunduh riwayat keanggotaan.", "danger"); }
   };
 
   const handleExport = () => {
@@ -185,11 +250,11 @@ export default function MembersPage() {
           </button>
           <button
             type="button"
-            title="Hapus"
+            title="Keluarkan anggota"
             onClick={() => handleDelete(m.id, m.namaLengkap)}
             className="p-1.5 rounded-lg text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition"
           >
-            <i className="bi bi-trash text-sm" />
+            <i className="bi bi-person-dash text-sm" />
           </button>
         </div>
       ),
@@ -205,9 +270,17 @@ export default function MembersPage() {
         { label: "Anggota" },
       ]}
       actions={
-        <Button variant="outline" icon="bi-download" size="sm" onClick={handleExport}>
-          Ekspor CSV
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="primary" icon="bi-person-plus" size="sm" onClick={() => setAddOpen(true)}>
+            Tambah Anggota
+          </Button>
+                    <Button variant="outline" icon="bi-clock-history" size="sm" onClick={handleExportRiwayat}>
+            Ekspor Riwayat
+          </Button>
+          <Button variant="outline" icon="bi-download" size="sm" onClick={handleExport}>
+            Ekspor Anggota (CSV)
+          </Button>
+        </div>
       }
     >
       {/* Toast */}
@@ -306,7 +379,7 @@ export default function MembersPage() {
                         onClick={() => handleDelete(m.id, m.namaLengkap)}
                         className="flex-1 text-xs py-1.5 rounded-lg bg-red-50 dark:bg-red-950/30 text-red-600 font-semibold"
                       >
-                        Hapus
+                        Keluarkan
                       </button>
                     </div>
                   </div>
@@ -391,6 +464,80 @@ export default function MembersPage() {
             </a>
           </div>
         )}
+      </Modal>
+
+      {/* Modal tambah anggota manual */}
+      <Modal
+        open={addOpen}
+        onClose={() => setAddOpen(false)}
+        title="Tambah Anggota (Manual)"
+        size="md"
+        footer={
+          <>
+            <Button variant="outline" onClick={() => setAddOpen(false)}>Batal</Button>
+            <Button variant="primary" loading={addSaving} onClick={handleAddMember} icon="bi-person-plus">
+              Tambahkan
+            </Button>
+          </>
+        }
+      >
+        <div className="space-y-4">
+          <p className="text-sm text-[#475569] dark:text-slate-400">
+            Tambahkan mahasiswa sebagai anggota langsung, tanpa melalui form open recruitment.
+          </p>
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Cari Mahasiswa (nama/NIM/email)</label>
+            <input
+              value={mhsQuery}
+              onChange={(e) => { setMhsQuery(e.target.value); setSelectedMhs(null); }}
+              placeholder="Ketik minimal 2 huruf..."
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+            />
+            {mhsLoading && <p className="text-xs text-slate-500 mt-1">Mencari...</p>}
+            {mhsResults.length > 0 && !selectedMhs && (
+              <div className="mt-2 border border-slate-200 dark:border-slate-700 rounded-lg max-h-44 overflow-auto divide-y divide-slate-100 dark:divide-slate-800">
+                {mhsResults.map((m) => (
+                  <button
+                    key={String(m.id)}
+                    type="button"
+                    disabled={m.sudah_anggota}
+                    onClick={() => { setSelectedMhs({ id: m.id, nama_lengkap: m.nama_lengkap, nim: m.nim }); setMhsQuery(`${m.nama_lengkap} (${m.nim || "-"})`); }}
+                    className="w-full text-left px-3 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <span className="font-medium text-slate-800 dark:text-slate-100">{m.nama_lengkap}</span>
+                    <span className="text-xs text-slate-500 ml-2">{m.nim || ""} {m.prodi ? `• ${m.prodi}` : ""}</span>
+                    {m.sudah_anggota && <span className="ml-2 text-xs text-amber-600">(sudah anggota)</span>}
+                  </button>
+                ))}
+              </div>
+            )}
+            {selectedMhs && <p className="text-xs text-emerald-600 mt-1">Dipilih: {selectedMhs.nama_lengkap}</p>}
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Divisi</label>
+              <input value={addDivisi} onChange={(e) => setAddDivisi(e.target.value)} placeholder="Contoh: Humas"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Jabatan</label>
+              <input value={addJabatan} onChange={(e) => setAddJabatan(e.target.value)} placeholder="Contoh: Anggota/Koordinator"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Status Awal</label>
+            <select value={addStatus} onChange={(e) => setAddStatus(e.target.value as MemberStatus)}
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+              {(["aktif", "nonaktif", "alumni", "pending"] as MemberStatus[]).map((s) => (
+                <option key={s} value={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>
+              ))}
+            </select>
+          </div>
+        </div>
       </Modal>
     </AppShell>
   );

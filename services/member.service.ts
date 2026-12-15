@@ -3,10 +3,12 @@
 import type { Paginated } from "../types/common";
 import type {
   MemberEntity,
+  MemberStatus,
   MemberStats,
   MemberQuery,
   MemberUpdatePayload,
   MemberHistoryItem,
+  MemberActivityLog,
   MemberCard,
   RecruitmentForm,
   RecruitmentFormCreatePayload,
@@ -34,9 +36,13 @@ export interface MemberService {
   listMembers(params?: MemberQuery): Promise<Paginated<MemberEntity>>;
   getMemberById(id: string): Promise<MemberEntity>;
   updateMember(id: string, payload: MemberUpdatePayload): Promise<MemberEntity>;
-  deleteMember(id: string): Promise<void>;
+  deleteMember(id: string, payload?: { alasan?: string; catatan?: string }): Promise<void>;
   getMemberHistory(mahasiswaId: string): Promise<MemberHistoryItem[]>;
+  getMemberActivityLog(mahasiswaId: string): Promise<MemberActivityLog[]>;
+  getMemberHistoryReport(): Promise<MemberActivityLog[] & any[]>;
   getMemberStats(ukmId?: string): Promise<MemberStats>;
+  searchMahasiswaForMember(q: string): Promise<Array<{ id: number | string; nim?: string; nama_lengkap: string; email?: string; prodi?: string; sudah_anggota?: boolean }>>;
+  addMemberDirect(payload: { mahasiswa_id: number | string; divisi?: string; jabatan?: string; status?: MemberStatus; catatan?: string }): Promise<void>;
 
   // Kartu anggota
   getMemberCard(mahasiswaId: string): Promise<MemberCard | null>;
@@ -150,7 +156,7 @@ class MemberMockService implements MemberService {
     return { ...this.members[idx] };
   }
 
-  async deleteMember(id: string): Promise<void> {
+  async deleteMember(id: string, _payload?: { alasan?: string; catatan?: string }): Promise<void> {
     await delay();
     this.members = this.members.filter((x) => x.id !== id);
   }
@@ -158,6 +164,29 @@ class MemberMockService implements MemberService {
   async getMemberHistory(mahasiswaId: string): Promise<MemberHistoryItem[]> {
     await delay();
     return MOCK_MEMBER_HISTORY[mahasiswaId] ?? [];
+  }
+
+  async getMemberActivityLog(_mahasiswaId: string): Promise<MemberActivityLog[]> {
+    await delay();
+    return [];
+  }
+
+  async getMemberHistoryReport(): Promise<MemberActivityLog[] & any[]> {
+    await delay();
+    return [];
+  }
+
+  async searchMahasiswaForMember(q: string): Promise<Array<{ id: number | string; nim?: string; nama_lengkap: string; email?: string; prodi?: string; sudah_anggota?: boolean }>> {
+    await delay();
+    const s = q.toLowerCase();
+    return this.members
+      .filter((m) => m.namaLengkap.toLowerCase().includes(s) || m.nim.toLowerCase().includes(s) || m.email.toLowerCase().includes(s))
+      .slice(0, 10)
+      .map((m) => ({ id: m.mahasiswaId, nim: m.nim, nama_lengkap: m.namaLengkap, email: m.email, prodi: m.prodi, sudah_anggota: true }));
+  }
+
+  async addMemberDirect(_payload: { mahasiswa_id: number | string; divisi?: string; jabatan?: string; status?: MemberStatus; catatan?: string }): Promise<void> {
+    await delay();
   }
 
   async getMemberStats(_ukmId?: string): Promise<MemberStats> {
@@ -608,8 +637,8 @@ class MemberRealService implements MemberService {
     return this.getMemberById(id);
   }
 
-  async deleteMember(id: string): Promise<void> {
-    await api.delete(`/organizer/members/${id}`);
+  async deleteMember(id: string, payload?: { alasan?: string; catatan?: string }): Promise<void> {
+    await api.delete(`/organizer/members/${id}`, { data: payload || {} });
   }
 
   async getMemberHistory(mahasiswaId: string): Promise<MemberHistoryItem[]> {
@@ -619,6 +648,36 @@ class MemberRealService implements MemberService {
     } catch {
       return [];
     }
+  }
+
+  async getMemberActivityLog(mahasiswaId: string): Promise<MemberActivityLog[]> {
+    try {
+      const res = await api.get<{ riwayat?: MemberActivityLog[] }>(`/organizer/members/${mahasiswaId}`);
+      return Array.isArray(res.data?.riwayat) ? res.data.riwayat : [];
+    } catch {
+      return [];
+    }
+  }
+
+  async getMemberHistoryReport(): Promise<MemberActivityLog[] & any[]> {
+    try {
+      const res = await api.get<{ data?: any[] }>("/organizer/members/history");
+      return Array.isArray(res.data?.data) ? res.data.data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  async searchMahasiswaForMember(q: string): Promise<Array<{ id: number | string; nim?: string; nama_lengkap: string; email?: string; prodi?: string; sudah_anggota?: boolean }>> {
+    const res = await api.get<{ data: Array<{ id: number | string; nim?: string; nama_lengkap: string; email?: string; prodi?: string; sudah_anggota?: boolean }> }>(
+      "/organizer/members/search-mahasiswa",
+      { params: { q } }
+    );
+    return res.data?.data ?? [];
+  }
+
+  async addMemberDirect(payload: { mahasiswa_id: number | string; divisi?: string; jabatan?: string; status?: MemberStatus; catatan?: string }): Promise<void> {
+    await api.post("/organizer/members", payload);
   }
 
   async getMemberStats(): Promise<MemberStats> {

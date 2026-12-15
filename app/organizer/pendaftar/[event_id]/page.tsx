@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
@@ -90,6 +90,24 @@ export default function DetailPendaftarPage() {
   useEffect(() => {
     if (event_id) fetchData();
   }, [event_id]);
+
+  const handleExportPeserta = () => {
+    const rows = [
+      ["Nama","Email","Telepon","NIM/Prodi","Kode Tiket","Status Pembayaran","Status Kehadiran","Predikat"],
+      ...filteredPendaftar.map((p) => [
+        p.nama_peserta, p.email_peserta, p.telepon_peserta || "", p.nim || p.prodi || "", p.kode_unik,
+        p.status_pembayaran, p.status_kehadiran, p.sertifikat_predikat || ""
+      ]),
+    ];
+    const csv = "\uFEFF" + rows.map((r) => r.map((v) => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `laporan-peserta-event-${global_decoded_id}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const handleDelete = async (id: number) => {
     Swal.fire({
@@ -321,6 +339,14 @@ export default function DetailPendaftarPage() {
               <i className="bi bi-arrow-left" aria-hidden="true" />
               <span>Kembali</span>
             </Link>
+            <button
+              type="button"
+              onClick={handleExportPeserta}
+              className="inline-flex items-center justify-center gap-2 text-sm font-medium px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            >
+              <i className="bi bi-download" aria-hidden="true" />
+              <span>Ekspor CSV</span>
+            </button>
             <Link
               href={`/organizer/pendaftar/${event_id}/scan`}
               className="inline-flex items-center justify-center gap-2 text-sm font-medium px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-colors"
@@ -366,3 +392,4 @@ export default function DetailPendaftarPage() {
     </DashboardLayout>
   );
 }
+

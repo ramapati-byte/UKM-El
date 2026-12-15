@@ -60,6 +60,20 @@ export interface MemberHistoryItem {
   status: MemberStatus;
 }
 
+export interface MemberActivityLog {
+  id: number | string;
+  aksi: string;
+  statusSebelum?: string | null;
+  statusSesudah?: string | null;
+  jabatan?: string | null;
+  divisi?: string | null;
+  periodeMulai?: string | null;
+  periodeSelesai?: string | null;
+  catatan?: string | null;
+  createdAt: string;
+  ukmNama?: string;
+}
+
 // ─── Kartu Anggota ───────────────────────────────────────
 
 export interface MemberCard {

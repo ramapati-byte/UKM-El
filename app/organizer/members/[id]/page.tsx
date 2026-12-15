@@ -11,7 +11,7 @@ import MemberHistoryTimeline from "../../../../components/members/MemberHistoryT
 import LoadingSkeleton from "../../../../components/ui/LoadingSkeleton";
 import ErrorState from "../../../../components/ui/ErrorState";
 import { memberService } from "../../../../services/member.service";
-import type { MemberEntity, MemberHistoryItem, MemberStatus } from "../../../../types/member";
+import type { MemberEntity, MemberHistoryItem, MemberActivityLog, MemberStatus } from "../../../../types/member";
 
 export default function MemberDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -19,9 +19,11 @@ export default function MemberDetailPage() {
 
   const [member, setMember]   = useState<MemberEntity | null>(null);
   const [history, setHistory] = useState<MemberHistoryItem[]>([]);
+  const [activityLog, setActivityLog] = useState<MemberActivityLog[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError]     = useState<string | null>(null);
   const [saving, setSaving]   = useState(false);
+  const [removing, setRemoving] = useState(false);
   const [editStatus, setEditStatus] = useState<MemberStatus>("aktif");
   const [toast, setToast]     = useState<{ msg: string; type: "success" | "danger" } | null>(null);
 
@@ -34,13 +36,15 @@ export default function MemberDetailPage() {
     setLoading(true);
     setError(null);
     try {
-      const [m] = await Promise.all([
-        memberService.getMemberById(id),
-      ]);
+      const m = await memberService.getMemberById(id);
       setMember(m);
       setEditStatus(m.status);
-      const hist = await memberService.getMemberHistory(m.mahasiswaId);
+      const [hist, logs] = await Promise.all([
+        memberService.getMemberHistory(m.mahasiswaId),
+        memberService.getMemberActivityLog(m.mahasiswaId),
+      ]);
       setHistory(hist);
+      setActivityLog(logs);
     } catch {
       setError("Gagal memuat data anggota.");
     } finally {
@@ -56,11 +60,29 @@ export default function MemberDetailPage() {
     try {
       const updated = await memberService.updateMember(member.id, { status: editStatus });
       setMember(updated);
+      const logs = await memberService.getMemberActivityLog(member.mahasiswaId);
+      setActivityLog(logs);
       showToast("Status berhasil diperbarui.");
     } catch {
       showToast("Gagal memperbarui status.", "danger");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleRemove = async () => {
+    if (!member) return;
+    const alasan = window.prompt(`Keluarkan ${member.namaLengkap} dari keanggotaan?\nAlasan/catatan (opsional):`, "");
+    if (alasan === null) return;
+    setRemoving(true);
+    try {
+      await memberService.deleteMember(member.id, { alasan: alasan || undefined, catatan: alasan || undefined });
+      showToast("Anggota dikeluarkan. Riwayat tersimpan.");
+      router.push("/organizer/members");
+    } catch {
+      showToast("Gagal mengeluarkan anggota.", "danger");
+    } finally {
+      setRemoving(false);
     }
   };
 
@@ -149,6 +171,15 @@ export default function MemberDetailPage() {
               >
                 Simpan Perubahan
               </Button>
+              <Button
+                variant="danger"
+                loading={removing}
+                onClick={handleRemove}
+                className="w-full"
+                icon="bi-person-dash"
+              >
+                Keluarkan Anggota
+              </Button>
             </CardBody>
           </Card>
         </div>
@@ -198,6 +229,42 @@ export default function MemberDetailPage() {
             </CardHeader>
             <CardBody>
               <MemberHistoryTimeline history={history} />
+            </CardBody>
+          </Card>
+
+          {/* Log keluar/masuk anggota */}
+          <Card>
+            <CardHeader>
+              <CardTitle icon="bi-journal-text">Riwayat Keluar/Masuk</CardTitle>
+            </CardHeader>
+            <CardBody>
+              {activityLog.length === 0 ? (
+                <p className="text-sm text-[#475569] dark:text-slate-400">Belum ada riwayat keluar/masuk.</p>
+              ) : (
+                <div className="space-y-3">
+                  {activityLog.map((log) => (
+                    <div key={String(log.id)} className="rounded-lg border border-slate-200 dark:border-slate-700 p-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 capitalize">
+                          {log.aksi === "keluar" ? "Dikeluarkan/Keluar" : log.aksi === "masuk" ? "Masuk/Diterima" : "Update"}
+                        </p>
+                        <p className="text-xs text-[#475569] dark:text-slate-400">
+                          {new Date(log.createdAt).toLocaleString("id-ID")}
+                        </p>
+                      </div>
+                      <p className="text-xs text-[#475569] dark:text-slate-400 mt-1">
+                        {log.divisi || "-"} {log.jabatan ? `• ${log.jabatan}` : ""} {log.ukmNama ? `• ${log.ukmNama}` : ""}
+                      </p>
+                      {(log.statusSebelum || log.statusSesudah) && (
+                        <p className="text-xs mt-1 text-slate-700 dark:text-slate-300">
+                          Status: {log.statusSebelum || "-"} → {log.statusSesudah || "-"}
+                        </p>
+                      )}
+                      {log.catatan && <p className="text-sm mt-2 text-slate-700 dark:text-slate-200">{log.catatan}</p>}
+                    </div>
+                  ))}
+                </div>
+              )}
             </CardBody>
           </Card>
         </div>

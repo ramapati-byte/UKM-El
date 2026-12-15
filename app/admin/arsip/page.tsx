@@ -60,6 +60,14 @@ export default function BemArchivePage() {
       .catch(() => setData([]));
   }, []);
 
+  const handleExport = () => {
+    const header = ["Kode Arsip","Judul","Kategori","Tahun","Penyelenggara","Status","Tanggal"];
+    const body = filtered.map((r) => [r.kode, r.judul, r.kategori, r.tahun, r.penyelenggaraAsal, r.statusArsip, formatDateShort(r.tanggalArsip)]);
+    const csv = "\uFEFF" + [header, ...body].map((r) => r.map((v) => '"' + String(v ?? "").replace(/"/g,'""') + '"').join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="laporan-arsip-bem.csv"; a.click(); URL.revokeObjectURL(url);
+  };
+
   const filtered = data.filter((item) => {
     const matchSearch =
       search === "" ||
