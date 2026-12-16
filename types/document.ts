@@ -43,6 +43,11 @@ export interface DocumentVersion {
   catatan?: string;
 }
 
+export interface CreateDocumentFolderInput {
+  nama: string;
+  parentId?: string | null;
+}
+
 export interface DocumentService {
   listFolders(ukmId?: string): Promise<DocumentFolder[]>;
   listDocuments(params?: DocumentQuery): Promise<{ data: DocumentEntity[]; total: number }>;
@@ -51,4 +56,5 @@ export interface DocumentService {
   download(id: string): Promise<Blob>;
   delete(id: string): Promise<void>;
   listVersions(documentId: string): Promise<DocumentVersion[]>;
+  createFolder(input: CreateDocumentFolderInput): Promise<DocumentFolder>;
 }

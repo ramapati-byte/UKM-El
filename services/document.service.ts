@@ -1,6 +1,7 @@
 // services/document.service.ts — Kontrak & adapter Dokumen (FE-8)
 
 import type {
+  CreateDocumentFolderInput,
   DocumentFolder,
   DocumentEntity,
   DocumentQuery,
@@ -44,14 +45,28 @@ class DocumentMockService implements DocumentService {
 
   async upload(formData: FormData): Promise<DocumentEntity> {
     const id = `doc-${Date.now()}`;
+    const file = formData.get("file");
+    let fileUrl = `/uploads/documents/${id}.pdf`;
+    let ukuranFile = 102400;
+
+    if (file instanceof File) {
+      ukuranFile = file.size;
+      fileUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result ?? ""));
+        reader.onerror = () => reject(reader.error ?? new Error("Gagal membaca berkas"));
+        reader.readAsDataURL(file);
+      });
+    }
+
     const doc: DocumentEntity = {
       id,
       judul: formData.get("judul")?.toString() ?? "Dokumen baru",
       tipe: (formData.get("tipe")?.toString() as DocumentType) || "lainnya",
-      fileUrl: `/uploads/documents/${id}.pdf`,
-      ukuranFile: 102400,
+      fileUrl,
+      ukuranFile,
       versi: 1,
-      folderId: formData.get("folderId")?.toString() ?? undefined,
+      folderId: formData.get("folderId")?.toString() || null,
       ukmId: "ukm-bem",
       diunggahOleh: "user-001",
       diunggahPada: new Date().toISOString(),
@@ -61,7 +76,13 @@ class DocumentMockService implements DocumentService {
     return doc;
   }
 
-  async download(_id: string): Promise<Blob> {
+  async download(id: string): Promise<Blob> {
+    const doc = this.documents.find((item) => item.id === id);
+    if (!doc?.fileUrl) throw new Error("Dokumen tidak ditemukan");
+    if (doc.fileUrl.startsWith("data:")) {
+      const response = await fetch(doc.fileUrl);
+      return response.blob();
+    }
     return new Blob(["File content"], { type: "application/pdf" });
   }
 
@@ -73,6 +94,18 @@ class DocumentMockService implements DocumentService {
 
   async listVersions(documentId: string): Promise<DocumentVersion[]> {
     return this.versions.filter((v) => v.documentId === documentId);
+  }
+
+  async createFolder(input: CreateDocumentFolderInput): Promise<DocumentFolder> {
+    const folder: DocumentFolder = {
+      id: `fold-${Date.now()}`,
+      nama: input.nama,
+      parentId: input.parentId ?? null,
+      ukmId: "ukm-bem",
+      createdAt: new Date().toISOString(),
+    };
+    this.folders.push(folder);
+    return folder;
   }
 }
 
@@ -155,7 +188,7 @@ class DocumentRealService implements DocumentService {
   }
 
   async detail(id: string): Promise<DocumentEntity> {
-    const { data } = await this.listDocuments({ limit: 200 });
+    const { data } = await this.listDocuments({ limit: 1000 });
     const found = data.find((d) => d.id === id);
     if (!found) throw new Error(`Dokumen #${id} tidak ditemukan`);
     return found;
@@ -198,6 +231,20 @@ class DocumentRealService implements DocumentService {
         diunggahPada: doc.diunggahPada,
       },
     ];
+  }
+
+  async createFolder(input: CreateDocumentFolderInput): Promise<DocumentFolder> {
+    const res = await api.post<{ id: number | string }>("/organizer/documents/folders", {
+      nama: input.nama,
+      parentId: input.parentId ? Number(input.parentId) : null,
+    });
+    return {
+      id: String(res.data?.id),
+      nama: input.nama,
+      parentId: input.parentId ?? null,
+      ukmId: "ukm-default",
+      createdAt: new Date().toISOString(),
+    };
   }
 }
 
