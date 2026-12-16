@@ -29,7 +29,6 @@ interface UserData {
 
 interface OrganizerStats {
   active_events?: number;
-  draft_events?: number;
   tickets_sold?: number;
   estimated_revenue?: number;
 }
@@ -39,7 +38,6 @@ interface RecentEvent {
   judul: string;
   tanggal_waktu: string;
   total_registrants: number;
-  status: string;
 }
 
 export default function OrganizerDashboard() {
@@ -172,20 +170,6 @@ export default function OrganizerDashboard() {
       ),
     },
     {
-      key: "status",
-      header: "Status",
-      align: "center",
-      render: (ev) => (
-        <Badge
-          variant={ev.status === "approved" ? "success" : "warning"}
-          size="sm"
-          dot
-        >
-          {ev.status === "approved" ? "PUBLISHED" : "DRAFT"}
-        </Badge>
-      ),
-    },
-    {
       key: "aksi",
       header: "Aksi",
       align: "right",
@@ -276,21 +260,13 @@ export default function OrganizerDashboard() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
           <StatCard
-            title="Event Aktif"
+            title="Total Event"
             value={stats?.active_events ?? 0}
             icon="bi-calendar-event"
             variant="primary"
-            subtitle="Event yang telah dipublikasikan"
-            loading={isLoading}
-          />
-          <StatCard
-            title="Event Draft"
-            value={stats?.draft_events ?? 0}
-            icon="bi-file-earmark-text"
-            variant="secondary"
-            subtitle="Event yang belum dipublikasikan"
+            subtitle="Seluruh event yang dikelola"
             loading={isLoading}
           />
           <StatCard

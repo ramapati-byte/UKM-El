@@ -13,7 +13,6 @@ import Tabs from "@/components/ui/Tabs";
 import LoadingSkeleton from "@/components/ui/LoadingSkeleton";
 import EmptyState from "@/components/ui/EmptyState";
 import EventStatCards from "@/components/events/EventStatCards";
-import EventStatusBadge from "@/components/events/EventStatusBadge";
 import CommitteeTable from "@/components/events/CommitteeTable";
 import CommitteeFormModal from "@/components/events/CommitteeFormModal";
 import AttendanceSummary from "@/components/events/AttendanceSummary";
@@ -174,7 +173,7 @@ export default function EventDetailHubPage() {
       ]}
       actions={
         <div className="flex flex-wrap items-center gap-2">
-          {event.visibility === "public" && event.status === "approved" && (
+          {event.visibility === "public" && (
             <Link href={`/events/${event.id}`} target="_blank">
               <Button variant="outline" size="sm" icon="bi-box-arrow-up-right">
                 Halaman Publik
@@ -238,9 +237,6 @@ export default function EventDetailHubPage() {
                         <span className="text-xs font-semibold">Belum ada poster</span>
                       </div>
                     )}
-                    <div className="absolute top-3 left-3">
-                      <EventStatusBadge status={event.status} size="sm" />
-                    </div>
                   </div>
 
                   {/* Informasi Detail */}

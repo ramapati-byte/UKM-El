@@ -6,7 +6,6 @@ import React from "react";
 import Link from "next/link";
 import Modal from "../ui/Modal";
 import Button from "../ui/Button";
-import EventStatusBadge from "./EventStatusBadge";
 import type { CalendarEvent } from "../../types/event";
 import { formatDateLong, formatTime } from "../../lib/format";
 
@@ -48,13 +47,12 @@ export default function EventDetailDrawer({
       }
     >
       <div className="space-y-4">
-        {/* Header: UKM & Status */}
+        {/* Header: UKM */}
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
             <i className="bi bi-building" aria-hidden="true" />
             {event.ukm_name}
           </span>
-          <EventStatusBadge status={event.status} size="sm" />
         </div>
 
         {/* Judul Event */}

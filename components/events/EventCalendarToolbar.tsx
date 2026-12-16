@@ -17,16 +17,7 @@ interface EventCalendarToolbarProps {
   onToday: () => void;
   selectedUkm: string;
   onUkmChange: (ukmId: string) => void;
-  selectedStatus: string;
-  onStatusChange: (status: string) => void;
 }
-
-const STATUS_OPTIONS = [
-  { value: "", label: "Semua Status" },
-  { value: "approved", label: "Disetujui" },
-  { value: "pending", label: "Menunggu" },
-  { value: "draft", label: "Draft" },
-];
 
 export default function EventCalendarToolbar({
   currentDate,
@@ -35,8 +26,6 @@ export default function EventCalendarToolbar({
   onNext,
   onPrev,
   onToday,
-  selectedStatus,
-  onStatusChange,
 }: EventCalendarToolbarProps) {
   return (
     <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 p-4 bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-white/[0.08] rounded-2xl shadow-2xs">
@@ -73,7 +62,7 @@ export default function EventCalendarToolbar({
         </h2>
       </div>
 
-      {/* Sisi Kanan: Switcher Mode, Filter Status, & Tombol Buat */}
+      {/* Sisi Kanan: Switcher Mode & Tombol Buat */}
       <div className="flex flex-wrap items-center gap-2.5">
         <div className="inline-flex rounded-xl border border-slate-400 dark:border-slate-700 p-0.5 bg-slate-50 dark:bg-slate-800">
           <button
@@ -101,19 +90,6 @@ export default function EventCalendarToolbar({
             <span>Minggu</span>
           </button>
         </div>
-
-        {/* Filter Status */}
-        <select
-          value={selectedStatus}
-          onChange={(e) => onStatusChange(e.target.value)}
-          className="text-xs font-medium px-3 py-2 rounded-xl border border-slate-400 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer"
-        >
-          {STATUS_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
 
         {/* Tombol Buat Event Baru */}
         <Link href="/organizer/create-event">

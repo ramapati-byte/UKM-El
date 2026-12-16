@@ -323,7 +323,7 @@ export function saveMockEvent(event: Partial<EventEntity> & { title: string }): 
     price: event.price || 0,
     penalty_amount: event.penalty_amount || 0,
     max_participants: event.max_participants || 0,
-    status: event.status || "draft",
+    status: event.status || "approved",
     created_by: 1,
     organizer_name: "BEM El Rahma",
     created_at: new Date().toISOString(),
@@ -340,17 +340,10 @@ export function deleteMockEvent(id: number): boolean {
   return mockEvents.length < initial;
 }
 
-export function updateMockEventStatus(id: number, status: EventEntity["status"]): boolean {
-  const e = mockEvents.find((x) => x.id === id);
-  if (!e) return false;
-  e.status = status;
-  return true;
-}
-
 // ─── Kalender Helper ─────────────────────────────────────
 
 export function getMockCalendarEvents(from?: string, to?: string, ukm_id?: string): CalendarEvent[] {
-  let list = mockEvents.filter((e) => e.status !== "rejected" && e.status !== "cancelled");
+  let list = mockEvents.filter((e) => e.status !== "cancelled");
 
   if (ukm_id) {
     list = list.filter((e) => e.ukm_id === ukm_id);
@@ -367,11 +360,7 @@ export function getMockCalendarEvents(from?: string, to?: string, ukm_id?: strin
   }
 
   return list.map((e) => {
-    let color: CalendarEvent["color_token"] = "primary";
-    if (e.status === "draft") color = "warning";
-    else if (e.status === "pending") color = "info";
-    else if (e.status === "approved") color = "success";
-    else if (e.status === "completed") color = "secondary";
+    const color: CalendarEvent["color_token"] = "primary";
 
     return {
       id: e.id,
@@ -397,7 +386,7 @@ export function checkMockConflict(req: ConflictCheckRequest): ConflictCheckResul
 
   for (const existing of mockEvents) {
     if (req.exclude_event_id && existing.id === req.exclude_event_id) continue;
-    if (existing.status === "rejected" || existing.status === "cancelled") continue;
+    if (existing.status === "cancelled") continue;
 
     const existStart = new Date(existing.starts_at);
     const existEnd = existing.ends_at ? new Date(existing.ends_at) : null;

@@ -6,8 +6,6 @@ export type EventPermission =
   | "event.create"
   | "event.edit"
   | "event.delete"
-  | "event.approve"
-  | "event.reject"
   | "event.calendar.view_all"
   | "event.committee.manage"
   | "event.lpj.submit"
@@ -104,7 +102,7 @@ export interface PermissionContext {
 const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
   superadmin: [
     // Event
-    "event.view", "event.create", "event.edit", "event.delete", "event.approve", "event.reject",
+    "event.view", "event.create", "event.edit", "event.delete",
     "event.calendar.view_all", "event.committee.manage", "event.lpj.submit", "event.lpj.review",
     "event.certificate.manage", "event.attendance.scan", "event.finance.view",
     // UKM

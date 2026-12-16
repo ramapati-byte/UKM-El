@@ -6,7 +6,6 @@ import DashboardLayout from "@/components/DashboardLayout";
 import api from "@/lib/api";
 import { clearSession, getStoredUser, subscribeSessionChange } from "@/lib/session";
 import StatCard from "@/components/ui/StatCard";
-import Callout from "@/components/ui/Callout";
 import Button from "@/components/ui/Button";
 import LoadingSkeleton from "@/components/ui/LoadingSkeleton";
 import Card, { CardBody, CardHeader, CardTitle } from "@/components/ui/Card";
@@ -27,7 +26,6 @@ interface AdminStats {
   total_students?: number;
   active_organizers?: number;
   published_events?: number;
-  pending_events?: number;
 }
 
 export default function AdminDashboard() {
@@ -99,8 +97,6 @@ export default function AdminDashboard() {
     }
   };
 
-  const pendingEvents = stats?.pending_events ?? 0;
-
   return (
     <DashboardLayout
       user={user}
@@ -168,32 +164,20 @@ export default function AdminDashboard() {
               subtitle="Akun penyelenggara aktif"
             />
             <StatCard
-              title="Event Publikasi"
-              value={stats?.published_events ?? 0}
-              icon="bi-check-circle"
-              variant="success"
-              subtitle="Telah disetujui & tayang"
+              title="Total Mahasiswa"
+              value={stats?.total_students ?? 0}
+              icon="bi-mortarboard"
+              variant="info"
+              subtitle="Seluruh akun mahasiswa terdaftar"
             />
             <StatCard
-              title="Menunggu Persetujuan"
-              value={pendingEvents}
-              icon="bi-clock-history"
-              variant="warning"
-              subtitle="Proposal event draft"
+              title="Event Terdaftar"
+              value={stats?.published_events ?? 0}
+              icon="bi-calendar-check"
+              variant="success"
+              subtitle="Seluruh event yang dikelola"
             />
           </div>
-        )}
-
-        {!isLoading && pendingEvents > 0 && (
-          <Callout variant="warning" title="Perlu Persetujuan">
-            Ada <b>{pendingEvents}</b> event BEM yang menunggu persetujuan admin pusat.{" "}
-            <Link
-              href="/admin/events"
-              className="font-semibold underline underline-offset-2"
-            >
-              Tinjau sekarang
-            </Link>
-          </Callout>
         )}
 
         {/* Ringkasan Organisasi BEM & Menu Pengawasan */}
@@ -222,15 +206,15 @@ export default function AdminDashboard() {
               </div>
               <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/40">
                 <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                  Event Disetujui
+                  Event Terdaftar
                 </span>
                 <Badge variant="success">{stats?.published_events ?? 0}</Badge>
               </div>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/40">
-                <span className="text-xs font-semibold text-amber-800 dark:text-amber-300">
-                  Menunggu Approval Pusat
+              <div className="flex items-center justify-between p-3 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/40">
+                <span className="text-xs font-semibold text-sky-800 dark:text-sky-300">
+                  Total Mahasiswa
                 </span>
-                <Badge variant="warning">{pendingEvents}</Badge>
+                <Badge variant="info">{stats?.total_students ?? 0}</Badge>
               </div>
             </CardBody>
           </Card>
@@ -246,9 +230,9 @@ export default function AdminDashboard() {
               >
                 <i className="bi bi-calendar-check text-2xl text-blue-600 dark:text-blue-400" aria-hidden="true" />
                 <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">
-                  Approval Event
+                  Kelola Event
                 </span>
-                <span className="text-[10px] text-[#475569]">Tinjau proposal</span>
+                <span className="text-[10px] text-[#475569]">Kelola data event</span>
               </Link>
               <Link
                 href="/admin/ranking"

@@ -239,10 +239,6 @@ export class EventRealService implements EventService {
     await api.delete(`/events/${id}`);
   }
 
-  async updateStatus(id: number, status: EventStatus): Promise<void> {
-    await api.patch(`/events/${id}/status`, { status });
-  }
-
   async getCalendar(from?: string, to?: string): Promise<CalendarEvent[]> {
     // Mode real: Ambil semua event yang dapat diakses dan petakan ke kalender
     try {
@@ -259,10 +255,7 @@ export class EventRealService implements EventService {
       }
 
       return list.map((w) => {
-        let color: CalendarEvent["color_token"] = "primary";
-        if (w.status === "draft") color = "warning";
-        else if (w.status === "approved") color = "success";
-        else if (w.status === "rejected") color = "danger";
+        const color: CalendarEvent["color_token"] = "primary";
 
         return {
           id: w.id,
@@ -273,7 +266,7 @@ export class EventRealService implements EventService {
           room_name: w.lokasi,
           ukm_id: w.ukm_penyelenggara || "bem-el-rahma",
           ukm_name: w.ukm_penyelenggara || "BEM El Rahma",
-          status: (w.status as EventStatus) || "draft",
+          status: (w.status as EventStatus) || "approved",
           color_token: color,
         };
       });
@@ -425,7 +418,7 @@ export class EventRealService implements EventService {
     try {
       const res = await api.get(`/events/${id}`);
       const entity = mapWorkshopToEntity(res.data);
-      if (entity.status !== "approved" || entity.visibility !== "public") {
+      if (entity.visibility !== "public") {
         return null;
       }
       return entity;

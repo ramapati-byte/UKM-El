@@ -6,7 +6,6 @@ import type {
   EventQuery,
   EventCreatePayload,
   EventUpdatePayload,
-  EventStatus,
   CalendarEvent,
   ConflictCheckRequest,
   ConflictCheckResult,
@@ -27,7 +26,6 @@ export interface EventService {
   create(payload: EventCreatePayload): Promise<EventEntity>;
   update(id: number, payload: EventUpdatePayload): Promise<EventEntity>;
   delete(id: number): Promise<void>;
-  updateStatus(id: number, status: EventStatus): Promise<void>;
   getCalendar(from?: string, to?: string, ukm_id?: string): Promise<CalendarEvent[]>;
   checkConflict(req: ConflictCheckRequest): Promise<ConflictCheckResult>;
   getRooms(): Promise<Room[]>;

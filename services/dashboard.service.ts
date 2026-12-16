@@ -50,15 +50,14 @@ class DashboardRealService implements DashboardService {
             total_students?: number;
             active_organizers?: number;
             published_events?: number;
-            pending_events?: number;
           };
         }>("/admin/dashboard/stats");
         const s = res.data?.stats || {};
         return {
           totalAnggota: Number(s.active_students ?? s.total_students ?? 0),
-          totalKegiatan: Number((s.published_events ?? 0) + (s.pending_events ?? 0)),
+          totalKegiatan: Number(s.published_events ?? 0),
           totalAnggaran: 0,
-          tugasTertunda: Number(s.pending_events ?? 0),
+          tugasTertunda: 0,
           ukmId,
         };
       } catch {
@@ -69,7 +68,6 @@ class DashboardRealService implements DashboardService {
     const res = await api.get<{
       stats?: {
         active_events?: number;
-        draft_events?: number;
         tickets_sold?: number;
         estimated_revenue?: number;
       };
@@ -77,9 +75,9 @@ class DashboardRealService implements DashboardService {
     const s = res.data?.stats || {};
     return {
       totalAnggota: Number(s.tickets_sold ?? 0),
-      totalKegiatan: Number((s.active_events ?? 0) + (s.draft_events ?? 0)),
+      totalKegiatan: Number(s.active_events ?? 0),
       totalAnggaran: Number(s.estimated_revenue ?? 0),
-      tugasTertunda: Number(s.draft_events ?? 0),
+      tugasTertunda: 0,
       ukmId,
     };
   }
@@ -129,16 +127,8 @@ class DashboardRealService implements DashboardService {
 
     if (evRes.status === "fulfilled") {
       for (const ev of evRes.value.data?.data ?? []) {
-        if (ev.status === "draft") {
-          tasks.push({
-            id: `ev-draft-${ev.id}`,
-            judul: `Tinjau/Ajukan Event: ${ev.judul}`,
-            deadline: ev.tanggal_waktu,
-            prioritas: "tinggi",
-            status: "belum",
-          });
-        } else if (
-          ev.status === "approved" &&
+        if (ev.status === "cancelled") continue;
+        if (
           new Date(ev.tanggal_waktu) < new Date() &&
           (!ev.lpj_data || ev.lpj_data.status === "draft")
         ) {

@@ -80,7 +80,6 @@ export default function EventReportExport({
           <tr><td class="label">Waktu Pelaksanaan</td><td>${formatDateLong(event.starts_at)} • ${formatDateTime(event.starts_at)}</td></tr>
           <tr><td class="label">Lokasi / Ruangan</td><td>${event.location} ${event.room_name ? `(${event.room_name})` : ""}</td></tr>
           <tr><td class="label">Tipe & Biaya</td><td>${event.type === "free" ? "Gratis" : formatRupiah(event.price)}</td></tr>
-          <tr><td class="label">Status Event</td><td><span class="badge badge-success">${event.status}</span></td></tr>
         </table>
 
         <div class="section-title">2. REALISASI PESERTA & PRESENSI</div>
@@ -198,7 +197,6 @@ export default function EventReportExport({
       ["Lokasi", event.location],
       ["Ruangan", event.room_name || "-"],
       ["Biaya", event.type === "free" ? "Gratis" : event.price],
-      ["Status", event.status],
       [""],
       ["STATISTIK PESERTA"],
       ["Total Pendaftar", event.counts?.registrants || 0],

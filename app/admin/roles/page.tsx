@@ -12,7 +12,7 @@ import { getPermissions, type UserRole, type Permission } from "@/lib/permission
 const ALL_ROLES: UserRole[] = ["superadmin", "penyelenggara", "mahasiswa"];
 
 const ALL_PERMISSIONS: Permission[] = [
-  "event.view", "event.create", "event.edit", "event.delete", "event.approve", "event.reject",
+  "event.view", "event.create", "event.edit", "event.delete",
   "ukm.view", "ukm.create", "ukm.edit", "ukm.verify",
   "letter.view", "letter.create", "letter.edit",
   "finance.view", "finance.create", "finance.approve",

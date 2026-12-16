@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
-import { getBackendBaseUrl, resolveUploadUrl } from "@/lib/axios";
+import { resolveUploadUrl } from "@/lib/axios";
 import api from "@/lib/api";
 import { clearSession, getStoredUser, subscribeSessionChange } from "@/lib/session";
 import DashboardLayout from "@/components/DashboardLayout";
@@ -16,7 +16,6 @@ import Card, {
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
-import Tabs from "@/components/ui/Tabs";
 import DataTable, { type Column } from "@/components/ui/DataTable";
 import Pagination from "@/components/ui/Pagination";
 
@@ -30,7 +29,6 @@ interface Event {
   visibilitas: "public" | "internal";
   tipe_event: "gratis" | "berbayar";
   harga: number;
-  status: "draft" | "approved" | "rejected";
   ukm_penyelenggara: string | null;
   nama_penyelenggara: string | null;
   created_at: string;
@@ -51,8 +49,6 @@ export default function ManageEventsPage() {
   const [events, setEvents] = useState<Event[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [loadingData, setLoadingData] = useState(true);
-  const [activeTab, setActiveTab] = useState<"pending" | "all">("pending");
-  const [actionLoadingId, setActionLoadingId] = useState<number | null>(null);
 
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
@@ -80,77 +76,6 @@ export default function ManageEventsPage() {
     clearSession();
     if (typeof window !== "undefined") {
       window.location.replace("/login/admin");
-    }
-  };
-
-  const handleApprove = async (id: number) => {
-    setActionLoadingId(id);
-    try {
-      await api.patch(`/events/${id}/status`, { status: "approved" });
-      Swal.fire({
-        icon: "success",
-        title: "Disetujui!",
-        text: "Event berhasil disetujui dan telah dipublikasikan.",
-        timer: 1500,
-        showConfirmButton: false,
-      });
-      setEvents((prev) =>
-        prev.map((e) =>
-          e.id === id ? { ...e, status: "approved" as const } : e
-        )
-      );
-    } catch (err) {
-      console.error(err);
-      const apiErr = err as ApiErr;
-      Swal.fire(
-        "Gagal",
-        apiErr.response?.data?.message || "Gagal menyetujui event.",
-        "error"
-      );
-    } finally {
-      setActionLoadingId(null);
-    }
-  };
-
-  const handleReject = async (id: number) => {
-    const confirmReject = await Swal.fire({
-      title: "Tolak Event ini?",
-      text: "Event akan ditolak dan tidak akan ditampilkan pada katalog mahasiswa.",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#d33",
-      cancelButtonColor: "#3085d6",
-      confirmButtonText: "Ya, Tolak!",
-      cancelButtonText: "Batal",
-    });
-
-    if (!confirmReject.isConfirmed) return;
-
-    setActionLoadingId(id);
-    try {
-      await api.patch(`/events/${id}/status`, { status: "rejected" });
-      Swal.fire({
-        icon: "info",
-        title: "Ditolak",
-        text: "Status event telah diubah menjadi ditolak.",
-        timer: 1500,
-        showConfirmButton: false,
-      });
-      setEvents((prev) =>
-        prev.map((e) =>
-          e.id === id ? { ...e, status: "rejected" as const } : e
-        )
-      );
-    } catch (err) {
-      console.error(err);
-      const apiErr = err as ApiErr;
-      Swal.fire(
-        "Gagal",
-        apiErr.response?.data?.message || "Gagal menolak event.",
-        "error"
-      );
-    } finally {
-      setActionLoadingId(null);
     }
   };
 
@@ -220,9 +145,7 @@ export default function ManageEventsPage() {
     );
   });
 
-  const pendingEvents = searchedEvents.filter((e) => e.status === "draft");
-  const displayEvents =
-    activeTab === "pending" ? pendingEvents : searchedEvents;
+  const displayEvents = searchedEvents;
 
   const totalPages = Math.ceil(displayEvents.length / itemsPerPage);
   const paginatedEvents = displayEvents.slice(
@@ -342,65 +265,11 @@ export default function ManageEventsPage() {
       },
     },
     {
-      key: "status",
-      header: "Status",
-      align: "center",
-      render: (event) => {
-        const variant =
-          event.status === "approved"
-            ? "success"
-            : event.status === "rejected"
-            ? "danger"
-            : "warning";
-        const label =
-          event.status === "approved"
-            ? "Disetujui"
-            : event.status === "rejected"
-            ? "Ditolak"
-            : "Draft";
-        return (
-          <Badge variant={variant} size="sm" dot>
-            {label}
-          </Badge>
-        );
-      },
-    },
-    {
       key: "aksi",
       header: "Kontrol Aksi",
       align: "center",
       render: (event) => (
-        <div className="flex items-center justify-center gap-2">
-          {event.status === "draft" ? (
-            <>
-              <Button
-                variant="primary"
-                size="sm"
-                icon="bi-check-lg"
-                loading={actionLoadingId === event.id}
-                disabled={actionLoadingId === event.id}
-                onClick={() => handleApprove(event.id)}
-                title="Setujui Event"
-              >
-                Setujui
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                icon="bi-x-lg"
-                disabled={actionLoadingId === event.id}
-                onClick={() => handleReject(event.id)}
-                title="Tolak Event"
-                className="text-red-600 border-red-200 hover:bg-red-50 dark:text-red-400 dark:border-red-900/60 dark:hover:bg-red-950/40"
-              >
-                Tolak
-              </Button>
-            </>
-          ) : (
-            <span className="text-xs text-[#475569] dark:text-slate-400 font-medium">
-              Telah Ditinjau
-            </span>
-          )}
+        <div className="flex items-center justify-center">
           <Button
             variant="ghost"
             size="sm"
@@ -415,26 +284,11 @@ export default function ManageEventsPage() {
     },
   ];
 
-  const tabs = [
-    {
-      id: "pending",
-      label: "Menunggu Persetujuan",
-      icon: "bi-shield-check",
-      count: events.filter((e) => e.status === "draft").length,
-    },
-    {
-      id: "all",
-      label: "Semua Daftar Event",
-      icon: "bi-calendar-event",
-      count: events.length,
-    },
-  ];
-
   return (
     <DashboardLayout
       user={user}
-      title="Kelola & Persetujuan Event"
-      subtitle="Tinjau event berstatus draft atau kelola seluruh data event di platform."
+      title="Kelola Event"
+      subtitle="Cari, pantau, dan kelola seluruh data event di platform."
       links={[]}
       onLogout={handleLogout}
     >
@@ -442,7 +296,7 @@ export default function ManageEventsPage() {
         <Card>
           <CardHeader className="flex-col sm:flex-row sm:items-center">
             <CardTitle icon="bi-calendar-check">
-              Manajemen & Verifikasi Event
+              Manajemen Event
             </CardTitle>
             <CardTools className="w-full sm:w-auto">
               <div className="w-full sm:w-80">
@@ -459,33 +313,14 @@ export default function ManageEventsPage() {
             </CardTools>
           </CardHeader>
 
-          <div className="px-5 pt-3">
-            <Tabs
-              tabs={tabs}
-              activeTab={activeTab}
-              onChange={(id) => {
-                setActiveTab(id as "pending" | "all");
-                setCurrentPage(1);
-              }}
-            />
-          </div>
-
           <CardBody className="p-0">
             <DataTable
               columns={columns}
               data={paginatedEvents}
               keyExtractor={(event) => event.id}
               loading={loadingData}
-              emptyTitle={
-                activeTab === "pending"
-                  ? "Tidak Ada Event Menunggu"
-                  : "Tidak Ada Event"
-              }
-              emptyMessage={
-                activeTab === "pending"
-                  ? "Semua event baru sudah disetujui! Tidak ada proposal pending saat ini."
-                  : "Belum ada data event terdaftar di dalam sistem."
-              }
+              emptyTitle="Tidak Ada Event"
+              emptyMessage="Belum ada data event terdaftar di dalam sistem."
               className="rounded-none"
             />
           </CardBody>

@@ -376,7 +376,7 @@ function match(path: string, pattern: RegExp): RegExpMatchArray | null {
 }
 
 function eventsPublic(): Row[] {
-  return EVENTS.filter((e) => e.visibilitas === "public" && e.status === "approved");
+  return EVENTS.filter((e) => e.visibilitas === "public");
 }
 
 function loginUser(body: Row): Row {
@@ -417,7 +417,7 @@ function handle(config: AxiosRequestConfig): MockResult {
 
   // ── Admin ──
   if (path === "/admin/dashboard/stats") {
-    return ok({ stats: { active_students: STUDENTS.length, active_organizers: 3, published_events: EVENTS.filter((e) => e.status === "approved").length, pending_events: EVENTS.filter((e) => e.status !== "approved" && e.status !== "rejected").length } });
+    return ok({ stats: { active_students: STUDENTS.length, total_students: STUDENTS.length, active_organizers: 3, published_events: EVENTS.length } });
   }
   if (path === "/admin/users") {
     if (method === "get") return ok(USERS);
@@ -452,7 +452,7 @@ function handle(config: AxiosRequestConfig): MockResult {
   // ── Event (legacy + modul baru) ──
   if (path === "/events" && method === "get") return ok(eventsPublic());
   if (path === "/events" && method === "post") {
-    const item = { id: EVENTS.length + 1, status: "pending", ...body, jumlah_pendaftar: 0, jumlah_hadir: 0 };
+    const item = { id: EVENTS.length + 1, status: "approved", ...body, jumlah_pendaftar: 0, jumlah_hadir: 0 };
     EVENTS.unshift(item);
     return ok({ message: "Event dibuat (demo).", data: item });
   }
@@ -475,15 +475,13 @@ function handle(config: AxiosRequestConfig): MockResult {
   if (path === "/events/organizer/stats") {
     return ok({
       stats: {
-        active_events: EVENTS.filter((e) => e.status === "approved").length,
-        draft_events: EVENTS.filter((e) => e.status === "draft").length,
+        active_events: EVENTS.length,
         tickets_sold: EVENTS.reduce((a, e) => a + Number(e.jumlah_pendaftar || 0), 0),
         estimated_revenue: 1500000,
       },
       recent_events: EVENTS.slice(0, 5),
     });
   }
-  if (path.match(/^\/events\/\d+\/status$/)) return ok({ message: "Status event diperbarui (demo)." });
   if (path.match(/^\/events\/\d+\/sertifikat$/)) return ok({ message: "Template sertifikat disimpan (demo)." });
   const eventById = match(path, /^\/events\/(\d+)$/);
   if (eventById) {

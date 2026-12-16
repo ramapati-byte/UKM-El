@@ -84,7 +84,7 @@ export const ADMIN_NAV: NavSection[] = [
   {
     section: "MANAJEMEN",
     items: [
-      { href: "/admin/events", icon: "bi-calendar-check", label: "Persetujuan Event", permission: "event.approve" },
+      { href: "/admin/events", icon: "bi-calendar-check", label: "Kelola Event", permission: "event.view" },
       { href: "/admin/mahasiswa", icon: "bi-mortarboard", label: "Mahasiswa" },
       { href: "/admin/users", icon: "bi-people-fill", label: "Pengurus & Akun" },
     ],

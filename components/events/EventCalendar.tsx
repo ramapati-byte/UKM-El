@@ -31,21 +31,15 @@ export default function EventCalendar() {
     weekDays,
   } = useEventCalendar();
 
-  const [selectedStatus, setSelectedStatus] = useState<string>("");
   const [activeEvent, setActiveEvent] = useState<CalendarEvent | null>(null);
   const [selectedDayEvents, setSelectedDayEvents] = useState<{
     date: Date;
     events: CalendarEvent[];
   } | null>(null);
 
-  // Filter status di sisi client
-  const filteredEvents = selectedStatus
-    ? events.filter((e) => e.status === selectedStatus)
-    : events;
-
   const handleSelectDate = (date: Date) => {
     // Pada mobile / klik tanggal: tampilkan list event pada hari tersebut
-    const dayEvents = filteredEvents.filter((e) => {
+    const dayEvents = events.filter((e) => {
       const evDate = new Date(e.starts_at);
       return (
         evDate.getFullYear() === date.getFullYear() &&
@@ -68,8 +62,6 @@ export default function EventCalendar() {
         onToday={today}
         selectedUkm={selectedUkm}
         onUkmChange={setSelectedUkm}
-        selectedStatus={selectedStatus}
-        onStatusChange={setSelectedStatus}
       />
 
       {/* Area Tampilan Kalender */}
@@ -87,45 +79,17 @@ export default function EventCalendar() {
             <EventCalendarMonth
               currentDate={currentDate}
               monthDays={monthDays}
-              events={filteredEvents}
+              events={events}
               onSelectEvent={setActiveEvent}
               onSelectDate={handleSelectDate}
             />
           ) : (
             <EventCalendarWeek
               weekDays={weekDays}
-              events={filteredEvents}
+              events={events}
               onSelectEvent={setActiveEvent}
             />
           )}
-
-          {/* Legenda Warna Status Kalender */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl text-xs text-[#475569] dark:text-slate-400">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">
-              Legenda Status:
-            </span>
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                <span>Disetujui</span>
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-sky-500" />
-                <span>Menunggu Review</span>
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-                <span>Draft</span>
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-slate-400" />
-                <span>Selesai</span>
-              </span>
-            </div>
-            <span className="text-[11px] text-[#475569] italic">
-              *Klik pada nama event untuk melihat ringkasan
-            </span>
-          </div>
         </>
       )}
 

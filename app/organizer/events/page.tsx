@@ -1,5 +1,5 @@
 "use client";
-import { getBackendBaseUrl, resolveUploadUrl } from "@/lib/axios";
+import { resolveUploadUrl } from "@/lib/axios";
 
 
 import { useEffect, useState } from "react";
@@ -24,7 +24,6 @@ interface Workshop {
   lokasi: string;
   visibilitas: 'public' | 'internal';
   tipe_event: 'gratis' | 'berbayar';
-  status: 'draft' | 'approved' | 'rejected';
   total_participants: number;
 }
 
@@ -179,14 +178,13 @@ export default function KelolaEventPage() {
                   <th className="px-6 py-4">Waktu &amp; Tempat</th>
                   <th className="px-6 py-4 text-center">Visibilitas</th>
                   <th className="px-6 py-4 text-center">Kategori</th>
-                  <th className="px-6 py-4 text-center">Persetujuan</th>
                   <th className="px-6 py-4 text-center">Kontrol</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-300">
                   {!loading && events.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-12 text-center text-gray-500 font-medium">
+                      <td colSpan={5} className="py-12 text-center text-gray-500 font-medium">
                         Tidak ada event ditemukan.
                       </td>
                     </tr>
@@ -250,18 +248,6 @@ export default function KelolaEventPage() {
                           <span className={`inline-flex items-center px-3 py-1 rounded-full font-semibold ${event.tipe_event === 'berbayar' ? 'bg-indigo-50 text-indigo-700 border border-indigo-100' : 'bg-emerald-50 text-emerald-700 border border-emerald-100'
                             }`}>
                             {event.tipe_event === 'berbayar' ? 'Berbayar' : 'Gratis'}
-                          </span>
-                        </td>
-
-                        {/* Kolom Persetujuan */}
-                        <td className="px-6 py-5 text-center text-xs">
-                          <span className={`inline-flex items-center px-3 py-1 rounded-full font-semibold ${event.status === 'approved' ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' :
-                              event.status === 'rejected' ? 'bg-red-50 text-red-700 border border-red-100' :
-                                'bg-amber-50 text-amber-700 border border-amber-100'
-                            }`}>
-                            {event.status === 'approved' ? 'Disetujui' :
-                              event.status === 'rejected' ? 'Ditolak' :
-                                'Pending (Draft)'}
                           </span>
                         </td>
 
@@ -388,9 +374,6 @@ export default function KelolaEventPage() {
                             {event.tipe_event === 'berbayar' ? 'Berbayar' : 'Gratis'}
                           </span>
                         </div>
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${event.status === 'approved' ? 'bg-emerald-50 text-emerald-700' : event.status === 'rejected' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700'}`}>
-                          {event.status === 'approved' ? 'Disetujui' : event.status === 'rejected' ? 'Ditolak' : 'Pending'}
-                        </span>
                       </div>
                     </div>
                     <div className="bg-slate-50 rounded-lg p-3 space-y-2">

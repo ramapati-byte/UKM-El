@@ -6,7 +6,6 @@ import type {
   EventQuery,
   EventCreatePayload,
   EventUpdatePayload,
-  EventStatus,
   CalendarEvent,
   ConflictCheckRequest,
   ConflictCheckResult,
@@ -22,7 +21,6 @@ import {
   getMockEventById,
   saveMockEvent,
   deleteMockEvent,
-  updateMockEventStatus,
   getMockCalendarEvents,
   checkMockConflict,
   MOCK_ROOMS,
@@ -118,7 +116,7 @@ export class EventMockService implements EventService {
       price: payload.price || 0,
       penalty_amount: payload.penalty_amount || 0,
       max_participants: payload.max_participants || 0,
-      status: "draft",
+      status: "approved",
       sponsors: mappedSponsors,
     });
     return created;
@@ -153,14 +151,6 @@ export class EventMockService implements EventService {
     const success = deleteMockEvent(id);
     if (!success) {
       throw new Error("Event tidak ditemukan atau gagal dihapus");
-    }
-  }
-
-  async updateStatus(id: number, status: EventStatus): Promise<void> {
-    await sleep();
-    const success = updateMockEventStatus(id, status);
-    if (!success) {
-      throw new Error("Event tidak ditemukan");
     }
   }
 
@@ -239,9 +229,7 @@ export class EventMockService implements EventService {
 
   async getPublicEvents(ukm_slug?: string): Promise<EventEntity[]> {
     await sleep();
-    let events = getMockEvents().filter(
-      (e) => e.status === "approved" && e.visibility === "public"
-    );
+    let events = getMockEvents().filter((e) => e.visibility === "public");
     if (ukm_slug) {
       events = events.filter((e) => e.ukm_slug === ukm_slug);
     }
@@ -252,7 +240,7 @@ export class EventMockService implements EventService {
     await sleep();
     const event = getMockEventById(id);
     if (!event) return null;
-    if (event.status !== "approved" || event.visibility !== "public") {
+    if (event.visibility !== "public") {
       return null;
     }
     return event;

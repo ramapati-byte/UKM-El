@@ -88,11 +88,7 @@ export default function EventStatCards({
             ? "info"
             : "warning"
         }
-        subtitle={
-          event.status === "completed"
-            ? "Wajib dilaporkan"
-            : `Event: ${event.status}`
-        }
+        subtitle="Kelengkapan laporan kegiatan"
       />
     </div>
   );
