@@ -1,4 +1,4 @@
-// components/ui/Button.tsx — Antigravity Precision Action Button
+// components/ui/Button.tsx — Friendly Modern Action Button
 
 import React from "react";
 
@@ -27,24 +27,24 @@ export interface ButtonProps
 
 const VARIANT_MAP: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] text-white shadow-sm shadow-indigo-600/20 focus:ring-[#4F46E5]/30",
+    "bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white shadow-xs shadow-indigo-600/20 focus:ring-indigo-500/30",
   gemini:
-    "bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] text-white shadow-sm shadow-indigo-600/20 focus:ring-[#4F46E5]/30 font-bold",
+    "bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white shadow-sm shadow-indigo-600/25 focus:ring-indigo-500/30 font-bold",
   sunrise:
-    "bg-[#D97706] hover:bg-[#B45309] active:bg-[#92400E] text-white shadow-sm shadow-amber-600/20 focus:ring-[#D97706]/30 font-bold",
+    "bg-[#ffce31] hover:bg-[#f2c124] text-[#163a4c] shadow-sm shadow-[#ffce31]/30 focus:ring-amber-400/40 font-bold",
   secondary:
-    "bg-[#E2E8F0] hover:bg-[#CBD5E1] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0F172A] dark:text-slate-100 border border-[#94A3B8] dark:border-slate-600 shadow-2xs focus:ring-[#64748B]/40",
+    "bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 focus:ring-slate-400/30",
   success:
-    "bg-[#059669] hover:bg-[#047857] text-white shadow-xs shadow-emerald-600/20 focus:ring-[#059669]/30",
+    "bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs shadow-emerald-600/20 focus:ring-emerald-500/30",
   danger:
-    "bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-xs shadow-red-600/20 focus:ring-[#DC2626]/30",
+    "bg-rose-600 hover:bg-rose-700 text-white shadow-xs shadow-rose-600/20 focus:ring-rose-500/30",
   warning:
-    "bg-[#D97706] hover:bg-[#B45309] text-white font-bold shadow-xs shadow-amber-500/20 focus:ring-[#D97706]/30",
-  info: "bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-xs shadow-blue-600/20 focus:ring-[#2563EB]/30",
+    "bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-xs shadow-amber-500/20 focus:ring-amber-400/30",
+  info: "bg-sky-600 hover:bg-sky-700 text-white shadow-xs shadow-sky-600/20 focus:ring-sky-500/30",
   outline:
-    "border border-[#94A3B8] dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 text-[#0F172A] dark:text-slate-200 focus:ring-[#4F46E5]/20 shadow-2xs hover:border-[#64748B] dark:hover:border-slate-600",
+    "border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 focus:ring-indigo-500/20 hover:border-indigo-300 dark:hover:border-slate-600",
   ghost:
-    "hover:bg-[#E2E8F0] dark:hover:bg-slate-800/70 text-[#334155] dark:text-slate-300 focus:ring-slate-400/20",
+    "hover:bg-slate-100 dark:hover:bg-slate-800/70 text-slate-600 dark:text-slate-300 focus:ring-slate-400/20",
 };
 
 const SIZE_MAP: Record<ButtonSize, string> = {

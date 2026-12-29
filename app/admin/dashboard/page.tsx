@@ -9,8 +9,6 @@ import StatCard from "@/components/ui/StatCard";
 import Button from "@/components/ui/Button";
 import LoadingSkeleton from "@/components/ui/LoadingSkeleton";
 import Card, { CardBody, CardHeader, CardTitle } from "@/components/ui/Card";
-import Badge from "@/components/ui/Badge";
-import AntigravitySpark from "@/components/ui/AntigravitySpark";
 import { dashboardService } from "@/services/dashboard.service";
 
 interface UserData {
@@ -97,54 +95,97 @@ export default function AdminDashboard() {
     }
   };
 
+  const quickMenus = [
+    {
+      href: "/admin/events",
+      icon: "bi-calendar-check",
+      title: "Kelola Event",
+      desc: "Pantau & atur event BEM",
+      tone: "bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400",
+    },
+    {
+      href: "/admin/mahasiswa",
+      icon: "bi-mortarboard",
+      title: "Data Mahasiswa",
+      desc: "Verifikasi & akun kampus",
+      tone: "bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400",
+    },
+    {
+      href: "/admin/ranking",
+      icon: "bi-trophy",
+      title: "Keaktifan & Kinerja",
+      desc: "Evaluasi partisipasi",
+      tone: "bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400",
+    },
+    {
+      href: "/admin/roles",
+      icon: "bi-shield-check",
+      title: "Role & Akses",
+      desc: "Matriks otorisasi sistem",
+      tone: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400",
+    },
+  ];
+
   return (
     <DashboardLayout
       user={user}
       title="Dashboard Pusat BEM"
-      subtitle={`Selamat bertugas, ${user?.name ?? "Admin Pusat BEM El Rahma"}.`}
+      subtitle="Ringkasan aktivitas & kontrol sistem BEM El Rahma"
       links={[]}
       onLogout={handleLogout}
     >
       <div className="space-y-6 pb-10">
-        {/* Export Action Bar */}
-        <Card outline outlineColor="gemini">
-          <CardBody className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 p-5">
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-800/50 flex items-center justify-center shrink-0">
-                <AntigravitySpark size={18} />
-              </div>
-              <div>
-                <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-                  Rekap Pelaporan Eksekutif BEM El Rahma
-                </h2>
-                <p className="text-xs text-[#475569] dark:text-slate-400">
-                  Unduh kompilasi statistik partisipasi mahasiswa dan pelaksanaan kegiatan BEM
-                </p>
-              </div>
+        {/* Fun Welcome Banner */}
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 text-white p-6 sm:p-8 shadow-lg shadow-indigo-600/15">
+          <div className="absolute -top-12 -right-12 w-52 h-52 rounded-full bg-[#ffce31]/25 blur-2xl pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[#ffce31] text-[11px] font-extrabold uppercase tracking-wider">
+                <i className="bi bi-shield-fill-check" aria-hidden="true" />
+                Admin Pusat BEM
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Selamat bertugas, {user?.name ?? "Admin BEM"}!
+              </h2>
+              <p className="text-xs sm:text-sm text-indigo-100 max-w-xl leading-relaxed">
+                Pantau seluruh mahasiswa, pengurus, serta pelaksanaan event BEM El Rahma dari satu tempat.
+              </p>
             </div>
-            <div className="flex items-center gap-2">
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <Link
+                href="/admin/events"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#ffce31] hover:bg-[#f2c124] text-[#163a4c] text-sm font-extrabold shadow-md transition-all hover:-translate-y-0.5"
+              >
+                <i className="bi bi-calendar-check" aria-hidden="true" />
+                <span>Kelola Event</span>
+              </Link>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
                 disabled={exporting}
                 onClick={handleExportPdf}
+                className="bg-white/15 hover:bg-white/25 text-white rounded-full px-3.5"
               >
-                <i className="bi bi-file-earmark-pdf mr-1 text-rose-600" aria-hidden="true" />
-                Ekspor PDF
+                <i className="bi bi-file-earmark-pdf mr-1" aria-hidden="true" />
+                PDF
               </Button>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
                 disabled={exporting}
                 onClick={handleExportExcel}
+                className="bg-white/15 hover:bg-white/25 text-white rounded-full px-3.5"
               >
-                <i className="bi bi-file-earmark-excel mr-1 text-emerald-600" aria-hidden="true" />
-                Ekspor Excel
+                <i className="bi bi-file-earmark-excel mr-1" aria-hidden="true" />
+                Excel
               </Button>
             </div>
-          </CardBody>
-        </Card>
+          </div>
+        </div>
 
+        {/* 4 Crisp Stat Cards */}
         {isLoading ? (
           <LoadingSkeleton variant="card" count={4} />
         ) : (
@@ -154,119 +195,59 @@ export default function AdminDashboard() {
               value={stats?.active_students ?? 0}
               icon="bi-people"
               variant="primary"
-              subtitle="Total akun mahasiswa aktif"
+              subtitle="Akun mahasiswa aktif"
             />
             <StatCard
               title="Pengurus BEM"
               value={stats?.active_organizers ?? 0}
               icon="bi-person-badge"
               variant="gemini"
-              subtitle="Akun penyelenggara aktif"
+              subtitle="Penyelenggara aktif"
             />
             <StatCard
               title="Total Mahasiswa"
               value={stats?.total_students ?? 0}
               icon="bi-mortarboard"
               variant="info"
-              subtitle="Seluruh akun mahasiswa terdaftar"
+              subtitle="Terdaftar di portal"
             />
             <StatCard
               title="Event Terdaftar"
               value={stats?.published_events ?? 0}
               icon="bi-calendar-check"
               variant="success"
-              subtitle="Seluruh event yang dikelola"
+              subtitle="Total event BEM"
             />
           </div>
         )}
 
-        {/* Ringkasan Organisasi BEM & Menu Pengawasan */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card>
-            <CardHeader className="flex items-center justify-between">
-              <CardTitle icon="bi-building">Identitas Organisasi BEM</CardTitle>
+        {/* Akses Cepat Pusat */}
+        <Card>
+          <CardHeader>
+            <CardTitle icon="bi-grid-1x2">Menu Cepat Pengawasan</CardTitle>
+          </CardHeader>
+          <CardBody className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {quickMenus.map((m) => (
               <Link
-                href="/admin/ukm"
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400"
+                key={m.href}
+                href={m.href}
+                className="group p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-md transition-all flex flex-col gap-3"
               >
-                Kelola Profil <i className="bi bi-arrow-right" aria-hidden="true" />
-              </Link>
-            </CardHeader>
-            <CardBody className="space-y-3">
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/40">
-                <div>
-                  <span className="text-xs font-bold text-slate-900 dark:text-white block">
-                    Badan Eksekutif Mahasiswa El Rahma
-                  </span>
-                  <span className="text-[11px] text-[#475569] dark:text-slate-400">
-                    Organisasi Mahasiswa Tunggal
-                  </span>
+                <div className={`w-11 h-11 rounded-2xl flex items-center justify-center text-xl group-hover:scale-110 transition-transform ${m.tone}`}>
+                  <i className={`bi ${m.icon}`} aria-hidden="true" />
                 </div>
-                <Badge variant="gemini" dot>Aktif</Badge>
-              </div>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/40">
-                <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                  Event Terdaftar
-                </span>
-                <Badge variant="success">{stats?.published_events ?? 0}</Badge>
-              </div>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/40">
-                <span className="text-xs font-semibold text-sky-800 dark:text-sky-300">
-                  Total Mahasiswa
-                </span>
-                <Badge variant="info">{stats?.total_students ?? 0}</Badge>
-              </div>
-            </CardBody>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex items-center justify-between">
-              <CardTitle icon="bi-grid-1x2">Menu Pengawasan Pusat</CardTitle>
-            </CardHeader>
-            <CardBody className="grid grid-cols-2 gap-3">
-              <Link
-                href="/admin/events"
-                className="p-4 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] hover:bg-blue-50/50 dark:hover:bg-slate-800/70 transition-all flex flex-col items-center text-center space-y-1.5"
-              >
-                <i className="bi bi-calendar-check text-2xl text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">
-                  Kelola Event
-                </span>
-                <span className="text-[10px] text-[#475569]">Kelola data event</span>
+                <div>
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                    {m.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    {m.desc}
+                  </p>
+                </div>
               </Link>
-              <Link
-                href="/admin/ranking"
-                className="p-4 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] hover:bg-blue-50/50 dark:hover:bg-slate-800/70 transition-all flex flex-col items-center text-center space-y-1.5"
-              >
-                <i className="bi bi-trophy text-2xl text-amber-500" aria-hidden="true" />
-                <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">
-                  Keaktifan &amp; Kinerja
-                </span>
-                <span className="text-[10px] text-[#475569]">Evaluasi partisipasi</span>
-              </Link>
-              <Link
-                href="/admin/roles"
-                className="p-4 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] hover:bg-blue-50/50 dark:hover:bg-slate-800/70 transition-all flex flex-col items-center text-center space-y-1.5"
-              >
-                <i className="bi bi-shield-check text-2xl text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">
-                  Role &amp; Akses
-                </span>
-                <span className="text-[10px] text-[#475569]">Matriks otorisasi</span>
-              </Link>
-              <Link
-                href="/admin/audit"
-                className="p-4 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] hover:bg-blue-50/50 dark:hover:bg-slate-800/70 transition-all flex flex-col items-center text-center space-y-1.5"
-              >
-                <i className="bi bi-journal-text text-2xl text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
-                <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">
-                  Audit Trail
-                </span>
-                <span className="text-[10px] text-[#475569]">Log aktivitas sistem</span>
-              </Link>
-            </CardBody>
-          </Card>
-        </div>
+            ))}
+          </CardBody>
+        </Card>
       </div>
     </DashboardLayout>
   );

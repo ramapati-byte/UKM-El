@@ -1,4 +1,4 @@
-// components/ui/Badge.tsx — Antigravity Status Pill Badge
+// components/ui/Badge.tsx — Crisp Status Pill Badge
 
 import React from "react";
 import type { BadgeVariant } from "../../types/common";
@@ -15,31 +15,31 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 const VARIANT_MAP: Record<ExtendedBadgeVariant, string> = {
   primary:
-    "bg-blue-50 dark:bg-blue-950/70 text-[#2563EB] dark:text-blue-300 border-blue-200 dark:border-blue-800/60",
+    "bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border-indigo-200/80 dark:border-indigo-800/60",
   gemini:
-    "bg-indigo-50 text-[#4F46E5] border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60 font-bold",
+    "bg-violet-50 text-violet-700 border-violet-200/80 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800/60 font-bold",
   sunrise:
-    "bg-amber-50 text-[#B45309] border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60 font-bold",
+    "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60 font-bold",
   success:
-    "bg-emerald-50 dark:bg-emerald-950/70 text-[#047857] dark:text-emerald-300 border-emerald-300 dark:border-emerald-800/60",
-  info: "bg-blue-50 dark:bg-blue-950/70 text-[#1D4ED8] dark:text-blue-300 border-blue-300 dark:border-blue-800/60",
+    "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60",
+  info: "bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border-sky-200/80 dark:border-sky-800/60",
   warning:
-    "bg-amber-50 dark:bg-amber-950/70 text-[#B45309] dark:text-amber-300 border-amber-300 dark:border-amber-800/60",
+    "bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/60",
   danger:
-    "bg-red-50 dark:bg-red-950/70 text-[#B91C1C] dark:text-red-300 border-red-300 dark:border-red-800/60",
+    "bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-800/60",
   secondary:
-    "bg-[#E2E8F0] dark:bg-slate-800 text-[#334155] dark:text-slate-300 border-[#94A3B8] dark:border-slate-700",
+    "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700",
 };
 
 const DOT_MAP: Record<ExtendedBadgeVariant, string> = {
-  primary: "bg-[#2563EB]",
-  gemini: "bg-[#4F46E5]",
-  sunrise: "bg-[#D97706]",
-  success: "bg-[#059669]",
-  info: "bg-[#2563EB]",
-  warning: "bg-[#D97706]",
-  danger: "bg-[#DC2626]",
-  secondary: "bg-[#64748B]",
+  primary: "bg-indigo-600",
+  gemini: "bg-violet-600",
+  sunrise: "bg-amber-500",
+  success: "bg-emerald-500",
+  info: "bg-sky-500",
+  warning: "bg-amber-500",
+  danger: "bg-rose-500",
+  secondary: "bg-slate-400",
 };
 
 export default function Badge({

@@ -1,11 +1,10 @@
-// components/shell/Sidebar.tsx — Antigravity Frosted Sidebar for BEM El Rahma
+// components/shell/Sidebar.tsx — Clean White Playful Sidebar inspired by event-bem.vercel.app
 
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { NavSection } from "../../lib/navigation";
-import AntigravitySpark from "../ui/AntigravitySpark";
 
 interface SidebarProps {
   sections: NavSection[];
@@ -17,6 +16,7 @@ interface SidebarProps {
   brandLogo?: string;
   userRole?: string;
   user?: { name: string; email: string; role: string } | null;
+  onLogout?: () => void;
 }
 
 function normalizePath(path: string): string {
@@ -27,6 +27,14 @@ function normalizePath(path: string): string {
 function matchesPath(pathname: string, href: string): boolean {
   const path = normalizePath(pathname);
   const target = normalizePath(href);
+  if (
+    target === "/mahasiswa/tiket" &&
+    ["/mahasiswa/tiket", "/mahasiswa/transaksi", "/mahasiswa/sertifikat", "/mahasiswa/diskusi"].some(
+      (p) => path === p || path.startsWith(`${p}/`)
+    )
+  ) {
+    return true;
+  }
   return path === target || path.startsWith(`${target}/`);
 }
 
@@ -40,6 +48,7 @@ export default function Sidebar({
   brandLogo = "/logo-bem.png",
   userRole,
   user,
+  onLogout,
 }: SidebarProps) {
   const pathname = usePathname();
 
@@ -54,7 +63,7 @@ export default function Sidebar({
   const getRoleLabel = (role?: string) => {
     switch (role?.toLowerCase()) {
       case "superadmin":
-        return "Admin Pusat BEM";
+        return "Admin BEM";
       case "penyelenggara":
         return "Pengurus BEM";
       case "mahasiswa":
@@ -68,14 +77,14 @@ export default function Sidebar({
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs lg:hidden transition-opacity duration-300"
+          className="fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-xs lg:hidden transition-opacity duration-300"
           onClick={onCloseMobile}
           aria-hidden="true"
         />
       )}
 
       <aside
-        className={`fixed top-0 inset-y-0 left-0 z-40 flex flex-col h-screen shrink-0 bg-[#172554] text-slate-100 border-r border-[#1E3A8A]/80 shadow-xl transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 inset-y-0 left-0 z-40 flex flex-col h-screen shrink-0 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-r border-slate-200/80 dark:border-slate-800 transition-all duration-300 ease-in-out ${
           collapsed ? "lg:w-20 w-20" : "lg:w-68 w-68"
         } ${
           mobileOpen
@@ -84,33 +93,27 @@ export default function Sidebar({
         }`}
       >
         {/* Brand Header */}
-        <div className="h-18 px-5 flex items-center justify-between border-b border-white/10 shrink-0 relative bg-[#131F48]">
+        <div className="h-18 px-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 shrink-0">
           <Link
             href="/"
             className="flex items-center gap-3 overflow-hidden text-decoration-none group"
           >
-            <div className="relative w-10 h-10 rounded-xl bg-white border border-indigo-200/30 flex items-center justify-center p-1.5 shrink-0 transition-transform duration-200 group-hover:scale-105 shadow-sm">
+            <div className="w-9 h-9 rounded-xl bg-indigo-50/70 dark:bg-slate-800 flex items-center justify-center p-1 shrink-0 transition-transform duration-200 group-hover:scale-105">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={brandLogo}
                 alt="Logo BEM El Rahma"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-contain drop-shadow-xs"
               />
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#4F46E5] flex items-center justify-center shadow-xs border border-[#172554]">
-                <AntigravitySpark size={9} />
-              </span>
             </div>
             {(!collapsed || mobileOpen) && (
               <div className="flex flex-col min-w-0">
-                <span className="font-extrabold text-base tracking-tight text-white truncate group-hover:text-indigo-200 transition-colors">
+                <span className="font-extrabold text-base tracking-tight text-slate-800 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                   {brandTitle}
                 </span>
-                <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-indigo-200/90 leading-tight">
-                    {getRoleLabel(userRole || user?.role)}
-                  </span>
-                </div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-400 leading-tight">
+                  {getRoleLabel(userRole || user?.role)}
+                </span>
               </div>
             )}
           </Link>
@@ -118,7 +121,7 @@ export default function Sidebar({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="lg:hidden p-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+            className="lg:hidden p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             aria-label="Tutup sidebar"
           >
             <i className="bi bi-x-lg text-base" aria-hidden="true" />
@@ -131,7 +134,7 @@ export default function Sidebar({
             type="button"
             onClick={onToggleCollapse}
             aria-label={collapsed ? "Buka sidebar" : "Tutup sidebar"}
-            className="hidden lg:flex absolute -right-3.5 top-6 w-7 h-7 bg-white dark:bg-slate-900 border border-[#94A3B8] dark:border-slate-700 rounded-full shadow-sm items-center justify-center text-[#172554] dark:text-slate-300 hover:bg-[#4F46E5] hover:text-white hover:border-[#4F46E5] transition-all z-30 active:scale-95"
+            className="hidden lg:flex absolute -right-3 top-22 w-6 h-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full shadow-xs items-center justify-center text-slate-400 hover:text-indigo-600 hover:border-indigo-300 transition-all z-30 active:scale-95 cursor-pointer"
           >
             <i
               className={`bi ${collapsed ? "bi-chevron-right" : "bi-chevron-left"} text-[10px]`}
@@ -141,17 +144,12 @@ export default function Sidebar({
         )}
 
         {/* Navigation Sections */}
-        <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5 custom-scrollbar overflow-x-hidden">
+        <div className="flex-1 overflow-y-auto px-3.5 py-5 space-y-6 custom-scrollbar overflow-x-hidden">
           {sections.map((sec, sIdx) => (
-            <div
-              key={sIdx}
-              className={`space-y-1.5 ${
-                sIdx > 0 ? "pt-4 border-t border-white/10" : ""
-              }`}
-            >
+            <div key={sIdx} className="space-y-1.5">
               {(!collapsed || mobileOpen) && (
-                <p className="px-3 text-[10px] font-bold tracking-[0.14em] text-indigo-200 uppercase mb-2 flex items-center justify-between">
-                  <span>{sec.section}</span>
+                <p className="px-3 text-[10px] font-bold tracking-[0.15em] text-slate-400 dark:text-slate-500 uppercase mb-2">
+                  {sec.section}
                 </p>
               )}
               <ul className="space-y-1 list-none p-0 m-0">
@@ -171,25 +169,18 @@ export default function Sidebar({
                             : "px-3 justify-start"
                         } ${
                           isActive
-                            ? "bg-[#4F46E5] text-white font-semibold shadow-sm shadow-indigo-950/50"
-                            : "text-slate-300 font-medium hover:bg-white/[0.08] hover:text-white"
+                            ? "bg-indigo-50 text-indigo-700 font-semibold shadow-2xs dark:bg-indigo-950/60 dark:text-indigo-300"
+                            : "text-slate-600 dark:text-slate-400 font-medium hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100"
                         }`}
                       >
-                        {isActive && (!collapsed || mobileOpen) && (
-                          <span
-                            className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-white rounded-r-full"
-                            aria-hidden="true"
-                          />
-                        )}
-
                         <div
                           className={`w-5 h-5 shrink-0 flex items-center justify-center transition-colors duration-150 ${
                             isActive
-                              ? "text-white"
-                              : "text-indigo-200/75 group-hover:text-white"
+                              ? "text-indigo-600 dark:text-indigo-400"
+                              : "text-slate-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400"
                           }`}
                         >
-                          <i className={`bi ${item.icon} text-base leading-none`} aria-hidden="true" />
+                          <i className={`bi ${item.icon} text-[17px] leading-none`} aria-hidden="true" />
                         </div>
 
                         {(!collapsed || mobileOpen) && (
@@ -200,7 +191,7 @@ export default function Sidebar({
 
                         {isActive && (!collapsed || mobileOpen) && (
                           <i
-                            className="bi bi-chevron-right ml-auto text-[11px] text-indigo-200 transition-transform group-hover:translate-x-0.5"
+                            className="bi bi-chevron-right ml-auto text-[11px] text-indigo-400 transition-transform group-hover:translate-x-0.5"
                             aria-hidden="true"
                           />
                         )}
@@ -215,20 +206,30 @@ export default function Sidebar({
 
         {/* User Summary Footer */}
         {(!collapsed || mobileOpen) && user && (
-          <div className="p-3 border-t border-white/10 shrink-0 bg-[#131F48]">
-            <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.06] border border-white/10">
-              <div className="relative w-9 h-9 rounded-full bg-[#4F46E5] text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs ring-2 ring-indigo-400/30">
+          <div className="p-3.5 border-t border-slate-100 dark:border-slate-800 shrink-0">
+            <div className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
+              <div className="w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">
                 {user.name ? user.name.charAt(0).toUpperCase() : "U"}
-                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#131F48] rounded-full" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-white truncate leading-tight">
+                <p className="text-xs font-bold text-slate-900 dark:text-white truncate leading-tight">
                   {user.name}
                 </p>
-                <p className="text-[11px] text-indigo-200/90 truncate mt-0.5">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                   {user.email}
                 </p>
               </div>
+              {onLogout && (
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  title="Keluar Akun"
+                  aria-label="Keluar Akun"
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
+                >
+                  <i className="bi bi-box-arrow-right text-sm" aria-hidden="true" />
+                </button>
+              )}
             </div>
           </div>
         )}

@@ -1,4 +1,4 @@
-// components/shell/AppShell.tsx — Antigravity Workspace Shell for BEM El Rahma
+// components/shell/AppShell.tsx — Clean & Fun Workspace Shell for BEM El Rahma
 
 "use client";
 
@@ -10,7 +10,6 @@ import Header from "./Header";
 import Footer from "./Footer";
 import { getNavByRole, type NavSection } from "../../lib/navigation";
 import { OrgProvider } from "../org/OrgContext";
-import AntigravitySpark from "../ui/AntigravitySpark";
 import api from "../../lib/axios";
 import {
   clearSession,
@@ -155,24 +154,24 @@ export default function AppShell({
 
   if (protectedRoute && !authChecked) {
     return (
-      <div className="min-h-screen bg-antigravity-mesh flex items-center justify-center p-6">
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-6">
         <div className="flex flex-col items-center gap-3 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/[0.08] shadow-md flex items-center justify-center">
-            <AntigravitySpark size={22} animated />
+          <div className="w-12 h-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-center">
+            <i className="bi bi-arrow-repeat animate-spin text-xl text-indigo-600" aria-hidden="true" />
           </div>
-          <p className="text-xs font-semibold text-[#475569] dark:text-slate-400">
-            Memverifikasi sesi BEM El Rahma...
+          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            Menyiapkan portal BEM El Rahma...
           </p>
         </div>
       </div>
     );
   }
 
-  const mobileBottomItems = sections.flatMap((s) => s.items).slice(0, 5);
+  const mobileBottomItems = sections.flatMap((s) => s.items).slice(0, 4);
 
   return (
     <OrgProvider>
-      <div className="min-h-screen bg-[#E2E8F0] dark:bg-slate-950 text-[#0F172A] dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
         <div className="flex-1 flex flex-row relative overflow-x-hidden">
           <Sidebar
             sections={sections}
@@ -183,6 +182,7 @@ export default function AppShell({
             brandTitle={brandTitle}
             userRole={activeRole}
             user={user}
+            onLogout={handleLogout}
           />
 
           <div
@@ -190,18 +190,22 @@ export default function AppShell({
               collapsed ? "lg:ml-20" : "lg:ml-68"
             }`}
           >
-            <Header title={title} subtitle={subtitle} />
+            <Header
+              title={title}
+              subtitle={subtitle}
+              onOpenMobileMenu={() => setMobileOpen(true)}
+            />
 
-            {(breadcrumbs || (title && !subtitle)) && (
+            {(breadcrumbs || actions) && (
               <div className="px-4 sm:px-6 lg:px-8 pt-5 pb-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 max-w-7xl w-full mx-auto">
                 <div>
                   {breadcrumbs && breadcrumbs.length > 0 && (
                     <nav aria-label="Breadcrumb" className="mb-1">
-                      <ol className="flex items-center gap-2 text-xs text-[#475569] dark:text-slate-400 p-0 m-0 list-none">
+                      <ol className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 p-0 m-0 list-none">
                         <li>
                           <Link
                             href="/"
-                            className="hover:text-[#4F46E5] dark:hover:text-blue-400 transition-colors"
+                            className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                           >
                             <i className="bi bi-house-door" aria-hidden="true" />
                           </Link>
@@ -212,7 +216,7 @@ export default function AppShell({
                             {b.href ? (
                               <Link
                                 href={b.href}
-                                className="hover:text-[#4F46E5] dark:hover:text-blue-400 transition-colors font-medium"
+                                className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium"
                               >
                                 {b.label}
                               </Link>
@@ -234,7 +238,7 @@ export default function AppShell({
               </div>
             )}
 
-            <main className="flex-1 px-4 sm:px-6 lg:px-8 py-5 pb-24 md:pb-8 w-full max-w-7xl mx-auto animate-fade-in-up">
+            <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-8 w-full max-w-7xl mx-auto animate-fade-in-up">
               {children}
             </main>
 
@@ -243,7 +247,7 @@ export default function AppShell({
         </div>
 
         {/* Mobile Bottom Navigation */}
-        <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-[#F8FAFC]/95 dark:bg-slate-950/95 backdrop-blur-lg border-t border-[#94A3B8] dark:border-white/[0.08] z-40 flex justify-around items-center h-16 px-1 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
+        <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 z-40 flex justify-around items-center h-16 px-1 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
           {mobileBottomItems.map((item, index) => {
             const isActive =
               pathname === item.href ||
@@ -258,32 +262,32 @@ export default function AppShell({
                 href={item.href}
                 className={`flex flex-1 flex-col items-center justify-center h-full space-y-1 relative transition-all duration-150 active:scale-95 ${
                   isActive
-                    ? "text-[#4F46E5] dark:text-indigo-400 font-bold"
-                    : "text-[#475569] dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-slate-200"
+                    ? "text-indigo-600 dark:text-indigo-400 font-bold"
+                    : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200"
                 }`}
               >
                 {isActive && (
-                  <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 bg-[#4F46E5] rounded-b-full" />
+                  <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 bg-indigo-600 rounded-b-full" />
                 )}
                 <div className="shrink-0 flex items-center justify-center">
                   <i className={`bi ${item.icon} text-lg leading-none`} />
                 </div>
-                <span className="text-[10px] font-semibold tracking-tight truncate max-w-[62px] text-center leading-none">
+                <span className="text-[10px] font-semibold tracking-tight truncate max-w-[68px] text-center leading-none">
                   {item.label}
                 </span>
               </Link>
             );
           })}
 
-          {sections.flatMap((s) => s.items).length > 5 && (
+          {sections.flatMap((s) => s.items).length > 4 && (
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="flex flex-1 flex-col items-center justify-center h-full space-y-1 text-[#475569] dark:text-slate-400 hover:text-[#4F46E5] dark:hover:text-indigo-400 active:scale-95 transition-colors"
+              className="flex flex-1 flex-col items-center justify-center h-full space-y-1 text-slate-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 active:scale-95 transition-colors cursor-pointer"
             >
               <i className="bi bi-grid text-lg leading-none" />
               <span className="text-[10px] font-semibold tracking-tight text-center leading-none">
-                Lainnya
+                Menu
               </span>
             </button>
           )}

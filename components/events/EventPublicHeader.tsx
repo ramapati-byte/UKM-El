@@ -4,7 +4,6 @@
 
 import React from "react";
 import Input from "../ui/Input";
-import AntigravitySpark from "../ui/AntigravitySpark";
 
 export interface EventPublicFilterState {
   search: string;
@@ -44,22 +43,22 @@ export default function EventPublicHeader({
 
       <div className="max-w-5xl mx-auto relative z-10 text-center space-y-4">
         {/* Pill Tag */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-cyan-200 text-xs font-bold uppercase tracking-widest">
-          <AntigravitySpark size={12} />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[#ffce31] text-xs font-bold uppercase tracking-widest">
+          <i className="bi bi-calendar-event" aria-hidden="true" />
           <span>Agenda Resmi BEM El Rahma</span>
         </div>
 
         {/* Heading */}
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight">
           Jelajahi{" "}
-          <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-cyan-300 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-indigo-300 via-purple-300 to-[#ffce31] bg-clip-text text-transparent">
             Event &amp; Seminar
           </span>{" "}
           BEM El Rahma
         </h1>
 
         <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Temukan berbagai workshop, seminar teknologi, pelatihan kepemimpinan, dan kegiatan sosial yang diselenggarakan oleh Badan Eksekutif Mahasiswa El Rahma.
+          Temukan berbagai workshop, seminar teknologi, dan kegiatan seru yang terbuka untuk mahasiswa maupun peserta umum.
         </p>
 
         {/* Search & Filter Bar Box */}
@@ -71,7 +70,7 @@ export default function EventPublicHeader({
                 icon="bi-search"
                 value={filter.search}
                 onChange={(e) => onChangeFilter({ search: e.target.value })}
-                className="bg-slate-50 dark:bg-slate-800/80 border-slate-400 dark:border-slate-700 text-xs sm:text-sm"
+                className="bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-xs sm:text-sm"
               />
             </div>
 
@@ -80,7 +79,7 @@ export default function EventPublicHeader({
               <select
                 value={filter.ukm}
                 onChange={(e) => onChangeFilter({ ukm: e.target.value })}
-                className="w-full text-xs font-medium px-3.5 py-2.5 rounded-xl border border-slate-400 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer"
+                className="w-full text-xs font-medium px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
               >
                 {VISIBILITY_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -95,7 +94,7 @@ export default function EventPublicHeader({
               <select
                 value={filter.type}
                 onChange={(e) => onChangeFilter({ type: e.target.value })}
-                className="w-full text-xs font-medium px-3.5 py-2.5 rounded-xl border border-slate-400 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer"
+                className="w-full text-xs font-medium px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
               >
                 {TYPE_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>

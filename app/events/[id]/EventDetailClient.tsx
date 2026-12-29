@@ -12,6 +12,7 @@ import Button from "@/components/ui/Button";
 import Card, { CardHeader, CardTitle, CardBody } from "@/components/ui/Card";
 import LoadingSkeleton from "@/components/ui/LoadingSkeleton";
 import EmptyState from "@/components/ui/EmptyState";
+import ParticipantTypeModal from "@/components/events/ParticipantTypeModal";
 import { eventService } from "@/services/event.service";
 import type { EventEntity } from "@/types/event";
 import {
@@ -29,6 +30,7 @@ export default function EventDetailClient() {
 
   const [event, setEvent] = useState<EventEntity | null>(null);
   const [loading, setLoading] = useState<boolean>(() => Boolean(eventId && !isNaN(eventId)));
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -417,25 +419,28 @@ export default function EventDetailClient() {
                     </div>
                   </div>
 
-                  {/* CTA Pendaftaran Langsung (Tanpa Wajib Login) */}
+                  {/* CTA Konfirmasi Kategori Peserta (Mahasiswa / Umum) */}
                   <div className="pt-2">
-                    <Link
-                      href={`/mahasiswa/katalog/${event.id}`}
-                      className="w-full block"
+                    <Button
+                      variant="primary"
+                      size="lg"
+                      disabled={isQuotaFull}
+                      onClick={() => setConfirmOpen(true)}
+                      className="w-full font-bold shadow-md hover:shadow-lg"
+                      icon="bi-pencil-square"
                     >
-                      <Button
-                        variant="primary"
-                        size="lg"
-                        disabled={isQuotaFull}
-                        className="w-full font-bold shadow-md hover:shadow-lg"
-                        icon="bi-pencil-square"
-                      >
-                        {isQuotaFull ? "Kuota Penuh" : "Daftar Event Ini"}
-                      </Button>
-                    </Link>
+                      {isQuotaFull ? "Kuota Penuh" : "Daftar Event Ini"}
+                    </Button>
                   </div>
                 </CardBody>
               </Card>
+
+              <ParticipantTypeModal
+                open={confirmOpen}
+                onClose={() => setConfirmOpen(false)}
+                eventId={event.id}
+                eventTitle={event.title}
+              />
 
               {/* Tautan ke Kalender & Agenda Lain */}
               <div className="p-4 rounded-xl bg-slate-100/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 text-center space-y-2">

@@ -1,4 +1,4 @@
-// components/MahasiswaLayout.tsx — Modern Student Portal Layout Adapter
+// components/MahasiswaLayout.tsx — Clean Student Portal Layout inspired by event-bem.vercel.app
 
 "use client";
 
@@ -13,9 +13,9 @@ const PAGE_TITLES: Record<string, string> = {
   "/mahasiswa/dashboard": "Dashboard",
   "/mahasiswa/katalog": "Katalog Event",
   "/mahasiswa/tiket": "Aktivitas Saya",
-  "/mahasiswa/transaksi": "Transaksi",
-  "/mahasiswa/sertifikat": "Sertifikat",
-  "/mahasiswa/diskusi": "Diskusi",
+  "/mahasiswa/transaksi": "Riwayat Transaksi",
+  "/mahasiswa/sertifikat": "E-Sertifikat",
+  "/mahasiswa/diskusi": "Ruang Diskusi",
   "/mahasiswa/kartu-anggota": "Kartu Anggota",
   "/mahasiswa/profil": "Profil Saya",
   "/mahasiswa/kuesioner": "Kuesioner",
@@ -55,16 +55,14 @@ export default function MahasiswaLayout({ children }: { children: React.ReactNod
     {
       section: "MENU UTAMA",
       items: [
-        { href: "/mahasiswa/dashboard", icon: "bi-speedometer2", label: "Dashboard" },
-        { href: "/mahasiswa/katalog", icon: "bi-grid-3x3-gap", label: "Katalog Event" },
+        { href: "/mahasiswa/dashboard", icon: "bi-grid-1x2", label: "Dashboard" },
+        { href: "/mahasiswa/katalog", icon: "bi-calendar-event", label: "Katalog Event" },
       ],
     },
     {
       section: "AKTIVITAS",
       items: [
-        { href: "/mahasiswa/tiket", icon: "bi-activity", label: "Aktivitas" },
-        { href: "/mahasiswa/sertifikat", icon: "bi-award", label: "Sertifikat" },
-        { href: "/mahasiswa/transaksi", icon: "bi-receipt", label: "Transaksi" },
+        { href: "/mahasiswa/tiket", icon: "bi-ticket-perforated", label: "Aktivitas" },
       ],
     },
     ...(isPanitia || pathname.startsWith("/mahasiswa/kelola-pendaftar")
@@ -78,18 +76,11 @@ export default function MahasiswaLayout({ children }: { children: React.ReactNod
         ]
       : []),
     {
-      section: "KEANGGOTAAN BEM",
+      section: "AKUN",
       items: [
         { href: "/mahasiswa/kartu-anggota", icon: "bi-credit-card-2-front", label: "Kartu Anggota" },
+        { href: "/mahasiswa/profil", icon: "bi-person", label: "Profil Saya" },
       ],
-    },
-    {
-      section: "KOMUNIKASI",
-      items: [{ href: "/mahasiswa/diskusi", icon: "bi-chat-dots", label: "Diskusi" }],
-    },
-    {
-      section: "AKUN",
-      items: [{ href: "/mahasiswa/profil", icon: "bi-person", label: "Profil Saya" }],
     },
   ];
 
@@ -98,7 +89,7 @@ export default function MahasiswaLayout({ children }: { children: React.ReactNod
       role="mahasiswa"
       navSections={sections}
       title={resolveTitle(pathname)}
-      subtitle="Portal Kegiatan Mahasiswa BEM El Rahma"
+      subtitle="Sistem Informasi Event Kampus"
     >
       {children}
     </AppShell>

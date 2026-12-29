@@ -483,11 +483,36 @@ function handle(config: AxiosRequestConfig): MockResult {
     });
   }
   if (path.match(/^\/events\/\d+\/sertifikat$/)) return ok({ message: "Template sertifikat disimpan (demo)." });
+  const daftarUmumMatch = match(path, /^\/events\/(\d+)\/daftar-umum$/);
+  if (daftarUmumMatch && method === "post") {
+    const evId = Number(daftarUmumMatch[1]);
+    const ev = EVENTS.find((e) => e.id === evId) || EVENTS[0];
+    const isFree = ev.tipe_event === "gratis" || Number(ev.harga || 0) <= 0;
+    const participants = Array.isArray(body.participants) ? (body.participants as Row[]) : [];
+    const tickets = participants.map((p, idx) => ({
+      id: Date.now() + idx,
+      kode_unik: `UM-${evId}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`,
+      nama_peserta: String(p.nama_peserta || "Peserta Umum"),
+      email_peserta: String(p.email_peserta || ""),
+      status_pembayaran: isFree ? "free" : "pending",
+    }));
+    return ok({
+      message: "Pendaftaran peserta umum berhasil (demo)!",
+      payment_url: null,
+      tickets,
+    }, 201);
+  }
   const eventById = match(path, /^\/events\/(\d+)$/);
   if (eventById) {
     const ev = EVENTS.find((e) => e.id === Number(eventById[1]));
     if (!ev) return ok({ message: "Event tidak ditemukan (demo)." }, 404);
-    if (method === "get") return ok(ev);
+    if (method === "get") {
+      return ok({
+        ...ev,
+        sponsors: [{ id: 1, event_id: ev.id, nama_sponsor: "Bank Syariah Kampus", logo: "" }],
+        form_fields: FORM_FIELDS.filter((f) => f.workshop_id === ev.id),
+      });
+    }
     if (method === "put") {
       Object.assign(ev, body);
       return ok({ message: "Event diperbarui (demo).", data: ev });

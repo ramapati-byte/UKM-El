@@ -37,16 +37,29 @@ function LoginContent() {
     password: "",
   });
 
+  const [redirectPath, setRedirectPath] = useState<string | null>(null);
+
   useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       if (params.get("reason") === "session_expired") {
         setSessionNotice("Sesi Anda telah berakhir atau tidak valid. Silakan masuk kembali.");
       }
+      const rawRedirect = params.get("redirect");
+      const safeRedirect =
+        rawRedirect && rawRedirect.startsWith("/") && !rawRedirect.startsWith("//")
+          ? rawRedirect
+          : null;
+      setRedirectPath(safeRedirect);
+
       if (getStoredToken()) {
         verifySession().then((verified) => {
           if (verified) {
-            router.replace(getDashboardPathByRole(verified.role));
+            if (safeRedirect && verified.role === "mahasiswa") {
+              router.replace(safeRedirect);
+            } else {
+              router.replace(getDashboardPathByRole(verified.role));
+            }
           }
         });
       }
@@ -76,7 +89,7 @@ function LoginContent() {
         timer: 1500,
         showConfirmButton: false,
       });
-      router.push("/mahasiswa/dashboard");
+      router.push(redirectPath || "/mahasiswa/dashboard");
     } catch (err: unknown) {
       const message = (err as ApiError).response?.data?.message;
       setError(message || "Gagal login. Periksa kembali data Anda.");
@@ -101,7 +114,7 @@ function LoginContent() {
         timer: 1500,
         showConfirmButton: false,
       });
-      router.push("/mahasiswa/dashboard");
+      router.push(redirectPath || "/mahasiswa/dashboard");
     } catch (err: unknown) {
       const message = (err as ApiError).response?.data?.message;
       setError(message || "Gagal login via Google");
