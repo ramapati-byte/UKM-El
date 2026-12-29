@@ -132,7 +132,7 @@ export default function CreateEventPage() {
       formData.append("judul", eventData.title);
       formData.append("deskripsi", eventData.description);
       formData.append("tanggal_waktu", eventData.start_date.replace("T", " ") + ":00");
-      if (eventData.enable_penalty && eventData.end_date) {
+      if (eventData.end_date) {
         formData.append("jam_selesai", eventData.end_date.replace("T", " ") + ":00");
       }
       formData.append("lokasi", eventData.location);
@@ -288,41 +288,50 @@ export default function CreateEventPage() {
                   value={eventData.start_date}
                   onChange={handleEventChange}
                 />
+                <Input
+                  label="Waktu Selesai (Opsional)"
+                  name="end_date"
+                  type="datetime-local"
+                  icon="bi-calendar-check"
+                  value={eventData.end_date}
+                  onChange={handleEventChange}
+                  helper="Digunakan untuk durasi event & batas absensi"
+                />
+              </div>
 
-                <div className="space-y-2">
-                  <RoomSelect
-                    value={roomId}
-                    onChange={(selectedId, selectedName) => {
-                      const prevRoomId = roomId;
-                      setRoomId(selectedId);
-                      if (selectedName) {
-                        setEventData((prev) => ({ ...prev, location: selectedName }));
-                      } else if (selectedId === "custom" && prevRoomId && prevRoomId !== "custom") {
-                        setEventData((prev) => ({ ...prev, location: "" }));
-                      } else if (selectedId === "" && prevRoomId && prevRoomId !== "custom") {
-                        setEventData((prev) => ({ ...prev, location: "" }));
-                      }
-                    }}
-                  />
-                  <Input
-                    label="Nama Lokasi / Link"
-                    name="location"
-                    required
-                    icon="bi-geo-alt"
-                    value={eventData.location}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setEventData((prev) => ({ ...prev, location: val }));
-                      if (val && roomId !== "custom") {
-                        setRoomId("custom");
-                      } else if (!val && roomId === "custom") {
-                        setRoomId("");
-                      }
-                    }}
-                    placeholder="Atau ketik nama lokasi/link..."
-                    helper="Pilih ruangan kampus di atas atau isi lokasi manual."
-                  />
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <RoomSelect
+                  value={roomId}
+                  onChange={(selectedId, selectedName) => {
+                    const prevRoomId = roomId;
+                    setRoomId(selectedId);
+                    if (selectedName) {
+                      setEventData((prev) => ({ ...prev, location: selectedName }));
+                    } else if (selectedId === "custom" && prevRoomId && prevRoomId !== "custom") {
+                      setEventData((prev) => ({ ...prev, location: "" }));
+                    } else if (selectedId === "" && prevRoomId && prevRoomId !== "custom") {
+                      setEventData((prev) => ({ ...prev, location: "" }));
+                    }
+                  }}
+                />
+                <Input
+                  label="Nama Lokasi / Link"
+                  name="location"
+                  required
+                  icon="bi-geo-alt"
+                  value={eventData.location}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setEventData((prev) => ({ ...prev, location: val }));
+                    if (val && roomId !== "custom") {
+                      setRoomId("custom");
+                    } else if (!val && roomId === "custom") {
+                      setRoomId("");
+                    }
+                  }}
+                  placeholder="Atau ketik nama lokasi/link..."
+                  helper="Pilih ruangan kampus di samping atau isi lokasi manual."
+                />
               </div>
 
               {/* Peringatan Bentrok Jadwal / Ruangan (Peringatan Saja) */}

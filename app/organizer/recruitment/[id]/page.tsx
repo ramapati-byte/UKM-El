@@ -36,9 +36,8 @@ export default function RecruitmentDetailPage() {
   // form edit state
   const [editJudul, setEditJudul]           = useState("");
   const [editDeskripsi, setEditDeskripsi]   = useState("");
-  const [editPersyaratan, setEditPersyaratan] = useState("");
+  const [editDivisi, setEditDivisi]         = useState("");
   const [editKuota, setEditKuota]           = useState("");
-  const [editAwal, setEditAwal]             = useState("");
   const [editAkhir, setEditAkhir]           = useState("");
   const [editFields, setEditFields]         = useState<RecruitmentField[]>([]);
 
@@ -59,9 +58,8 @@ export default function RecruitmentDetailPage() {
       setApplicants(apps.data);
       setEditJudul(f.judul);
       setEditDeskripsi(f.deskripsi ?? "");
-      setEditPersyaratan(f.persyaratan ?? "");
+      setEditDivisi(f.divisi ?? "");
       setEditKuota(f.kuota ? String(f.kuota) : "");
-      setEditAwal(f.periodeAwal ? String(f.periodeAwal).slice(0, 10) : "");
       setEditAkhir(f.periodeAkhir ? String(f.periodeAkhir).slice(0, 10) : "");
       setEditFields([...(f.formFields ?? [])]);
     } catch {
@@ -80,9 +78,8 @@ export default function RecruitmentDetailPage() {
       const updated = await memberService.updateRecruitmentForm(form.id, {
         judul: editJudul,
         deskripsi: editDeskripsi || undefined,
-        persyaratan: editPersyaratan || undefined,
+        divisi: editDivisi || undefined,
         kuota: editKuota ? Number(editKuota) : undefined,
-        periodeAwal: editAwal,
         periodeAkhir: editAkhir,
       });
       setForm(updated);
@@ -235,20 +232,16 @@ export default function RecruitmentDetailPage() {
                 <textarea rows={3} value={editDeskripsi} onChange={(e) => setEditDeskripsi(e.target.value)} disabled={!isDraft} className="field resize-none" />
               </div>
               <div>
-                <label className="label-form">Persyaratan</label>
-                <textarea rows={4} value={editPersyaratan} onChange={(e) => setEditPersyaratan(e.target.value)} disabled={!isDraft} className="field resize-none" />
+                <label className="label-form">Divisi yang Dibuka</label>
+                <input type="text" value={editDivisi} onChange={(e) => setEditDivisi(e.target.value)} disabled={!isDraft} placeholder="Contoh: PSDM, Kominfo, Riset & Akademik" className="field" />
               </div>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="label-form">Kuota</label>
-                  <input type="number" min="1" value={editKuota} onChange={(e) => setEditKuota(e.target.value)} disabled={!isDraft} className="field" placeholder="Tidak dibatasi" />
+                  <input type="number" min="0" value={editKuota} onChange={(e) => setEditKuota(e.target.value)} disabled={!isDraft} className="field" placeholder="Tidak dibatasi" />
                 </div>
                 <div>
-                  <label className="label-form">Tanggal Buka</label>
-                  <input type="date" value={editAwal} onChange={(e) => setEditAwal(e.target.value)} disabled={!isDraft} className="field" />
-                </div>
-                <div>
-                  <label className="label-form">Tanggal Tutup</label>
+                  <label className="label-form">Batas Pendaftaran</label>
                   <input type="date" value={editAkhir} onChange={(e) => setEditAkhir(e.target.value)} disabled={!isDraft} className="field" />
                 </div>
               </div>

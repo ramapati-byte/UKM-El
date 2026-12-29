@@ -14,7 +14,6 @@ import { announcementService } from "@/services/announcement.service";
 import type {
   AnnouncementEntity,
   AnnouncementQuery,
-  AnnouncementAudience,
 } from "@/types/announcement";
 import { formatDateShort } from "@/lib/format";
 
@@ -24,19 +23,14 @@ export default function AnnouncementsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
 
-  const [form, setForm] = useState<{
-    judul: string;
-    isi: string;
-    audience: AnnouncementAudience;
-    tanggalMulai: string;
-    tanggalBerakhir: string;
-  }>({
+  const [form, setForm] = useState({
     judul: "",
     isi: "",
-    audience: "ukm",
-    tanggalMulai: new Date().toISOString().split("T")[0],
-    tanggalBerakhir: "",
+    kategori: "Umum",
+    status: "published" as "published" | "draft",
+    isPinned: false,
   });
 
   const [query, setQuery] = useState<AnnouncementQuery>({
@@ -68,28 +62,34 @@ export default function AnnouncementsPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSaving(true);
     try {
+      const today = new Date().toISOString().split("T")[0];
       await announcementService.create({
         judul: form.judul,
         isi: form.isi,
-        audience: form.audience,
-        tanggalMulai: form.tanggalMulai,
-        tanggalBerakhir: form.tanggalBerakhir,
-        isActive: true,
+        audience: "semua",
+        kategori: form.kategori,
+        isPinned: form.isPinned,
+        tanggalMulai: today,
+        tanggalBerakhir: today,
+        isActive: form.status === "published",
       });
       setOpen(false);
       setForm({
         judul: "",
         isi: "",
-        audience: "ukm",
-        tanggalMulai: new Date().toISOString().split("T")[0],
-        tanggalBerakhir: "",
+        kategori: "Umum",
+        status: "published",
+        isPinned: false,
       });
       load();
     } catch (err: unknown) {
       const message =
         err instanceof Error ? err.message : "Gagal membuat pengumuman";
       alert(message);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -120,8 +120,8 @@ export default function AnnouncementsPage() {
 
   return (
     <AppShell
-      title="Pengumuman"
-      subtitle="Publikasi pengumuman internal UKM dan pengumuman global"
+      title="Pengumuman & Warta"
+      subtitle="Publikasi informasi resmi BEM El Rahma"
       breadcrumbs={[
         { label: "Dashboard", href: "/organizer/dashboard" },
         { label: "Pengumuman" },
@@ -138,98 +138,88 @@ export default function AnnouncementsPage() {
         />
 
         {/* Filter Bar */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label className="block text-xs font-semibold text-[#475569] dark:text-slate-400 mb-1">
-                Pencarian
-              </label>
-              <Input
-                placeholder="Cari pengumuman..."
-                value={query.search || ""}
-                onChange={(e) =>
-                  setQuery((q) => ({ ...q, search: e.target.value, page: 1 }))
-                }
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#475569] dark:text-slate-400 mb-1">
-                Target Sasaran
-              </label>
-              <Select
-                value={query.audience || "all"}
-                onChange={(v: string) =>
-                  setQuery((q) => ({ ...q, audience: v as AnnouncementAudience | "all", page: 1 }))
-                }
-              >
-                <option value="all">Semua Sasaran</option>
-                <option value="semua">Semua Mahasiswa (Global)</option>
-                <option value="ukm">Internal UKM</option>
-                <option value="divisi">Internal Pengurus/Divisi</option>
-              </Select>
-            </div>
-            <div className="flex items-end">
-              <Button
-                variant="outline"
-                className="w-full"
-                onClick={() =>
-                  setQuery({
-                    page: 1,
-                    limit: 10,
-                    search: "",
-                    audience: "all",
-                  })
-                }
-              >
-                <i className="bi bi-arrow-counterclockwise mr-1.5" aria-hidden="true" />
-                Reset
-              </Button>
-            </div>
+            <Input
+              icon="bi-search"
+              placeholder="Cari judul pengumuman..."
+              value={query.search || ""}
+              onChange={(e) =>
+                setQuery((q) => ({ ...q, search: e.target.value, page: 1 }))
+              }
+            />
+            <Select
+              value={
+                query.isActive === undefined
+                  ? "all"
+                  : query.isActive
+                  ? "published"
+                  : "draft"
+              }
+              onChange={(v: string) =>
+                setQuery((q) => ({
+                  ...q,
+                  isActive: v === "all" ? undefined : v === "published",
+                  page: 1,
+                }))
+              }
+            >
+              <option value="all">Semua Status</option>
+              <option value="published">Dipublikasikan</option>
+              <option value="draft">Draft</option>
+            </Select>
+            <Button
+              variant="outline"
+              onClick={() =>
+                setQuery({
+                  page: 1,
+                  limit: 10,
+                  search: "",
+                  audience: "all",
+                })
+              }
+            >
+              <i className="bi bi-arrow-counterclockwise mr-1.5" aria-hidden="true" />
+              Reset Filter
+            </Button>
           </div>
         </div>
 
         {error ? (
-          <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl">
-            <p className="text-danger mb-4">{error}</p>
+          <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
+            <p className="text-rose-600 mb-4">{error}</p>
             <Button onClick={load}>Coba Lagi</Button>
           </div>
         ) : (
-          <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+          <div className="space-y-4">
             <DataTable
               loading={loading}
               columns={[
                 {
                   key: "judul",
-                  label: "Judul Pengumuman",
+                  label: "Pengumuman",
                   render: (row) => (
                     <div>
-                      <p className="font-semibold text-slate-900 dark:text-white">
-                        {row.judul}
-                      </p>
-                      <p className="text-xs text-[#475569] line-clamp-1 max-w-md">
+                      <div className="flex items-center gap-2">
+                        {row.isPinned && (
+                          <i className="bi bi-pin-angle-fill text-amber-500 text-xs" aria-hidden="true" />
+                        )}
+                        <p className="font-semibold text-slate-900 dark:text-white">
+                          {row.judul}
+                        </p>
+                      </div>
+                      <p className="text-xs text-slate-500 line-clamp-1 max-w-md">
                         {row.isi}
                       </p>
                     </div>
                   ),
                 },
                 {
-                  key: "audience",
-                  label: "Target Sasaran",
+                  key: "kategori",
+                  label: "Kategori",
                   render: (row) => (
-                    <Badge
-                      variant={
-                        row.audience === "semua"
-                          ? "primary"
-                          : row.audience === "ukm"
-                          ? "info"
-                          : "secondary"
-                      }
-                    >
-                      {row.audience === "semua"
-                        ? "Global (Semua)"
-                        : row.audience === "ukm"
-                        ? "Internal UKM"
-                        : "Divisi"}
+                    <Badge variant="info" size="sm">
+                      {row.kategori || "Umum"}
                     </Badge>
                   ),
                 },
@@ -237,26 +227,21 @@ export default function AnnouncementsPage() {
                   key: "isActive",
                   label: "Status",
                   render: (row) => (
-                    <Badge variant={row.isActive ? "success" : "secondary"} dot>
-                      {row.isActive ? "Aktif" : "Nonaktif"}
+                    <Badge variant={row.isActive ? "success" : "secondary"} size="sm" dot>
+                      {row.isActive ? "Published" : "Draft"}
                     </Badge>
                   ),
                 },
                 {
-                  key: "tanggalMulai",
-                  label: "Periode Tayang",
-                  render: (row) => (
-                    <span className="text-xs text-slate-600 dark:text-slate-400">
-                      {formatDateShort(row.tanggalMulai)} s/d{" "}
-                      {formatDateShort(row.tanggalBerakhir)}
-                    </span>
-                  ),
+                  key: "dibuatPada",
+                  label: "Tanggal",
+                  render: (row) => formatDateShort(row.dibuatPada),
                 },
               ]}
               data={announcements}
               rowActions={[
                 {
-                  label: (row) => (row.isActive ? "Nonaktifkan" : "Aktifkan"),
+                  label: (row) => (row.isActive ? "Jadikan Draft" : "Publikasikan"),
                   onClick: (row) => handleToggle(row.id),
                 },
                 {
@@ -268,96 +253,80 @@ export default function AnnouncementsPage() {
             />
 
             {totalPages > 1 && (
-              <div className="p-4 border-t border-slate-400 dark:border-slate-800 flex justify-between items-center">
-                <span className="text-xs text-[#475569]">
-                  Total {total} pengumuman
-                </span>
-                <Pagination
-                  currentPage={query.page || 1}
-                  totalPages={totalPages}
-                  onPageChange={(page) => setQuery((q) => ({ ...q, page }))}
-                />
-              </div>
+              <Pagination
+                currentPage={query.page || 1}
+                totalPages={totalPages}
+                totalRecords={total}
+                onPageChange={(page) => setQuery((q) => ({ ...q, page }))}
+              />
             )}
           </div>
         )}
 
-        {/* Modal Tambah Pengumuman */}
+        {/* Modal Tambah Pengumuman — aligned to announcements table */}
         <Modal
           open={open}
           onClose={() => setOpen(false)}
           title="Tambah Pengumuman Baru"
         >
           <form onSubmit={handleSubmit} className="space-y-4">
+            <Input
+              label="Judul Pengumuman"
+              value={form.judul}
+              onChange={(e) => setForm({ ...form, judul: e.target.value })}
+              placeholder="Contoh: Jadwal Rapat Koordinasi Mingguan"
+              required
+            />
+
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Judul Pengumuman *
-              </label>
-              <Input
-                value={form.judul}
-                onChange={(e) => setForm({ ...form, judul: e.target.value })}
-                placeholder="Contoh: Jadwal Rapat Koordinasi Mingguan"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Isi Pengumuman *
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                Isi Pengumuman <span className="text-rose-500">*</span>
               </label>
               <textarea
                 value={form.isi}
                 onChange={(e) => setForm({ ...form, isi: e.target.value })}
                 rows={4}
-                className="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20"
                 placeholder="Tuliskan isi pengumuman secara rinci..."
                 required
               />
             </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Target Sasaran *
-              </label>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Select
-                value={form.audience}
+                label="Kategori"
+                value={form.kategori}
+                onChange={(v: string) => setForm({ ...form, kategori: v })}
+              >
+                <option value="Umum">Umum</option>
+                <option value="Akademik">Akademik</option>
+                <option value="Event">Event &amp; Seminar</option>
+                <option value="Rekrutmen">Rekrutmen</option>
+                <option value="Internal">Internal Pengurus</option>
+              </Select>
+              <Select
+                label="Status Publikasi"
+                value={form.status}
                 onChange={(v: string) =>
-                  setForm({ ...form, audience: v as AnnouncementAudience })
+                  setForm({ ...form, status: v as "published" | "draft" })
                 }
               >
-                <option value="ukm">Internal Anggota UKM</option>
-                <option value="divisi">Internal Pengurus Divisi</option>
-                <option value="semua">Semua Mahasiswa (Publik Kampus)</option>
+                <option value="published">Published (Langsung Tayang)</option>
+                <option value="draft">Draft</option>
               </Select>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Tanggal Mulai Tayang *
-                </label>
-                <Input
-                  type="date"
-                  value={form.tanggalMulai}
-                  onChange={(e) =>
-                    setForm({ ...form, tanggalMulai: e.target.value })
-                  }
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Tanggal Selesai Tayang *
-                </label>
-                <Input
-                  type="date"
-                  value={form.tanggalBerakhir}
-                  onChange={(e) =>
-                    setForm({ ...form, tanggalBerakhir: e.target.value })
-                  }
-                  required
-                />
-              </div>
-            </div>
 
-            <div className="flex justify-end gap-2 pt-4 border-t border-slate-300 dark:border-slate-800">
+            <label className="flex items-center gap-2.5 cursor-pointer text-sm text-slate-700 dark:text-slate-300">
+              <input
+                type="checkbox"
+                checked={form.isPinned}
+                onChange={(e) => setForm({ ...form, isPinned: e.target.checked })}
+                className="w-4 h-4 rounded text-indigo-600"
+              />
+              <span>Sematkan pengumuman di paling atas (Pin)</span>
+            </label>
+
+            <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
               <Button
                 type="button"
                 variant="outline"
@@ -365,9 +334,8 @@ export default function AnnouncementsPage() {
               >
                 Batal
               </Button>
-              <Button type="submit">
-                <i className="bi bi-broadcast mr-1.5" aria-hidden="true" />
-                Publikasikan
+              <Button type="submit" loading={saving} icon="bi-broadcast">
+                Simpan Pengumuman
               </Button>
             </div>
           </form>

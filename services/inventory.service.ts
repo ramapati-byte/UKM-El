@@ -48,8 +48,9 @@ class InventoryMockService implements InventoryService {
       kode: payload.kode,
       nama: payload.nama,
       kategori: payload.kategori,
-      kondisi: "baru",
+      kondisi: payload.kondisi || "baik",
       stok: payload.stok,
+      jumlahTotal: payload.jumlahTotal ?? payload.stok,
       lokasi: payload.lokasi,
       gambarUrl: payload.gambarUrl,
       keterangan: payload.keterangan,
@@ -103,7 +104,9 @@ class InventoryMockService implements InventoryService {
       tanggalPinjam: payload.tanggalPinjam,
       tanggalKembaliRencana: payload.tanggalKembaliRencana,
       status: "diajukan",
-      dipinjamOleh: "user-001",
+      dipinjamOleh: payload.namaPeminjam || "Anggota BEM",
+      kontakPeminjam: payload.kontakPeminjam || null,
+      catatanCheckout: payload.catatanCheckout || null,
       ukmId: "ukm-bem",
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -160,11 +163,14 @@ interface BackendLoanRow {
   item_id: number | string;
   nama_barang?: string;
   nama_peminjam: string;
+  kontak_peminjam?: string | null;
   jumlah?: number | null;
   tanggal_pinjam?: string;
   tanggal_kembali_rencana?: string;
   tanggal_kembali_aktual?: string | null;
   keperluan?: string | null;
+  kondisi_checkin?: string | null;
+  catatan_checkin?: string | null;
   status?: string | null;
   created_at?: string;
   updated_at?: string;
@@ -183,9 +189,10 @@ function mapInventoryRow(r: BackendInventoryRow): InventoryItem {
     id: String(r.id),
     kode: r.kode_barang || `INV-${r.id}`,
     nama: r.nama_barang,
-    kategori: r.kategori === "ruang" ? "ruang" : "barang",
+    kategori: (r.kategori || "Umum").toLowerCase(),
     kondisi: mapInventoryCondition(r.kondisi),
     stok: r.jumlah_tersedia ?? r.jumlah_total ?? 0,
+    jumlahTotal: r.jumlah_total ?? r.jumlah_tersedia ?? 0,
     lokasi: r.lokasi_simpan || null,
     keterangan: r.catatan || null,
     ukmId: r.organizer_id ? String(r.organizer_id) : "ukm-default",
@@ -214,8 +221,11 @@ function mapLoanRow(r: BackendLoanRow): InventoryLoan {
     tanggalKembaliRencana: r.tanggal_kembali_rencana || now,
     tanggalKembaliRealisasi: r.tanggal_kembali_aktual || null,
     status: mapLoanStatus(r.status),
+    kondisiCheckin: r.kondisi_checkin ? mapInventoryCondition(r.kondisi_checkin) : null,
+    catatanCheckin: r.catatan_checkin || null,
     catatanCheckout: r.keperluan || null,
     dipinjamOleh: r.nama_peminjam,
+    kontakPeminjam: r.kontak_peminjam || null,
     ukmId: "ukm-default",
     createdAt: r.created_at || now,
     updatedAt: r.updated_at || r.created_at || now,
@@ -252,12 +262,15 @@ class InventoryRealService implements InventoryService {
   }
 
   async create(payload: InventoryCreatePayload): Promise<InventoryItem> {
+    const totalQty = Number(payload.jumlahTotal ?? payload.stok) || 1;
+    const availQty = Number(payload.stok ?? totalQty) || 0;
     const res = await api.post<{ id: number | string }>("/organizer/inventory", {
       nama_barang: payload.nama,
       kode_barang: payload.kode,
-      kategori: payload.kategori,
-      jumlah_total: payload.stok,
-      kondisi: "baik",
+      kategori: payload.kategori || "Umum",
+      jumlah_total: totalQty,
+      jumlah_tersedia: availQty,
+      kondisi: payload.kondisi || "baik",
       lokasi_simpan: payload.lokasi || null,
       catatan: payload.keterangan || null,
     });
@@ -267,8 +280,9 @@ class InventoryRealService implements InventoryService {
       kode: payload.kode,
       nama: payload.nama,
       kategori: payload.kategori,
-      kondisi: "baik",
-      stok: payload.stok,
+      kondisi: payload.kondisi || "baik",
+      stok: availQty,
+      jumlahTotal: totalQty,
       lokasi: payload.lokasi || null,
       gambarUrl: payload.gambarUrl || null,
       keterangan: payload.keterangan || null,
@@ -280,17 +294,19 @@ class InventoryRealService implements InventoryService {
 
   async update(id: string, payload: Partial<InventoryCreatePayload>): Promise<InventoryItem> {
     const current = await this.detail(id);
+    const totalQty = payload.jumlahTotal ?? payload.stok ?? current.jumlahTotal ?? current.stok;
+    const availQty = payload.stok ?? current.stok;
     await api.put(`/organizer/inventory/${id}`, {
       nama_barang: payload.nama ?? current.nama,
       kode_barang: payload.kode ?? current.kode,
       kategori: payload.kategori ?? current.kategori,
-      jumlah_total: payload.stok ?? current.stok,
-      jumlah_tersedia: payload.stok ?? current.stok,
-      kondisi: current.kondisi,
+      jumlah_total: totalQty,
+      jumlah_tersedia: availQty,
+      kondisi: payload.kondisi ?? current.kondisi,
       lokasi_simpan: payload.lokasi ?? current.lokasi ?? null,
       catatan: payload.keterangan ?? current.keterangan ?? null,
     });
-    return { ...current, ...payload, updatedAt: new Date().toISOString() };
+    return { ...current, ...payload, jumlahTotal: totalQty, stok: availQty, updatedAt: new Date().toISOString() };
   }
 
   async delete(id: string): Promise<void> {
@@ -318,7 +334,8 @@ class InventoryRealService implements InventoryService {
   async createLoan(payload: LoanCreatePayload): Promise<InventoryLoan> {
     const res = await api.post<{ id: number | string }>("/organizer/inventory/loans", {
       item_id: Number(payload.itemId),
-      nama_peminjam: "Anggota UKM",
+      nama_peminjam: payload.namaPeminjam,
+      kontak_peminjam: payload.kontakPeminjam || null,
       jumlah: payload.jumlah,
       tanggal_pinjam: payload.tanggalPinjam,
       tanggal_kembali_rencana: payload.tanggalKembaliRencana,
@@ -333,9 +350,10 @@ class InventoryRealService implements InventoryService {
       jumlah: payload.jumlah,
       tanggalPinjam: payload.tanggalPinjam,
       tanggalKembaliRencana: payload.tanggalKembaliRencana,
-      status: "disetujui",
+      status: "diajukan",
       catatanCheckout: payload.catatanCheckout || null,
-      dipinjamOleh: "Anggota UKM",
+      dipinjamOleh: payload.namaPeminjam,
+      kontakPeminjam: payload.kontakPeminjam || null,
       ukmId: "ukm-default",
       createdAt: now,
       updatedAt: now,

@@ -172,24 +172,28 @@ class FinanceRealService implements FinanceService {
 
   async create(payload: FinanceCreatePayload): Promise<FinanceTransaction> {
     const res = await api.post<{ id: number | string; nomor_transaksi?: string }>("/organizer/finance", {
+      nomor_transaksi: payload.nomorTransaksi || undefined,
       jenis: payload.jenis,
       kategori: payload.kategori,
+      status: payload.status || "diajukan",
       nominal: payload.nominal,
       deskripsi: payload.deskripsi,
       tanggal_transaksi: payload.tanggalTransaksi,
       bukti_file: payload.buktiFile ?? null,
+      catatan: payload.catatan ?? null,
     });
     const now = new Date().toISOString();
     return {
       id: String(res.data?.id ?? Date.now()),
-      nomorTransaksi: res.data?.nomor_transaksi || `TRX-${Date.now()}`,
+      nomorTransaksi: res.data?.nomor_transaksi || payload.nomorTransaksi || `TRX-${Date.now()}`,
       jenis: payload.jenis,
       kategori: payload.kategori,
-      status: "diajukan",
+      status: payload.status || "diajukan",
       nominal: payload.nominal,
       deskripsi: payload.deskripsi,
       tanggalTransaksi: payload.tanggalTransaksi,
       buktiFile: payload.buktiFile ?? null,
+      catatan: payload.catatan ?? null,
       ukmId: "ukm-default",
       kegiatanId: payload.kegiatanId ?? null,
       createdBy: "Organizer",

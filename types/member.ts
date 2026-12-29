@@ -112,6 +112,7 @@ export interface RecruitmentForm {
   ukmId: string;
   judul: string;
   deskripsi?: string;
+  divisi?: string;
   persyaratan?: string;
   kuota?: number;
   periodeAwal: string;
@@ -167,6 +168,7 @@ export interface RecruitmentFormCreatePayload {
   ukmId: string;
   judul: string;
   deskripsi?: string;
+  divisi?: string;
   persyaratan?: string;
   kuota?: number;
   periodeAwal: string;

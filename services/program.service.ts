@@ -75,6 +75,8 @@ interface BackendProgramRow {
   deskripsi?: string | null;
   periode?: string | null;
   divisi?: string | null;
+  penanggung_jawab?: string | null;
+  target_tanggal?: string | null;
   target_peserta?: number | null;
   anggaran?: number | null;
   tanggal_mulai?: string | null;
@@ -112,8 +114,10 @@ function mapProgramRow(r: BackendProgramRow): ProgramEntity {
     status: mapProgramStatus(r.status),
     ukmId: r.organizer_id ? String(r.organizer_id) : "ukm-default",
     divisi: r.divisi || undefined,
+    penanggungJawab: r.penanggung_jawab || undefined,
+    anggaran: Number(r.anggaran || 0),
     tanggalMulai: r.tanggal_mulai || now,
-    tanggalSelesai: r.tanggal_selesai || now,
+    tanggalSelesai: r.target_tanggal || r.tanggal_selesai || now,
     createdBy: r.organizer_id ? `Organizer #${r.organizer_id}` : "Organizer",
     createdAt: r.created_at || now,
     updatedAt: r.updated_at || r.created_at || now,
@@ -153,7 +157,9 @@ class ProgramRealService implements ProgramService {
       nama_program: payload.nama,
       deskripsi: payload.deskripsi || null,
       divisi: payload.divisi || null,
+      penanggung_jawab: payload.penanggungJawab || null,
       target_tanggal: payload.tanggalSelesai ? String(payload.tanggalSelesai).slice(0, 10) : null,
+      anggaran: Number(payload.anggaran) || 0,
       progress: payload.realisasi ?? 0,
       status: toBackendProgramStatus(payload.status),
     });
@@ -173,7 +179,9 @@ class ProgramRealService implements ProgramService {
       nama_program: merged.nama,
       deskripsi: merged.deskripsi || null,
       divisi: merged.divisi || null,
+      penanggung_jawab: merged.penanggungJawab || null,
       target_tanggal: merged.tanggalSelesai ? String(merged.tanggalSelesai).slice(0, 10) : null,
+      anggaran: Number(merged.anggaran) || 0,
       progress: merged.realisasi,
       status: toBackendProgramStatus(merged.status),
     });

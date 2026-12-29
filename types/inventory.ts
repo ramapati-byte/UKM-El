@@ -2,7 +2,7 @@
 
 import type { BaseQuery } from "./common";
 
-export type InventoryCategory = "barang" | "ruang";
+export type InventoryCategory = "barang" | "ruang" | "elektronik" | "perlengkapan" | "umum" | string;
 export type InventoryCondition = "baru" | "baik" | "rusak_ringan" | "rusak_berat" | "hilang";
 export type LoanStatus = "diajukan" | "disetujui" | "ditolak" | "dikembalikan" | "terlambat";
 
@@ -13,6 +13,7 @@ export interface InventoryItem {
   kategori: InventoryCategory;
   kondisi: InventoryCondition;
   stok: number;
+  jumlahTotal?: number;
   lokasi?: string | null;
   gambarUrl?: string | null;
   keterangan?: string | null;
@@ -42,6 +43,7 @@ export interface InventoryLoan {
   catatanCheckout?: string | null;
   catatanCheckin?: string | null;
   dipinjamOleh: string;
+  kontakPeminjam?: string | null;
   disetujuiOleh?: string | null;
   ukmId: string;
   createdAt: string;
@@ -57,7 +59,9 @@ export interface InventoryCreatePayload {
   kode: string;
   nama: string;
   kategori: InventoryCategory;
+  kondisi?: InventoryCondition;
   stok: number;
+  jumlahTotal?: number;
   lokasi?: string;
   gambarUrl?: string;
   keterangan?: string;
@@ -65,6 +69,8 @@ export interface InventoryCreatePayload {
 
 export interface LoanCreatePayload {
   itemId: string;
+  namaPeminjam: string;
+  kontakPeminjam?: string;
   jumlah: number;
   tanggalPinjam: string;
   tanggalKembaliRencana: string;

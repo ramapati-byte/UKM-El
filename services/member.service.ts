@@ -39,7 +39,7 @@ export interface MemberService {
   deleteMember(id: string, payload?: { alasan?: string; catatan?: string }): Promise<void>;
   getMemberHistory(mahasiswaId: string): Promise<MemberHistoryItem[]>;
   getMemberActivityLog(mahasiswaId: string): Promise<MemberActivityLog[]>;
-  getMemberHistoryReport(): Promise<MemberActivityLog[] & any[]>;
+  getMemberHistoryReport(): Promise<MemberActivityLog[]>;
   getMemberStats(ukmId?: string): Promise<MemberStats>;
   searchMahasiswaForMember(q: string): Promise<Array<{ id: number | string; nim?: string; nama_lengkap: string; email?: string; prodi?: string; sudah_anggota?: boolean }>>;
   addMemberDirect(payload: { mahasiswa_id: number | string; divisi?: string; jabatan?: string; status?: MemberStatus; catatan?: string }): Promise<void>;
@@ -171,7 +171,7 @@ class MemberMockService implements MemberService {
     return [];
   }
 
-  async getMemberHistoryReport(): Promise<MemberActivityLog[] & any[]> {
+  async getMemberHistoryReport(): Promise<MemberActivityLog[]> {
     await delay();
     return [];
   }
@@ -472,10 +472,12 @@ interface BackendRecruitmentRow {
   organizer_id?: number | string;
   judul: string;
   deskripsi?: string;
+  divisi?: string;
   persyaratan?: string;
   kuota?: number;
   tanggal_buka?: string;
   tanggal_tutup?: string;
+  batas_pendaftaran?: string;
   status?: string;
   total_pendaftar?: number;
   created_at?: string;
@@ -538,10 +540,11 @@ function mapRecruitmentRow(r: BackendRecruitmentRow): RecruitmentForm {
     ukmId: r.organizer_id ? String(r.organizer_id) : "ukm-default",
     judul: r.judul,
     deskripsi: r.deskripsi || undefined,
+    divisi: r.divisi || undefined,
     persyaratan: r.persyaratan || undefined,
     kuota: r.kuota ?? undefined,
     periodeAwal: r.tanggal_buka || r.created_at || now,
-    periodeAkhir: r.tanggal_tutup || (r as unknown as { batas_pendaftaran?: string }).batas_pendaftaran || now,
+    periodeAkhir: r.batas_pendaftaran || r.tanggal_tutup || now,
     status,
     stages: ["pendaftaran", "verifikasi", "seleksi", "pengumuman"],
     formFields: (() => {
@@ -659,9 +662,9 @@ class MemberRealService implements MemberService {
     }
   }
 
-  async getMemberHistoryReport(): Promise<MemberActivityLog[] & any[]> {
+  async getMemberHistoryReport(): Promise<MemberActivityLog[]> {
     try {
-      const res = await api.get<{ data?: any[] }>("/organizer/members/history");
+      const res = await api.get<{ data?: MemberActivityLog[] }>("/organizer/members/history");
       return Array.isArray(res.data?.data) ? res.data.data : [];
     } catch {
       return [];
@@ -716,11 +719,10 @@ class MemberRealService implements MemberService {
     const res = await api.post<{ id: number | string }>("/organizer/recruitment", {
       judul: payload.judul,
       deskripsi: payload.deskripsi || null,
-      persyaratan: payload.persyaratan || null,
-      kuota: payload.kuota ?? null,
-      tanggal_buka: payload.periodeAwal,
-      tanggal_tutup: payload.periodeAkhir,
-      status: payload.status || "open",
+      divisi: payload.divisi || null,
+      kuota: payload.kuota ?? 0,
+      batas_pendaftaran: payload.periodeAkhir ? String(payload.periodeAkhir).slice(0, 10) : null,
+      status: payload.status === "closed" ? "tutup" : "buka",
       form_fields: payload.formFields ?? [],
     });
     return this.getRecruitmentFormById(String(res.data?.id));
@@ -733,8 +735,9 @@ class MemberRealService implements MemberService {
     await api.put(`/organizer/recruitment/${id}`, {
       judul: payload.judul,
       deskripsi: payload.deskripsi,
+      divisi: payload.divisi,
       kuota: payload.kuota,
-      tanggal_tutup: payload.periodeAkhir,
+      batas_pendaftaran: payload.periodeAkhir ? String(payload.periodeAkhir).slice(0, 10) : undefined,
       status: payload.status,
       form_fields: payload.formFields,
     });

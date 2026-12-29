@@ -36,12 +36,15 @@ export interface FinanceQuery extends BaseQuery {
 }
 
 export interface FinanceCreatePayload {
+  nomorTransaksi?: string;
   jenis: FinanceType;
   kategori: FinanceCategory;
+  status?: FinanceStatus;
   nominal: number;
   deskripsi: string;
   tanggalTransaksi: string;
-  buktiFile?: string;
+  buktiFile?: string | null;
+  catatan?: string | null;
   kegiatanId?: string;
 }
 

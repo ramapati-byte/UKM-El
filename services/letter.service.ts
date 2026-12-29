@@ -7,6 +7,7 @@ import type {
   LetterStatusPayload,
   LetterTemplate,
   LetterService,
+  LetterType,
 } from "../types/letter";
 import api from "../lib/api";
 import { isMockEnabled } from "../lib/env";
@@ -39,16 +40,17 @@ class LetterMockService implements LetterService {
   }
 
   async create(payload: LetterCreatePayload): Promise<LetterEntity> {
-    const nomorSurat = await this.generateNomorSurat(payload.jenis);
+    const nomorSurat = payload.nomorSurat || (await this.generateNomorSurat(payload.jenis));
     const id = `ltr-${Date.now()}`;
     const letter: LetterEntity = {
       id,
       nomorSurat,
       jenis: payload.jenis,
-      status: "draft",
+      status: payload.status || "draft",
       prioritas: payload.prioritas ?? "normal",
       perihal: payload.perihal,
       tujuan: payload.tujuan,
+      isiSurat: payload.isiSurat || null,
       pengirim: payload.pengirim,
       tanggalSurat: payload.tanggalSurat,
       tanggalTerima: undefined,
@@ -81,11 +83,18 @@ class LetterMockService implements LetterService {
     return [...this.templates];
   }
 
-  async generateNomorSurat(jenis: string): Promise<string> {
+  async generateNomorSurat(jenis: LetterType): Promise<string> {
     const now = new Date();
     const tahun = now.getFullYear();
     const bulan = String(now.getMonth() + 1).padStart(2, "0");
-    const prefix = jenis === "surat_masuk" ? "SM" : "SK";
+    const prefix =
+      jenis === "surat_masuk" || jenis === "masuk"
+        ? "SM"
+        : jenis === "keputusan"
+        ? "SKP"
+        : jenis === "tugas"
+        ? "ST"
+        : "SK";
     const nomor = String(++this.counter).padStart(3, "0");
     return `${prefix}/${tahun}/${bulan}/${nomor}`;
   }
@@ -105,24 +114,45 @@ interface BackendLetterRow {
   updated_at?: string;
 }
 
+function toBackendJenis(jenis: LetterType): "masuk" | "keluar" | "keputusan" | "tugas" {
+  if (jenis === "surat_masuk" || jenis === "masuk") return "masuk";
+  if (jenis === "keputusan") return "keputusan";
+  if (jenis === "tugas") return "tugas";
+  return "keluar";
+}
+
+function toBackendStatus(status?: LetterEntity["status"]): "draft" | "terkirim" | "arsip" {
+  if (status === "terkirim" || status === "disetujui") return "terkirim";
+  if (status === "arsip" || status === "diarsip") return "arsip";
+  return "draft";
+}
+
 function mapLetterRow(r: BackendLetterRow): LetterEntity {
   const now = new Date().toISOString();
   const status: LetterEntity["status"] =
     r.status === "terkirim"
-      ? "disetujui"
+      ? "terkirim"
       : r.status === "arsip"
-      ? "diarsip"
-      : r.status === "draft"
-      ? "draft"
-      : "diajukan";
+      ? "arsip"
+      : "draft";
+  const jenis: LetterType =
+    r.jenis_surat === "masuk"
+      ? "masuk"
+      : r.jenis_surat === "keputusan"
+      ? "keputusan"
+      : r.jenis_surat === "tugas"
+      ? "tugas"
+      : "keluar";
+
   return {
     id: String(r.id),
     nomorSurat: r.nomor_surat || `SRT-${r.id}`,
-    jenis: r.jenis_surat === "masuk" ? "surat_masuk" : "surat_keluar",
+    jenis,
     status,
     prioritas: "normal",
     perihal: r.perihal,
     tujuan: r.tujuan || null,
+    isiSurat: r.isi_surat || null,
     pengirim: null,
     tanggalSurat: r.tanggal_surat || now,
     fileUrl: null,
@@ -144,7 +174,8 @@ class LetterRealService implements LetterService {
       );
     }
     if (params?.jenis && params.jenis !== "all") {
-      mapped = mapped.filter((l) => l.jenis === params.jenis);
+      const target = toBackendJenis(params.jenis);
+      mapped = mapped.filter((l) => toBackendJenis(l.jenis) === target);
     }
     if (params?.status && params.status !== "all") {
       mapped = mapped.filter((l) => l.status === params.status);
@@ -162,24 +193,28 @@ class LetterRealService implements LetterService {
   }
 
   async create(payload: LetterCreatePayload): Promise<LetterEntity> {
-    const nomor = await this.generateNomorSurat(payload.jenis);
+    const nomor = payload.nomorSurat?.trim() || (await this.generateNomorSurat(payload.jenis));
+    const backendJenis = toBackendJenis(payload.jenis);
+    const backendStatus = toBackendStatus(payload.status);
     const res = await api.post<{ id: number | string }>("/organizer/letters", {
       nomor_surat: nomor,
-      jenis_surat: payload.jenis === "surat_masuk" ? "masuk" : "keluar",
+      jenis_surat: backendJenis,
       perihal: payload.perihal,
       tujuan: payload.tujuan || payload.pengirim || null,
+      isi_surat: payload.isiSurat || null,
       tanggal_surat: payload.tanggalSurat,
-      status: "draft",
+      status: backendStatus,
     });
     const now = new Date().toISOString();
     return {
       id: String(res.data?.id ?? Date.now()),
       nomorSurat: nomor,
-      jenis: payload.jenis,
-      status: "diajukan",
+      jenis: backendJenis,
+      status: backendStatus,
       prioritas: payload.prioritas || "normal",
       perihal: payload.perihal,
       tujuan: payload.tujuan || null,
+      isiSurat: payload.isiSurat || null,
       pengirim: payload.pengirim || null,
       tanggalSurat: payload.tanggalSurat,
       fileUrl: payload.fileUrl || null,
@@ -192,21 +227,17 @@ class LetterRealService implements LetterService {
 
   async updateStatus(id: string, payload: LetterStatusPayload): Promise<LetterEntity> {
     const current = await this.detail(id);
-    const backendStatus =
-      payload.status === "disetujui"
-        ? "terkirim"
-        : payload.status === "diarsip"
-        ? "arsip"
-        : "draft";
+    const backendStatus = toBackendStatus(payload.status);
     await api.put(`/organizer/letters/${id}`, {
       nomor_surat: current.nomorSurat,
-      jenis_surat: current.jenis === "surat_masuk" ? "masuk" : "keluar",
+      jenis_surat: toBackendJenis(current.jenis),
       perihal: current.perihal,
       tujuan: current.tujuan || current.pengirim,
+      isi_surat: current.isiSurat || null,
       tanggal_surat: current.tanggalSurat,
       status: backendStatus,
     });
-    return { ...current, status: payload.status, updatedAt: new Date().toISOString() };
+    return { ...current, status: backendStatus, updatedAt: new Date().toISOString() };
   }
 
   async delete(id: string): Promise<void> {
@@ -217,8 +248,15 @@ class LetterRealService implements LetterService {
     return [...MOCK_LETTER_TEMPLATES];
   }
 
-  async generateNomorSurat(jenis: "surat_masuk" | "surat_keluar"): Promise<string> {
-    const prefix = jenis === "surat_masuk" ? "SM" : "SK";
+  async generateNomorSurat(jenis: LetterType): Promise<string> {
+    const prefix =
+      jenis === "surat_masuk" || jenis === "masuk"
+        ? "SM"
+        : jenis === "keputusan"
+        ? "SKP"
+        : jenis === "tugas"
+        ? "ST"
+        : "SK";
     const year = new Date().getFullYear();
     const rand = String(Math.floor(100 + Math.random() * 900));
     return `${rand}/${prefix}/BEM/${year}`;

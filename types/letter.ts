@@ -2,8 +2,14 @@
 
 import type { BaseQuery } from "./common";
 
-export type LetterType = "surat_masuk" | "surat_keluar";
-export type LetterStatus = "draft" | "diajukan" | "disetujui" | "ditolak" | "diarsip";
+export type LetterType =
+  | "surat_masuk"
+  | "surat_keluar"
+  | "masuk"
+  | "keluar"
+  | "keputusan"
+  | "tugas";
+export type LetterStatus = "draft" | "terkirim" | "arsip" | "diajukan" | "disetujui" | "ditolak" | "diarsip";
 export type LetterPriority = "rendah" | "normal" | "tinggi" | "urgent";
 
 export interface LetterTemplate {
@@ -22,6 +28,7 @@ export interface LetterEntity {
   prioritas: LetterPriority;
   perihal: string;
   tujuan?: string | null;
+  isiSurat?: string | null;
   pengirim?: string | null;
   tanggalSurat: string;
   tanggalTerima?: string | null;
@@ -40,12 +47,15 @@ export interface LetterQuery extends BaseQuery {
 }
 
 export interface LetterCreatePayload {
+  nomorSurat?: string;
   jenis: LetterType;
   prioritas?: LetterPriority;
   perihal: string;
   tujuan?: string;
+  isiSurat?: string;
   pengirim?: string;
   tanggalSurat: string;
+  status?: LetterStatus;
   fileUrl?: string;
 }
 

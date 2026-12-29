@@ -15,6 +15,8 @@ export interface ProgramEntity {
   status: ProgramStatus;
   ukmId: string;
   divisi?: string;
+  penanggungJawab?: string;
+  anggaran?: number;
   tanggalMulai: string;
   tanggalSelesai: string;
   createdBy: string;

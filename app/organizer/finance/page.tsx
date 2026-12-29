@@ -10,6 +10,7 @@ import Modal from "@/components/ui/Modal";
 import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
 import Badge from "@/components/ui/Badge";
+import StatCard from "@/components/ui/StatCard";
 import Pagination from "@/components/ui/Pagination";
 import { financeService } from "@/services/finance.service";
 import type {
@@ -22,7 +23,6 @@ import type {
 import type { BadgeVariant } from "@/types/common";
 import { formatRupiah, formatDateShort } from "@/lib/format";
 
-// ─── Status → Badge variant mapping ──────────────────────
 const STATUS_VARIANT: Record<FinanceStatus, BadgeVariant> = {
   diajukan: "info",
   disetujui: "success",
@@ -39,7 +39,6 @@ const STATUS_LABEL: Record<FinanceStatus, string> = {
   dibatalkan: "Dibatalkan",
 };
 
-// ─── Jenis → Badge variant mapping ───────────────────────
 const JENIS_VARIANT: Record<FinanceType, BadgeVariant> = {
   pemasukan: "success",
   pengeluaran: "danger",
@@ -50,18 +49,19 @@ const JENIS_LABEL: Record<FinanceType, string> = {
   pengeluaran: "Pengeluaran",
 };
 
-// ─── Row type for DataTable ──────────────────────────────
 interface TransactionRow {
   id: string;
   nomorTransaksi: string;
   jenis: FinanceType;
   kategori: string;
   nominal: number;
+  deskripsi: string;
+  buktiFile?: string | null;
+  catatan?: string | null;
   status: FinanceStatus;
   tanggalTransaksi: string;
 }
 
-// ─── Helper: trigger blob download ───────────────────────
 function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
@@ -73,6 +73,8 @@ function downloadBlob(blob: Blob, filename: string): void {
   URL.revokeObjectURL(url);
 }
 
+const getTodayDate = () => new Date().toISOString().split("T")[0];
+
 export default function FinancePage() {
   const [transactions, setTransactions] = useState<FinanceTransaction[]>([]);
   const [total, setTotal] = useState(0);
@@ -80,13 +82,17 @@ export default function FinancePage() {
   const [error, setError] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
   const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
-    jenis: "pemasukan",
-    kategori: "operasional",
+    nomorTransaksi: "",
+    jenis: "pemasukan" as FinanceType,
+    kategori: "operasional" as FinanceCategory,
+    status: "diajukan" as FinanceStatus,
     nominal: "",
     deskripsi: "",
-    tanggalTransaksi: "",
-    kegiatanId: "",
+    tanggalTransaksi: getTodayDate(),
+    buktiFile: "",
+    catatan: "",
   });
   const [query, setQuery] = useState<FinanceQuery>({ page: 1, limit: 10 });
 
@@ -110,32 +116,54 @@ export default function FinancePage() {
     load();
   }, [load]);
 
-  // ─── Handlers ────────────────────────────────────────────
+  const handleBuktiUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      alert("Ukuran file bukti maksimal 2 MB.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      setForm((prev) => ({ ...prev, buktiFile: String(reader.result || "") }));
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSaving(true);
     try {
       await financeService.create({
-        jenis: form.jenis as FinanceType,
-        kategori: form.kategori as FinanceCategory,
+        nomorTransaksi: form.nomorTransaksi.trim() || undefined,
+        jenis: form.jenis,
+        kategori: form.kategori,
+        status: form.status,
         nominal: Number(form.nominal),
         deskripsi: form.deskripsi,
-        tanggalTransaksi: form.tanggalTransaksi,
-        kegiatanId: form.kegiatanId || undefined,
+        tanggalTransaksi: form.tanggalTransaksi || getTodayDate(),
+        buktiFile: form.buktiFile.trim() || null,
+        catatan: form.catatan.trim() || null,
       });
       setOpen(false);
       setForm({
+        nomorTransaksi: "",
         jenis: "pemasukan",
         kategori: "operasional",
+        status: "diajukan",
         nominal: "",
         deskripsi: "",
-        tanggalTransaksi: "",
-        kegiatanId: "",
+        tanggalTransaksi: getTodayDate(),
+        buktiFile: "",
+        catatan: "",
       });
       load();
     } catch (err: unknown) {
       const message =
         err instanceof Error ? err.message : "Gagal membuat transaksi";
       setError(message);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -152,6 +180,18 @@ export default function FinancePage() {
     } catch (err: unknown) {
       const message =
         err instanceof Error ? err.message : "Gagal memperbarui status";
+      setError(message);
+    }
+  };
+
+  const handleDelete = async (id: string, nomor: string) => {
+    if (!confirm(`Hapus transaksi "${nomor}"?`)) return;
+    try {
+      await financeService.delete(id);
+      load();
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : "Gagal menghapus transaksi";
       setError(message);
     }
   };
@@ -199,30 +239,6 @@ export default function FinancePage() {
     setQuery((prev) => ({ ...prev, page }));
   };
 
-  // ─── Loading state ──────────────────────────────────────
-  if (loading && transactions.length === 0) {
-    return (
-      <AppShell title="Keuangan UKM">
-        <div className="flex items-center justify-center min-h-[400px]">
-          Memuat data...
-        </div>
-      </AppShell>
-    );
-  }
-
-  // ─── Error state (no data loaded yet) ───────────────────
-  if (error && transactions.length === 0) {
-    return (
-      <AppShell title="Keuangan UKM">
-        <div className="p-6 text-center">
-          <p className="text-danger">{error}</p>
-          <Button onClick={load}>Coba Lagi</Button>
-        </div>
-      </AppShell>
-    );
-  }
-
-  // ─── Computed values ────────────────────────────────────
   const totalPemasukan = transactions
     .filter((t) => t.jenis === "pemasukan")
     .reduce((s, t) => s + t.nominal, 0);
@@ -232,9 +248,26 @@ export default function FinancePage() {
   const saldo = totalPemasukan - totalPengeluaran;
   const totalPages = Math.max(1, Math.ceil(total / (query.limit ?? 10)));
 
-  // ─── Table columns with render functions ────────────────
   const columns: Column<TransactionRow>[] = [
-    { key: "nomorTransaksi", label: "Nomor Transaksi" },
+    {
+      key: "nomorTransaksi",
+      label: "Nomor & Deskripsi",
+      render: (row) => (
+        <div>
+          <p className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">
+            {row.nomorTransaksi}
+          </p>
+          <p className="text-sm font-medium text-slate-900 dark:text-slate-100 line-clamp-1">
+            {row.deskripsi || "-"}
+          </p>
+          {row.catatan && (
+            <p className="text-[11px] text-slate-400 line-clamp-1">
+              Catatan: {row.catatan}
+            </p>
+          )}
+        </div>
+      ),
+    },
     {
       key: "jenis",
       label: "Jenis",
@@ -244,12 +277,37 @@ export default function FinancePage() {
         </Badge>
       ),
     },
-    { key: "kategori", label: "Kategori" },
+    {
+      key: "kategori",
+      label: "Kategori",
+      render: (row) => <span className="capitalize text-xs font-medium">{row.kategori}</span>,
+    },
     {
       key: "nominal",
       label: "Nominal",
       align: "right",
-      render: (row) => formatRupiah(row.nominal),
+      render: (row) => (
+        <span className="font-bold tabular-nums">{formatRupiah(row.nominal)}</span>
+      ),
+    },
+    {
+      key: "buktiFile",
+      label: "Bukti",
+      align: "center",
+      render: (row) =>
+        row.buktiFile ? (
+          <a
+            href={row.buktiFile}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline"
+          >
+            <i className="bi bi-paperclip" aria-hidden="true" />
+            Lihat
+          </a>
+        ) : (
+          <span className="text-xs text-slate-400">-</span>
+        ),
     },
     {
       key: "status",
@@ -267,208 +325,174 @@ export default function FinancePage() {
     },
   ];
 
-  // ─── Map transactions to row data ──────────────────────
   const tableData: TransactionRow[] = transactions.map((t) => ({
     id: t.id,
     nomorTransaksi: t.nomorTransaksi,
     jenis: t.jenis,
     kategori: t.kategori,
     nominal: t.nominal,
+    deskripsi: t.deskripsi,
+    buktiFile: t.buktiFile,
+    catatan: t.catatan,
     status: t.status,
     tanggalTransaksi: t.tanggalTransaksi,
   }));
 
   return (
-    <AppShell title="Keuangan UKM" subtitle="Ledger keuangan per UKM">
-      <PageHeader
-        title="Ledger Keuangan"
-        actions={
-          <div className="flex items-center gap-2 flex-wrap">
-            <Button onClick={handleExportPdf} disabled={exporting}>
-              <i className="bi bi-file-earmark-pdf" aria-hidden="true" />{" "}
-              Ekspor PDF
-            </Button>
-            <Button onClick={handleExportExcel} disabled={exporting}>
-              <i className="bi bi-file-earmark-excel" aria-hidden="true" />{" "}
-              Ekspor Excel
-            </Button>
-            <Button onClick={() => setOpen(true)}>
-              <i className="bi bi-plus-lg" aria-hidden="true" /> Tambah
-              Transaksi
-            </Button>
-          </div>
-        }
-      />
+    <AppShell title="Keuangan BEM" subtitle="Catatan pemasukan & pengeluaran organisasi">
+      <div className="space-y-6">
+        <PageHeader
+          title="Ledger Keuangan"
+          actions={
+            <div className="flex items-center gap-2 flex-wrap">
+              <Button variant="outline" size="sm" onClick={handleExportPdf} disabled={exporting}>
+                <i className="bi bi-file-earmark-pdf mr-1 text-rose-600" aria-hidden="true" />
+                PDF
+              </Button>
+              <Button variant="outline" size="sm" onClick={handleExportExcel} disabled={exporting}>
+                <i className="bi bi-file-earmark-excel mr-1 text-emerald-600" aria-hidden="true" />
+                Excel
+              </Button>
+              <Button onClick={() => setOpen(true)}>
+                <i className="bi bi-plus-lg mr-1.5" aria-hidden="true" />
+                Tambah Transaksi
+              </Button>
+            </div>
+          }
+        />
 
-      {/* ─── Summary Cards ──────────────────────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div className="p-4 bg-white dark:bg-slate-800 border border-slate-400 dark:border-slate-700 rounded">
-          <p className="text-xs text-[#475569]">Total Pemasukan</p>
-          <p className="text-xl font-bold text-success">
-            {formatRupiah(totalPemasukan)}
-          </p>
-        </div>
-        <div className="p-4 bg-white dark:bg-slate-800 border border-slate-400 dark:border-slate-700 rounded">
-          <p className="text-xs text-[#475569]">Total Pengeluaran</p>
-          <p className="text-xl font-bold text-danger">
-            {formatRupiah(totalPengeluaran)}
-          </p>
-        </div>
-        <div className="p-4 bg-white dark:bg-slate-800 border border-slate-400 dark:border-slate-700 rounded">
-          <p className="text-xs text-[#475569]">Saldo</p>
-          <p className="text-xl font-bold text-indigo-600 dark:text-indigo-400">
-            {formatRupiah(saldo)}
-          </p>
-        </div>
-      </div>
-
-      {/* ─── Search & Filter Bar ────────────────────────── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
-        <div className="relative">
-          <i
-            className="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-[#475569]"
-            aria-hidden="true"
+        {/* Summary Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <StatCard
+            title="Total Pemasukan"
+            value={formatRupiah(totalPemasukan)}
+            icon="bi-arrow-down-left-circle"
+            variant="success"
           />
-          <Input
-            type="text"
-            placeholder="Cari nomor / deskripsi..."
-            value={query.search ?? ""}
-            onChange={handleSearchChange}
-            className="pl-9"
+          <StatCard
+            title="Total Pengeluaran"
+            value={formatRupiah(totalPengeluaran)}
+            icon="bi-arrow-up-right-circle"
+            variant="danger"
+          />
+          <StatCard
+            title="Saldo Kas"
+            value={formatRupiah(saldo)}
+            icon="bi-wallet2"
+            variant="primary"
           />
         </div>
-        <Select
-          value={query.jenis ?? "all"}
-          onChange={(v: string) => handleFilterChange("jenis", v)}
-        >
-          <option value="all">Semua Jenis</option>
-          <option value="pemasukan">Pemasukan</option>
-          <option value="pengeluaran">Pengeluaran</option>
-        </Select>
-        <Select
-          value={query.status ?? "all"}
-          onChange={(v: string) => handleFilterChange("status", v)}
-        >
-          <option value="all">Semua Status</option>
-          <option value="diajukan">Diajukan</option>
-          <option value="disetujui">Disetujui</option>
-          <option value="ditolak">Ditolak</option>
-          <option value="dicairkan">Dicairkan</option>
-          <option value="dibatalkan">Dibatalkan</option>
-        </Select>
-        <Select
-          value={query.kategori ?? "all"}
-          onChange={(v: string) => handleFilterChange("kategori", v)}
-        >
-          <option value="all">Semua Kategori</option>
-          <option value="operasional">Operasional</option>
-          <option value="kegiatan">Kegiatan</option>
-          <option value="kepentingan">Kepentingan</option>
-          <option value="lainnya">Lainnya</option>
-        </Select>
-      </div>
 
-      {/* ─── Inline error banner ────────────────────────── */}
-      {error && (
-        <div className="mb-4 p-3 rounded border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-sm flex items-center justify-between">
-          <span>{error}</span>
-          <button
-            type="button"
-            onClick={() => setError(null)}
-            className="text-red-500 hover:text-red-700 dark:hover:text-red-300"
-            aria-label="Tutup pesan error"
-          >
-            <i className="bi bi-x-lg" aria-hidden="true" />
-          </button>
-        </div>
-      )}
-
-      {/* ─── Data Table ─────────────────────────────────── */}
-      <DataTable<TransactionRow>
-        columns={columns}
-        data={tableData}
-        loading={loading}
-        rowActions={[
-          {
-            label: "Setujui",
-            onClick: (row: TransactionRow) =>
-              handleApprove(row.id, "disetujui"),
-          },
-          {
-            label: "Tolak",
-            onClick: (row: TransactionRow) => handleApprove(row.id, "ditolak"),
-            variant: "danger",
-          },
-        ]}
-      />
-
-      {/* ─── Pagination ─────────────────────────────────── */}
-      <Pagination
-        currentPage={query.page ?? 1}
-        totalPages={totalPages}
-        totalRecords={total}
-        onPageChange={handlePageChange}
-      />
-
-      {/* ─── Create Transaction Modal ───────────────────── */}
-      <Modal
-        open={open}
-        onClose={() => setOpen(false)}
-        title="Tambah Transaksi"
-      >
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Jenis
-            </label>
+        {/* Search & Filter Bar */}
+        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <Input
+              type="text"
+              icon="bi-search"
+              placeholder="Cari nomor / deskripsi..."
+              value={query.search ?? ""}
+              onChange={handleSearchChange}
+            />
             <Select
-              value={form.jenis}
-              onChange={(v: string) => setForm({ ...form, jenis: v })}
+              value={query.jenis ?? "all"}
+              onChange={(v: string) => handleFilterChange("jenis", v)}
             >
+              <option value="all">Semua Jenis</option>
               <option value="pemasukan">Pemasukan</option>
               <option value="pengeluaran">Pengeluaran</option>
             </Select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Kategori
-            </label>
             <Select
-              value={form.kategori}
-              onChange={(v: string) => setForm({ ...form, kategori: v })}
+              value={query.status ?? "all"}
+              onChange={(v: string) => handleFilterChange("status", v)}
             >
+              <option value="all">Semua Status</option>
+              <option value="diajukan">Diajukan</option>
+              <option value="disetujui">Disetujui</option>
+              <option value="ditolak">Ditolak</option>
+              <option value="dicairkan">Dicairkan</option>
+              <option value="dibatalkan">Dibatalkan</option>
+            </Select>
+            <Select
+              value={query.kategori ?? "all"}
+              onChange={(v: string) => handleFilterChange("kategori", v)}
+            >
+              <option value="all">Semua Kategori</option>
               <option value="operasional">Operasional</option>
               <option value="kegiatan">Kegiatan</option>
               <option value="kepentingan">Kepentingan</option>
               <option value="lainnya">Lainnya</option>
             </Select>
           </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Nominal (Rp)
-            </label>
-            <Input
-              type="number"
-              value={form.nominal}
-              onChange={(e) => setForm({ ...form, nominal: e.target.value })}
-              required
-            />
+        </div>
+
+        {error && (
+          <div className="p-3 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-sm flex items-center justify-between">
+            <span>{error}</span>
+            <button
+              type="button"
+              onClick={() => setError(null)}
+              className="text-rose-500 hover:text-rose-700"
+              aria-label="Tutup pesan error"
+            >
+              <i className="bi bi-x-lg" aria-hidden="true" />
+            </button>
           </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Deskripsi
-            </label>
+        )}
+
+        <DataTable<TransactionRow>
+          columns={columns}
+          data={tableData}
+          loading={loading}
+          emptyTitle="Belum ada transaksi"
+          emptyMessage="Catat pemasukan atau pengeluaran pertama BEM El Rahma."
+          rowActions={[
+            {
+              label: (row) => (row.status === "diajukan" ? "Setujui" : ""),
+              variant: "success",
+              onClick: (row: TransactionRow) =>
+                handleApprove(row.id, "disetujui"),
+            },
+            {
+              label: (row) => (row.status === "diajukan" ? "Tolak" : ""),
+              variant: "danger",
+              onClick: (row: TransactionRow) => handleApprove(row.id, "ditolak"),
+            },
+            {
+              label: "Hapus",
+              variant: "danger",
+              onClick: (row: TransactionRow) =>
+                handleDelete(row.id, row.nomorTransaksi),
+            },
+          ]}
+        />
+
+        {totalPages > 1 && (
+          <Pagination
+            currentPage={query.page ?? 1}
+            totalPages={totalPages}
+            totalRecords={total}
+            onPageChange={handlePageChange}
+          />
+        )}
+      </div>
+
+      {/* Create Transaction Modal — aligned to finance_transactions table */}
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Tambah Transaksi Keuangan"
+        size="lg"
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
-              value={form.deskripsi}
-              onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
-              required
+              label="Nomor Transaksi (Opsional)"
+              value={form.nomorTransaksi}
+              onChange={(e) => setForm({ ...form, nomorTransaksi: e.target.value })}
+              placeholder="Kosongkan untuk otomatis (TRX-...)"
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Tanggal
-            </label>
             <Input
+              label="Tanggal Transaksi"
               type="date"
               value={form.tanggalTransaksi}
               onChange={(e) =>
@@ -477,7 +501,93 @@ export default function FinancePage() {
               required
             />
           </div>
-          <div className="flex justify-end gap-2 pt-3 border-t border-slate-300 dark:border-slate-800">
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Select
+              label="Jenis Transaksi"
+              required
+              value={form.jenis}
+              onChange={(v: string) => setForm({ ...form, jenis: v as FinanceType })}
+            >
+              <option value="pemasukan">Pemasukan</option>
+              <option value="pengeluaran">Pengeluaran</option>
+            </Select>
+
+            <Select
+              label="Kategori"
+              required
+              value={form.kategori}
+              onChange={(v: string) => setForm({ ...form, kategori: v as FinanceCategory })}
+            >
+              <option value="operasional">Operasional</option>
+              <option value="kegiatan">Kegiatan</option>
+              <option value="kepentingan">Kepentingan</option>
+              <option value="lainnya">Lainnya</option>
+            </Select>
+
+            <Select
+              label="Status"
+              value={form.status}
+              onChange={(v: string) => setForm({ ...form, status: v as FinanceStatus })}
+            >
+              <option value="diajukan">Diajukan</option>
+              <option value="disetujui">Disetujui</option>
+              <option value="dicairkan">Dicairkan</option>
+              <option value="ditolak">Ditolak</option>
+              <option value="dibatalkan">Dibatalkan</option>
+            </Select>
+          </div>
+
+          <Input
+            label="Nominal (Rp)"
+            type="number"
+            min="0"
+            placeholder="Contoh: 250000"
+            value={form.nominal}
+            onChange={(e) => setForm({ ...form, nominal: e.target.value })}
+            required
+          />
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+              Deskripsi Transaksi <span className="text-rose-500">*</span>
+            </label>
+            <textarea
+              rows={3}
+              required
+              value={form.deskripsi}
+              onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
+              placeholder="Contoh: Pembelian perlengkapan seminar & konsumsi panitia"
+              className="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                Bukti Transaksi (Foto / PDF)
+              </label>
+              <input
+                type="file"
+                accept="image/*,.pdf"
+                onChange={handleBuktiUpload}
+                className="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-semibold border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-900 cursor-pointer"
+              />
+              {form.buktiFile && (
+                <p className="text-[11px] text-emerald-600 mt-1 font-medium">
+                  Bukti terlampir siap disimpan.
+                </p>
+              )}
+            </div>
+            <Input
+              label="Catatan (Opsional)"
+              value={form.catatan}
+              onChange={(e) => setForm({ ...form, catatan: e.target.value })}
+              placeholder="Catatan tambahan"
+            />
+          </div>
+
+          <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
             <Button
               type="button"
               variant="outline"
@@ -485,7 +595,7 @@ export default function FinancePage() {
             >
               Batal
             </Button>
-            <Button type="submit" variant="primary" icon="bi-check-lg">
+            <Button type="submit" variant="primary" icon="bi-check-lg" loading={saving}>
               Simpan Transaksi
             </Button>
           </div>

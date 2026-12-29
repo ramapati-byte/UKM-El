@@ -12,18 +12,22 @@ import { formatDateLong, formatDateShort } from "@/lib/format";
 
 const statusVariantMap: Record<string, BadgeVariant> = {
   draft: "secondary",
+  terkirim: "success",
+  arsip: "info",
   diajukan: "info",
   disetujui: "success",
   ditolak: "danger",
-  diarsip: "secondary",
+  diarsip: "info",
 };
 
 const statusLabelMap: Record<string, string> = {
   draft: "Draft",
+  terkirim: "Terkirim",
+  arsip: "Arsip",
   diajukan: "Diajukan",
   disetujui: "Disetujui",
   ditolak: "Ditolak",
-  diarsip: "Diarsip",
+  diarsip: "Arsip",
 };
 
 const priorityVariantMap: Record<string, BadgeVariant> = {
@@ -203,21 +207,27 @@ export default function LetterDetailPage({
               <p>Di Tempat</p>
             </div>
 
-            {/* Isi Surat Standar */}
-            <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-3 pt-4">
-              <p>Dengan hormat,</p>
-              <p>
-                Sehubungan dengan pelaksanaan kegiatan UKM dan keperluan administrasi
-                organisasi, kami mengajukan surat dengan perihal:{" "}
-                <span className="font-semibold text-slate-900 dark:text-white">
-                  {letter.perihal}
-                </span>
-                .
-              </p>
-              <p>
-                Demikian surat ini kami sampaikan. Atas perhatian dan kerja sama Bapak/Ibu/Saudara,
-                kami ucapkan terima kasih.
-              </p>
+            {/* Isi Surat */}
+            <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-3 pt-4 whitespace-pre-line">
+              {letter.isiSurat ? (
+                <p>{letter.isiSurat}</p>
+              ) : (
+                <>
+                  <p>Dengan hormat,</p>
+                  <p>
+                    Sehubungan dengan pelaksanaan kegiatan BEM El Rahma dan keperluan administrasi
+                    organisasi, kami menyampaikan surat dengan perihal:{" "}
+                    <span className="font-semibold text-slate-900 dark:text-white">
+                      {letter.perihal}
+                    </span>
+                    .
+                  </p>
+                  <p>
+                    Demikian surat ini kami sampaikan. Atas perhatian dan kerja sama Bapak/Ibu/Saudara,
+                    kami ucapkan terima kasih.
+                  </p>
+                </>
+              )}
             </div>
 
             {/* Tanda Tangan */}
@@ -250,7 +260,13 @@ export default function LetterDetailPage({
               <div className="flex justify-between py-1 border-b border-slate-300 dark:border-slate-800">
                 <span className="text-[#475569]">Jenis</span>
                 <span className="font-semibold text-slate-800 dark:text-slate-200">
-                  {letter.jenis === "surat_masuk" ? "Surat Masuk" : "Surat Keluar"}
+                  {letter.jenis === "masuk" || letter.jenis === "surat_masuk"
+                    ? "Surat Masuk"
+                    : letter.jenis === "keputusan"
+                    ? "Surat Keputusan (SK)"
+                    : letter.jenis === "tugas"
+                    ? "Surat Tugas"
+                    : "Surat Keluar"}
                 </span>
               </div>
               <div className="flex justify-between py-1 border-b border-slate-300 dark:border-slate-800">
@@ -273,37 +289,18 @@ export default function LetterDetailPage({
                 <Button
                   className="w-full"
                   disabled={actionLoading}
-                  onClick={() => handleUpdateStatus("diajukan")}
+                  onClick={() => handleUpdateStatus("terkirim")}
                 >
-                  <i className="bi bi-send mr-1.5" aria-hidden="true" /> Ajukan Surat
+                  <i className="bi bi-send mr-1.5" aria-hidden="true" /> Tandai Terkirim
                 </Button>
               )}
 
-              {letter.status === "diajukan" && (
-                <div className="grid grid-cols-2 gap-2">
-                  <Button
-                    variant="success"
-                    disabled={actionLoading}
-                    onClick={() => handleUpdateStatus("disetujui")}
-                  >
-                    <i className="bi bi-check-lg mr-1.5" aria-hidden="true" /> Setujui
-                  </Button>
-                  <Button
-                    variant="danger"
-                    disabled={actionLoading}
-                    onClick={() => handleUpdateStatus("ditolak")}
-                  >
-                    <i className="bi bi-x-lg mr-1.5" aria-hidden="true" /> Tolak
-                  </Button>
-                </div>
-              )}
-
-              {letter.status === "disetujui" && (
+              {(letter.status === "terkirim" || letter.status === "disetujui" || letter.status === "diajukan") && (
                 <Button
                   variant="outline"
                   className="w-full"
                   disabled={actionLoading}
-                  onClick={() => handleUpdateStatus("diarsip")}
+                  onClick={() => handleUpdateStatus("arsip")}
                 >
                   <i className="bi bi-archive mr-1.5" aria-hidden="true" /> Arsipkan Surat
                 </Button>

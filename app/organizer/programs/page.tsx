@@ -13,6 +13,7 @@ import Pagination from "@/components/ui/Pagination";
 import { programService } from "@/services/program.service";
 import type { ProgramEntity, ProgramQuery, ProgramStatus } from "@/types/program";
 import type { BadgeVariant } from "@/types/common";
+import { formatDateShort, formatRupiah } from "@/lib/format";
 
 const statusVariantMap: Record<ProgramStatus, BadgeVariant> = {
   draft: "secondary",
@@ -22,10 +23,10 @@ const statusVariantMap: Record<ProgramStatus, BadgeVariant> = {
 };
 
 const statusLabelMap: Record<ProgramStatus, string> = {
-  draft: "Draft",
-  aktif: "Aktif",
+  draft: "Rencana",
+  aktif: "Berjalan",
   selesai: "Selesai",
-  dibatalkan: "Dibatalkan",
+  dibatalkan: "Ditunda",
 };
 
 export default function ProgramsPage() {
@@ -33,27 +34,23 @@ export default function ProgramsPage() {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
-  // Modal create
   const [openCreate, setOpenCreate] = useState(false);
   const [form, setForm] = useState({
     nama: "",
     deskripsi: "",
-    periode: "2026/2027",
-    target: "",
-    satuan: "kegiatan",
     divisi: "",
-    tanggalMulai: "",
-    tanggalSelesai: "",
+    penanggungJawab: "",
+    targetTanggal: "",
+    anggaran: "0",
+    status: "draft" as ProgramStatus,
+    progress: "0",
   });
 
-  // Modal update progress
   const [openProgress, setOpenProgress] = useState(false);
-  const [selectedProgram, setSelectedProgram] = useState<ProgramEntity | null>(
-    null
-  );
+  const [selectedProgram, setSelectedProgram] = useState<ProgramEntity | null>(null);
   const [progressVal, setProgressVal] = useState<number>(0);
-  const [progressNote, setProgressNote] = useState("");
 
   const [query, setQuery] = useState<ProgramQuery>({
     page: 1,
@@ -84,44 +81,48 @@ export default function ProgramsPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSaving(true);
     try {
       await programService.create({
         nama: form.nama,
-        deskripsi: form.deskripsi,
-        periode: form.periode,
-        target: Number(form.target),
-        realisasi: 0,
-        satuan: form.satuan,
-        status: "aktif",
+        deskripsi: form.deskripsi || undefined,
+        periode: String(new Date().getFullYear()),
+        target: 100,
+        realisasi: Math.min(100, Math.max(0, Number(form.progress) || 0)),
+        satuan: "%",
+        status: form.status,
         ukmId: "ukm-bem",
-        divisi: form.divisi,
-        tanggalMulai: form.tanggalMulai,
-        tanggalSelesai: form.tanggalSelesai,
+        divisi: form.divisi || undefined,
+        penanggungJawab: form.penanggungJawab || undefined,
+        anggaran: Number(form.anggaran) || 0,
+        tanggalMulai: new Date().toISOString().slice(0, 10),
+        tanggalSelesai: form.targetTanggal || "",
         createdBy: "user-001",
       });
       setOpenCreate(false);
       setForm({
         nama: "",
         deskripsi: "",
-        periode: "2026/2027",
-        target: "",
-        satuan: "kegiatan",
         divisi: "",
-        tanggalMulai: "",
-        tanggalSelesai: "",
+        penanggungJawab: "",
+        targetTanggal: "",
+        anggaran: "0",
+        status: "draft",
+        progress: "0",
       });
       load();
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : "Gagal membuat program";
+        err instanceof Error ? err.message : "Gagal membuat program kerja";
       alert(message);
+    } finally {
+      setSaving(false);
     }
   };
 
   const handleOpenProgress = (prog: ProgramEntity) => {
     setSelectedProgram(prog);
     setProgressVal(prog.realisasi);
-    setProgressNote("");
     setOpenProgress(true);
   };
 
@@ -131,8 +132,7 @@ export default function ProgramsPage() {
     try {
       await programService.updateProgress(
         selectedProgram.id,
-        Number(progressVal),
-        progressNote || undefined
+        Math.min(100, Math.max(0, Number(progressVal) || 0))
       );
       setOpenProgress(false);
       setSelectedProgram(null);
@@ -160,8 +160,8 @@ export default function ProgramsPage() {
 
   return (
     <AppShell
-      title="Program Kerja"
-      subtitle="Penyusunan dan monitoring proker per periode"
+      title="Program Kerja BEM"
+      subtitle="Penyusunan dan monitoring program kerja kabinet"
       breadcrumbs={[
         { label: "Dashboard", href: "/organizer/dashboard" },
         { label: "Program Kerja" },
@@ -172,112 +172,99 @@ export default function ProgramsPage() {
           title="Daftar Program Kerja"
           actions={
             <Button onClick={() => setOpenCreate(true)}>
-              <i className="bi bi-plus-circle mr-1.5" aria-hidden="true" /> Tambah Proker
+              <i className="bi bi-plus-lg mr-1.5" aria-hidden="true" /> Tambah Proker
             </Button>
           }
         />
 
         {/* Filter bar */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label className="block text-xs font-semibold text-[#475569] dark:text-slate-400 mb-1">
-                Pencarian
-              </label>
-              <Input
-                placeholder="Cari program kerja..."
-                value={query.search || ""}
-                onChange={(e) =>
-                  setQuery((q) => ({ ...q, search: e.target.value, page: 1 }))
-                }
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#475569] dark:text-slate-400 mb-1">
-                Status
-              </label>
-              <Select
-                value={query.status || "all"}
-                onChange={(v: string) =>
-                  setQuery((q) => ({ ...q, status: v as ProgramStatus | "all", page: 1 }))
-                }
-              >
-                <option value="all">Semua Status</option>
-                <option value="draft">Draft</option>
-                <option value="aktif">Aktif</option>
-                <option value="selesai">Selesai</option>
-                <option value="dibatalkan">Dibatalkan</option>
-              </Select>
-            </div>
-            <div className="flex items-end">
-              <Button
-                variant="outline"
-                className="w-full"
-                onClick={() =>
-                  setQuery({
-                    page: 1,
-                    limit: 10,
-                    search: "",
-                    status: "all",
-                  })
-                }
-              >
-                <i className="bi bi-arrow-counterclockwise mr-1.5" aria-hidden="true" />
-                Reset Filter
-              </Button>
-            </div>
+            <Input
+              icon="bi-search"
+              placeholder="Cari program kerja..."
+              value={query.search || ""}
+              onChange={(e) =>
+                setQuery((q) => ({ ...q, search: e.target.value, page: 1 }))
+              }
+            />
+            <Select
+              value={query.status || "all"}
+              onChange={(v: string) =>
+                setQuery((q) => ({ ...q, status: v as ProgramStatus | "all", page: 1 }))
+              }
+            >
+              <option value="all">Semua Status</option>
+              <option value="draft">Rencana</option>
+              <option value="aktif">Berjalan</option>
+              <option value="selesai">Selesai</option>
+              <option value="dibatalkan">Ditunda</option>
+            </Select>
+            <Button
+              variant="outline"
+              onClick={() =>
+                setQuery({
+                  page: 1,
+                  limit: 10,
+                  search: "",
+                  status: "all",
+                })
+              }
+            >
+              <i className="bi bi-arrow-counterclockwise mr-1.5" aria-hidden="true" />
+              Reset Filter
+            </Button>
           </div>
         </div>
 
         {error ? (
-          <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl">
+          <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
             <p className="text-rose-600 mb-4">{error}</p>
             <Button onClick={load}>Coba Lagi</Button>
           </div>
         ) : (
-          <div className="bg-white dark:bg-slate-900 border border-slate-400 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+          <div className="space-y-4">
             <DataTable
               loading={loading}
               columns={[
                 {
                   key: "nama",
-                  label: "Nama Program",
+                  label: "Program Kerja",
                   render: (row) => (
                     <div>
                       <p className="font-semibold text-slate-900 dark:text-white">
                         {row.nama}
                       </p>
-                      {row.divisi && (
-                        <p className="text-xs text-[#475569]">
-                          Divisi: {row.divisi}
-                        </p>
-                      )}
+                      <p className="text-xs text-slate-500">
+                        {[row.divisi, row.penanggungJawab].filter(Boolean).join(" • ") || "-"}
+                      </p>
                     </div>
                   ),
                 },
                 {
-                  key: "periode",
-                  label: "Periode",
+                  key: "anggaran",
+                  label: "Anggaran",
+                  align: "right",
                   render: (row) => (
-                    <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                      {row.periode}
+                    <span className="font-semibold tabular-nums text-xs">
+                      {formatRupiah(row.anggaran ?? 0)}
                     </span>
                   ),
                 },
                 {
+                  key: "tanggalSelesai",
+                  label: "Target Tanggal",
+                  render: (row) =>
+                    row.tanggalSelesai ? formatDateShort(row.tanggalSelesai) : "-",
+                },
+                {
                   key: "progres",
-                  label: "Progres & Realisasi",
+                  label: "Progres",
                   render: (row) => {
-                    const percent =
-                      row.target > 0
-                        ? Math.min(100, Math.round((row.realisasi / row.target) * 100))
-                        : 0;
+                    const percent = Math.min(100, Math.max(0, Number(row.realisasi) || 0));
                     return (
-                      <div className="w-44 space-y-1">
+                      <div className="w-36 space-y-1">
                         <div className="flex justify-between text-xs">
-                          <span className="font-semibold text-slate-700 dark:text-slate-300">
-                            {row.realisasi} / {row.target} {row.satuan}
-                          </span>
                           <span className="text-indigo-600 dark:text-indigo-400 font-bold">
                             {percent}%
                           </span>
@@ -298,6 +285,7 @@ export default function ProgramsPage() {
                   render: (row) => (
                     <Badge
                       variant={statusVariantMap[row.status] ?? "secondary"}
+                      size="sm"
                       dot
                     >
                       {statusLabelMap[row.status] ?? row.status}
@@ -320,135 +308,104 @@ export default function ProgramsPage() {
             />
 
             {totalPages > 1 && (
-              <div className="p-4 border-t border-slate-400 dark:border-slate-800 flex justify-between items-center">
-                <span className="text-xs text-[#475569]">
-                  Total {total} program kerja
-                </span>
-                <Pagination
-                  currentPage={query.page || 1}
-                  totalPages={totalPages}
-                  onPageChange={(page) => setQuery((q) => ({ ...q, page }))}
-                />
-              </div>
+              <Pagination
+                currentPage={query.page || 1}
+                totalPages={totalPages}
+                totalRecords={total}
+                onPageChange={(page) => setQuery((q) => ({ ...q, page }))}
+              />
             )}
           </div>
         )}
 
-        {/* Modal Tambah Proker */}
+        {/* Modal Tambah Proker — aligned to programs table */}
         <Modal
           open={openCreate}
           onClose={() => setOpenCreate(false)}
           title="Tambah Program Kerja Baru"
+          size="lg"
         >
           <form onSubmit={handleSubmit} className="space-y-4">
+            <Input
+              label="Nama Program Kerja"
+              value={form.nama}
+              onChange={(e) => setForm({ ...form, nama: e.target.value })}
+              placeholder="Contoh: Seminar Nasional Teknologi & AI"
+              required
+            />
+
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Nama Program *
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                Deskripsi Program
               </label>
-              <Input
-                value={form.nama}
-                onChange={(e) => setForm({ ...form, nama: e.target.value })}
-                placeholder="Contoh: Seminar Nasional Teknologi & AI"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Deskripsi
-              </label>
-              <Input
+              <textarea
+                rows={3}
                 value={form.deskripsi}
-                onChange={(e) =>
-                  setForm({ ...form, deskripsi: e.target.value })
-                }
-                placeholder="Tujuan atau gambaran umum kegiatan"
+                onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
+                placeholder="Tujuan dan gambaran singkat program kerja"
+                className="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20"
               />
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Periode *
-                </label>
-                <Input
-                  value={form.periode}
-                  onChange={(e) =>
-                    setForm({ ...form, periode: e.target.value })
-                  }
-                  placeholder="2026/2027"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Divisi Penanggung Jawab
-                </label>
-                <Input
-                  value={form.divisi}
-                  onChange={(e) =>
-                    setForm({ ...form, divisi: e.target.value })
-                  }
-                  placeholder="Contoh: R&D, Humas"
-                />
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Target Capaian *
-                </label>
-                <Input
-                  type="number"
-                  min="1"
-                  value={form.target}
-                  onChange={(e) =>
-                    setForm({ ...form, target: e.target.value })
-                  }
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Satuan Target
-                </label>
-                <Input
-                  value={form.satuan}
-                  onChange={(e) =>
-                    setForm({ ...form, satuan: e.target.value })
-                  }
-                  placeholder="peserta / kegiatan / modul"
-                />
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Tanggal Mulai *
-                </label>
-                <Input
-                  type="date"
-                  value={form.tanggalMulai}
-                  onChange={(e) =>
-                    setForm({ ...form, tanggalMulai: e.target.value })
-                  }
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Tanggal Selesai *
-                </label>
-                <Input
-                  type="date"
-                  value={form.tanggalSelesai}
-                  onChange={(e) =>
-                    setForm({ ...form, tanggalSelesai: e.target.value })
-                  }
-                  required
-                />
-              </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-4 border-t border-slate-300 dark:border-slate-800">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Input
+                label="Divisi"
+                value={form.divisi}
+                onChange={(e) => setForm({ ...form, divisi: e.target.value })}
+                placeholder="Contoh: Riset & Akademik"
+              />
+              <Input
+                label="Penanggung Jawab"
+                value={form.penanggungJawab}
+                onChange={(e) =>
+                  setForm({ ...form, penanggungJawab: e.target.value })
+                }
+                placeholder="Nama ketua pelaksana"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <Input
+                label="Target Tanggal"
+                type="date"
+                value={form.targetTanggal}
+                onChange={(e) =>
+                  setForm({ ...form, targetTanggal: e.target.value })
+                }
+              />
+              <Input
+                label="Anggaran (Rp)"
+                type="number"
+                min="0"
+                value={form.anggaran}
+                onChange={(e) =>
+                  setForm({ ...form, anggaran: e.target.value })
+                }
+              />
+              <Select
+                label="Status"
+                value={form.status}
+                onChange={(v: string) =>
+                  setForm({ ...form, status: v as ProgramStatus })
+                }
+              >
+                <option value="draft">Rencana</option>
+                <option value="aktif">Berjalan</option>
+                <option value="selesai">Selesai</option>
+                <option value="dibatalkan">Ditunda</option>
+              </Select>
+            </div>
+
+            <Input
+              label="Progres Awal (%)"
+              type="number"
+              min="0"
+              max="100"
+              value={form.progress}
+              onChange={(e) => setForm({ ...form, progress: e.target.value })}
+            />
+
+            <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
               <Button
                 type="button"
                 variant="outline"
@@ -456,8 +413,8 @@ export default function ProgramsPage() {
               >
                 Batal
               </Button>
-              <Button type="submit">
-                <i className="bi bi-save mr-1.5" aria-hidden="true" /> Simpan Proker
+              <Button type="submit" loading={saving} icon="bi-save">
+                Simpan Proker
               </Button>
             </div>
           </form>
@@ -470,35 +427,17 @@ export default function ProgramsPage() {
           title={`Update Progres: ${selectedProgram?.nama ?? ""}`}
         >
           <form onSubmit={handleProgressSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Realisasi Saat Ini ({selectedProgram?.satuan})
-              </label>
-              <Input
-                type="number"
-                min="0"
-                value={progressVal}
-                onChange={(e) => setProgressVal(Number(e.target.value))}
-                required
-              />
-              <p className="text-xs text-[#475569] mt-1">
-                Target keseluruhan: {selectedProgram?.target}{" "}
-                {selectedProgram?.satuan}
-              </p>
-            </div>
+            <Input
+              label="Progres Realisasi (0 - 100%)"
+              type="number"
+              min="0"
+              max="100"
+              value={progressVal}
+              onChange={(e) => setProgressVal(Number(e.target.value))}
+              required
+            />
 
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Catatan Evaluasi / Keterangan
-              </label>
-              <Input
-                value={progressNote}
-                onChange={(e) => setProgressNote(e.target.value)}
-                placeholder="Contoh: Realisasi tahap 1 telah selesai"
-              />
-            </div>
-
-            <div className="flex justify-end gap-2 pt-4 border-t border-slate-300 dark:border-slate-800">
+            <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
               <Button
                 type="button"
                 variant="outline"
@@ -506,8 +445,8 @@ export default function ProgramsPage() {
               >
                 Batal
               </Button>
-              <Button type="submit">
-                <i className="bi bi-check2 mr-1.5" aria-hidden="true" /> Simpan Progres
+              <Button type="submit" icon="bi-check2">
+                Simpan Progres
               </Button>
             </div>
           </form>

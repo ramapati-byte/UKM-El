@@ -10,6 +10,8 @@ export interface AnnouncementEntity {
   judul: string;
   isi: string;
   audience: AnnouncementAudience;
+  kategori?: string;
+  isPinned?: boolean;
   ukmId?: string;
   tanggalMulai: string;
   tanggalBerakhir: string;
@@ -29,6 +31,8 @@ export interface AnnouncementCreatePayload {
   judul: string;
   isi: string;
   audience: AnnouncementAudience;
+  kategori?: string;
+  isPinned?: boolean;
   ukmId?: string;
   tanggalMulai: string;
   tanggalBerakhir: string;

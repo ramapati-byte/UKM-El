@@ -17,19 +17,19 @@ import type { RecruitmentForm, RecruitmentFormStatus } from "../../../types/memb
 interface CreateFormState {
   judul: string;
   deskripsi: string;
-  persyaratan: string;
+  divisi: string;
   kuota: string;
-  periodeAwal: string;
-  periodeAkhir: string;
+  batasPendaftaran: string;
+  status: "open" | "closed";
 }
 
 const EMPTY_FORM: CreateFormState = {
   judul: "",
   deskripsi: "",
-  persyaratan: "",
+  divisi: "",
   kuota: "",
-  periodeAwal: "",
-  periodeAkhir: "",
+  batasPendaftaran: "",
+  status: "open",
 };
 
 export default function RecruitmentPage() {
@@ -65,12 +65,8 @@ export default function RecruitmentPage() {
 
   const validate = (): boolean => {
     const err: Partial<CreateFormState> = {};
-    if (!formState.judul.trim())       err.judul      = "Judul wajib diisi";
-    if (!formState.periodeAwal)        err.periodeAwal = "Tanggal buka wajib diisi";
-    if (!formState.periodeAkhir)       err.periodeAkhir = "Tanggal tutup wajib diisi";
-    if (formState.periodeAwal && formState.periodeAkhir && formState.periodeAwal > formState.periodeAkhir) {
-      err.periodeAkhir = "Tanggal tutup harus setelah tanggal buka";
-    }
+    if (!formState.judul.trim()) err.judul = "Judul wajib diisi";
+    if (!formState.batasPendaftaran) err.batasPendaftaran = "Batas pendaftaran wajib diisi";
     setFormErrors(err);
     return Object.keys(err).length === 0;
   };
@@ -83,11 +79,11 @@ export default function RecruitmentPage() {
         ukmId: "ukm-bem",
         judul: formState.judul,
         deskripsi: formState.deskripsi || undefined,
-        persyaratan: formState.persyaratan || undefined,
-        kuota: formState.kuota ? Number(formState.kuota) : undefined,
-        periodeAwal: formState.periodeAwal,
-        periodeAkhir: formState.periodeAkhir,
-        status: "open",
+        divisi: formState.divisi || undefined,
+        kuota: formState.kuota ? Number(formState.kuota) : 0,
+        periodeAwal: new Date().toISOString().slice(0, 10),
+        periodeAkhir: formState.batasPendaftaran,
+        status: formState.status,
       });
       showToast("Form rekrutmen berhasil dibuat.");
       setCreateOpen(false);
@@ -220,51 +216,52 @@ export default function RecruitmentPage() {
 
           <FormField label="Deskripsi">
             <textarea
-              rows={2}
+              rows={3}
               value={formState.deskripsi}
               onChange={(e) => setFormState({ ...formState, deskripsi: e.target.value })}
-              placeholder="Deskripsi singkat rekrutmen..."
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 resize-none"
+              placeholder="Deskripsi dan persyaratan singkat rekrutmen..."
+              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-none"
             />
           </FormField>
 
-          <FormField label="Persyaratan">
-            <textarea
-              rows={3}
-              value={formState.persyaratan}
-              onChange={(e) => setFormState({ ...formState, persyaratan: e.target.value })}
-              placeholder="1. Mahasiswa aktif&#10;2. IPK minimal ..."
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 resize-none"
-            />
-          </FormField>
-
-          <FormField label="Kuota">
+          <FormField label="Divisi yang Dibuka">
             <input
-              type="number"
-              min="1"
-              value={formState.kuota}
-              onChange={(e) => setFormState({ ...formState, kuota: e.target.value })}
-              placeholder="Kosongkan jika tidak dibatasi"
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+              type="text"
+              value={formState.divisi}
+              onChange={(e) => setFormState({ ...formState, divisi: e.target.value })}
+              placeholder="Contoh: PSDM, Kominfo, Riset & Akademik, Sosmas"
+              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
             />
           </FormField>
 
-          <div className="grid grid-cols-2 gap-3">
-            <FormField label="Tanggal Buka" required error={formErrors.periodeAwal}>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <FormField label="Kuota">
               <input
-                type="date"
-                value={formState.periodeAwal}
-                onChange={(e) => setFormState({ ...formState, periodeAwal: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                type="number"
+                min="0"
+                value={formState.kuota}
+                onChange={(e) => setFormState({ ...formState, kuota: e.target.value })}
+                placeholder="0 = tanpa batas"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
               />
             </FormField>
-            <FormField label="Tanggal Tutup" required error={formErrors.periodeAkhir}>
+            <FormField label="Batas Pendaftaran" required error={formErrors.batasPendaftaran}>
               <input
                 type="date"
-                value={formState.periodeAkhir}
-                onChange={(e) => setFormState({ ...formState, periodeAkhir: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                value={formState.batasPendaftaran}
+                onChange={(e) => setFormState({ ...formState, batasPendaftaran: e.target.value })}
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
               />
+            </FormField>
+            <FormField label="Status">
+              <select
+                value={formState.status}
+                onChange={(e) => setFormState({ ...formState, status: e.target.value as "open" | "closed" })}
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+              >
+                <option value="open">Buka</option>
+                <option value="closed">Tutup</option>
+              </select>
             </FormField>
           </div>
         </div>

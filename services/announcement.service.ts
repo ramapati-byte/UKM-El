@@ -83,6 +83,7 @@ interface BackendAnnouncementRow {
   judul: string;
   isi: string;
   kategori?: string;
+  status?: string;
   prioritas?: string;
   is_pinned?: number | boolean;
   is_published?: number | boolean;
@@ -92,15 +93,18 @@ interface BackendAnnouncementRow {
 }
 
 function mapAnnouncementRow(r: BackendAnnouncementRow): AnnouncementEntity {
+  const isPublished = r.status ? r.status === "published" : Boolean(r.is_published ?? true);
   return {
     id: String(r.id),
     judul: r.judul,
     isi: r.isi,
     audience: "semua",
+    kategori: r.kategori || "Umum",
+    isPinned: Boolean(r.is_pinned),
     ukmId: r.organizer_id ? String(r.organizer_id) : undefined,
     tanggalMulai: r.published_at || r.created_at || new Date().toISOString(),
     tanggalBerakhir: r.published_at || r.created_at || new Date().toISOString(),
-    isActive: Boolean(r.is_published ?? true),
+    isActive: isPublished,
     dibuatOleh: r.organizer_id ? `Organizer #${r.organizer_id}` : "Admin",
     dibuatPada: r.created_at || new Date().toISOString(),
     updatedAt: r.updated_at || r.created_at || new Date().toISOString(),
@@ -145,15 +149,17 @@ class AnnouncementRealService implements AnnouncementService {
     const res = await api.post<{ id: number | string }>("/organizer/announcements", {
       judul: payload.judul,
       isi: payload.isi,
-      kategori: payload.audience || "Umum",
+      kategori: payload.kategori || "Umum",
       status: payload.isActive !== false ? "published" : "draft",
-      is_pinned: 0,
+      is_pinned: payload.isPinned ? 1 : 0,
     });
     return {
       id: String(res.data?.id ?? Date.now()),
       judul: payload.judul,
       isi: payload.isi,
       audience: payload.audience,
+      kategori: payload.kategori || "Umum",
+      isPinned: Boolean(payload.isPinned),
       ukmId: payload.ukmId,
       tanggalMulai: payload.tanggalMulai,
       tanggalBerakhir: payload.tanggalBerakhir,
@@ -169,8 +175,9 @@ class AnnouncementRealService implements AnnouncementService {
     await api.put(`/organizer/announcements/${id}`, {
       judul: payload.judul ?? current.judul,
       isi: payload.isi ?? current.isi,
-      kategori: payload.audience ?? current.audience,
+      kategori: payload.kategori ?? current.kategori ?? "Umum",
       status: (payload.isActive ?? current.isActive) ? "published" : "draft",
+      is_pinned: (payload.isPinned ?? current.isPinned) ? 1 : 0,
     });
     return { ...current, ...payload, updatedAt: new Date().toISOString() };
   }
