@@ -18,13 +18,13 @@ export default function Header({ title, subtitle, onOpenMobileMenu }: HeaderProp
   };
 
   return (
-    <header className="h-18 px-4 sm:px-6 sticky top-0 z-30 glass-header border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between transition-colors duration-200">
+    <header className="h-16 px-4 sm:px-6 sticky top-0 z-30 bg-header border-b border-line flex items-center justify-between transition-colors duration-200">
       <div className="flex items-center gap-3 min-w-0">
         {onOpenMobileMenu && (
           <button
             type="button"
             onClick={onOpenMobileMenu}
-            className="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="lg:hidden p-2 rounded-lg text-ink-2 hover:bg-surface-muted hover:text-ink transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-brand"
             aria-label="Buka menu navigasi"
           >
             <i className="bi bi-list text-xl" aria-hidden="true" />
@@ -32,11 +32,11 @@ export default function Header({ title, subtitle, onOpenMobileMenu }: HeaderProp
         )}
         {title && (
           <div className="min-w-0">
-            <h1 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 leading-tight truncate tracking-tight">
+            <h1 className="text-lg sm:text-xl font-extrabold text-ink leading-tight truncate tracking-tight">
               {title}
             </h1>
             {subtitle && (
-              <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 font-medium">
+              <p className="text-xs text-ink-2 truncate mt-0.5 font-medium">
                 {subtitle}
               </p>
             )}
@@ -49,16 +49,16 @@ export default function Header({ title, subtitle, onOpenMobileMenu }: HeaderProp
         <button
           type="button"
           onClick={handleToggleTheme}
-          className="p-2 rounded-xl text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 focus:outline-none cursor-pointer"
+          className="p-2 rounded-lg text-ink-2 hover:bg-surface-muted hover:text-brand-deep transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand cursor-pointer"
           title={"Ganti tema (saat ini: " + theme + ")"}
           aria-label="Ganti mode gelap/terang"
         >
           {theme === "dark" ? (
-            <i className="bi bi-moon-stars text-base text-indigo-400" aria-hidden="true" />
+            <i className="bi bi-moon-stars text-base text-brand" aria-hidden="true" />
           ) : theme === "auto" ? (
-            <i className="bi bi-circle-half text-base text-blue-500" aria-hidden="true" />
+            <i className="bi bi-circle-half text-base text-brand-deep" aria-hidden="true" />
           ) : (
-            <i className="bi bi-sun-fill text-base text-amber-500" aria-hidden="true" />
+            <i className="bi bi-sun-fill text-base text-warn" aria-hidden="true" />
           )}
         </button>
       </div>

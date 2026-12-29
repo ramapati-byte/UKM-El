@@ -23,36 +23,36 @@ const VARIANT_ACCENT: Record<
   { iconBg: string; glow: string }
 > = {
   primary: {
-    iconBg: "bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400",
-    glow: "hover:border-indigo-200 dark:hover:border-indigo-800",
+    iconBg: "bg-brand-soft text-brand-deep",
+    glow: "hover:border-brand",
   },
   gemini: {
-    iconBg: "bg-violet-50 dark:bg-violet-950/70 text-violet-600 dark:text-violet-400",
-    glow: "hover:border-violet-200 dark:hover:border-violet-800",
+    iconBg: "bg-brand-soft text-brand-deep",
+    glow: "hover:border-brand",
   },
   sunrise: {
-    iconBg: "bg-amber-50 dark:bg-amber-950/70 text-amber-500 dark:text-amber-400",
-    glow: "hover:border-amber-200 dark:hover:border-amber-800",
+    iconBg: "bg-warn/15 text-warn",
+    glow: "hover:border-warn",
   },
   success: {
-    iconBg: "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400",
-    glow: "hover:border-emerald-200 dark:hover:border-emerald-800",
+    iconBg: "bg-ok/15 text-ok",
+    glow: "hover:border-ok",
   },
   info: {
-    iconBg: "bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400",
-    glow: "hover:border-sky-200 dark:hover:border-sky-800",
+    iconBg: "bg-brand-soft text-brand-deep",
+    glow: "hover:border-brand",
   },
   warning: {
-    iconBg: "bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400",
-    glow: "hover:border-amber-200 dark:hover:border-amber-800",
+    iconBg: "bg-warn/15 text-warn",
+    glow: "hover:border-warn",
   },
   danger: {
-    iconBg: "bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400",
-    glow: "hover:border-rose-200 dark:hover:border-rose-800",
+    iconBg: "bg-bad/15 text-bad",
+    glow: "hover:border-bad",
   },
   secondary: {
-    iconBg: "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300",
-    glow: "hover:border-slate-300 dark:hover:border-slate-700",
+    iconBg: "bg-surface-muted text-ink-2",
+    glow: "hover:border-line-strong",
   },
 };
 
@@ -72,14 +72,14 @@ export default function StatCard({
   if (loading) {
     return (
       <div
-        className={`bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs animate-pulse flex flex-col justify-between ${className}`}
+        className={`bg-surface border border-line rounded-xl p-5 animate-pulse flex flex-col justify-between ${className}`}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-3 flex-1">
-            <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-24" />
-            <div className="h-8 bg-slate-200 dark:bg-slate-800 rounded-lg w-24" />
+            <div className="h-3 bg-surface-muted rounded w-24" />
+            <div className="h-8 bg-surface-muted rounded-lg w-24" />
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-slate-200 dark:bg-slate-800 shrink-0" />
+          <div className="w-12 h-12 rounded-lg bg-surface-muted shrink-0" />
         </div>
       </div>
     );
@@ -88,22 +88,22 @@ export default function StatCard({
   return (
     <div
       onClick={onClick}
-      className={`group relative bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs card-hover-antigravity flex flex-col justify-between ${
+      className={`group relative bg-surface border border-line rounded-xl p-5 card-hover-antigravity flex flex-col justify-between ${
         accent.glow
       } ${onClick ? "cursor-pointer" : ""} ${className}`}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">
+          <p className="text-xs font-semibold text-ink-2 truncate">
             {title}
           </p>
-          <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 mt-1.5 tracking-tight leading-tight tabular-nums truncate">
+          <p className="text-3xl font-extrabold text-ink mt-1.5 tracking-tight leading-tight tabular-nums truncate">
             {value}
           </p>
         </div>
 
         <div
-          className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 text-xl transition-transform duration-200 group-hover:scale-110 group-hover:rotate-3 ${accent.iconBg}`}
+          className={`w-11 h-11 rounded-lg flex items-center justify-center shrink-0 text-xl ${accent.iconBg}`}
         >
           <i className={`bi ${icon}`} aria-hidden="true" />
         </div>
@@ -113,10 +113,10 @@ export default function StatCard({
         <div className="flex items-center gap-2 mt-3.5 text-xs">
           {trend && (
             <span
-              className={`font-semibold inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${
+              className={`font-semibold inline-flex items-center gap-1 px-2 py-0.5 rounded-md ${
                 trend.isUp
-                  ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400"
-                  : "bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400"
+                  ? "bg-ok/15 text-ok"
+                  : "bg-bad/15 text-bad"
               }`}
             >
               <i
@@ -127,7 +127,7 @@ export default function StatCard({
             </span>
           )}
           {subtitle && (
-            <span className="text-slate-400 dark:text-slate-500 truncate font-medium">
+            <span className="text-ink-muted truncate font-medium">
               {subtitle}
             </span>
           )}

@@ -154,12 +154,12 @@ export default function AppShell({
 
   if (protectedRoute && !authChecked) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-canvas flex items-center justify-center p-6">
         <div className="flex flex-col items-center gap-3 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-center">
-            <i className="bi bi-arrow-repeat animate-spin text-xl text-indigo-600" aria-hidden="true" />
+          <div className="w-12 h-12 rounded-xl bg-surface border border-line flex items-center justify-center">
+            <i className="bi bi-arrow-repeat animate-spin text-xl text-brand-deep" aria-hidden="true" />
           </div>
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-semibold text-ink-2">
             Menyiapkan portal BEM El Rahma...
           </p>
         </div>
@@ -171,7 +171,7 @@ export default function AppShell({
 
   return (
     <OrgProvider>
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+      <div className="min-h-screen bg-canvas text-ink flex flex-col font-sans transition-colors duration-200">
         <div className="flex-1 flex flex-row relative overflow-x-hidden">
           <Sidebar
             sections={sections}
@@ -201,27 +201,27 @@ export default function AppShell({
                 <div>
                   {breadcrumbs && breadcrumbs.length > 0 && (
                     <nav aria-label="Breadcrumb" className="mb-1">
-                      <ol className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 p-0 m-0 list-none">
+                      <ol className="flex items-center gap-2 text-xs text-ink-2 p-0 m-0 list-none">
                         <li>
                           <Link
                             href="/"
-                            className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                            className="hover:text-brand-deep transition-colors"
                           >
                             <i className="bi bi-house-door" aria-hidden="true" />
                           </Link>
                         </li>
                         {breadcrumbs.map((b, idx) => (
                           <li key={idx} className="flex items-center gap-2">
-                            <span className="text-slate-300 dark:text-slate-600">/</span>
+                            <span className="text-line-strong">/</span>
                             {b.href ? (
                               <Link
                                 href={b.href}
-                                className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium"
+                                className="hover:text-brand-deep transition-colors font-medium"
                               >
                                 {b.label}
                               </Link>
                             ) : (
-                              <span className="font-bold text-slate-800 dark:text-slate-200">
+                              <span className="font-bold text-ink">
                                 {b.label}
                               </span>
                             )}
@@ -247,7 +247,7 @@ export default function AppShell({
         </div>
 
         {/* Mobile Bottom Navigation */}
-        <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 z-40 flex justify-around items-center h-16 px-1 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+        <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-line z-40 flex justify-around items-center h-16 px-1">
           {mobileBottomItems.map((item, index) => {
             const isActive =
               pathname === item.href ||
@@ -260,14 +260,14 @@ export default function AppShell({
               <Link
                 key={index}
                 href={item.href}
-                className={`flex flex-1 flex-col items-center justify-center h-full space-y-1 relative transition-all duration-150 active:scale-95 ${
+                className={`flex flex-1 flex-col items-center justify-center h-full space-y-1 relative transition-colors ${
                   isActive
-                    ? "text-indigo-600 dark:text-indigo-400 font-bold"
-                    : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200"
+                    ? "text-brand-deep font-bold"
+                    : "text-ink-muted hover:text-ink"
                 }`}
               >
                 {isActive && (
-                  <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 bg-indigo-600 rounded-b-full" />
+                  <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[3px] bg-brand rounded-b" />
                 )}
                 <div className="shrink-0 flex items-center justify-center">
                   <i className={`bi ${item.icon} text-lg leading-none`} />
@@ -283,7 +283,7 @@ export default function AppShell({
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="flex flex-1 flex-col items-center justify-center h-full space-y-1 text-slate-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 active:scale-95 transition-colors cursor-pointer"
+              className="flex flex-1 flex-col items-center justify-center h-full space-y-1 text-ink-muted hover:text-brand-deep transition-colors cursor-pointer"
             >
               <i className="bi bi-grid text-lg leading-none" />
               <span className="text-[10px] font-semibold tracking-tight text-center leading-none">

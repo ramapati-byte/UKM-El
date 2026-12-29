@@ -77,41 +77,41 @@ export default function Sidebar({
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-xs lg:hidden transition-opacity duration-300"
+          className="fixed inset-0 z-40 bg-foreground/35 lg:hidden transition-opacity duration-300"
           onClick={onCloseMobile}
           aria-hidden="true"
         />
       )}
 
       <aside
-        className={`fixed top-0 inset-y-0 left-0 z-40 flex flex-col h-screen shrink-0 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-r border-slate-200/80 dark:border-slate-800 transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 inset-y-0 left-0 z-40 flex flex-col h-screen shrink-0 bg-sidebar text-ink-2 border-r border-line transition-all duration-300 ease-in-out ${
           collapsed ? "lg:w-20 w-20" : "lg:w-68 w-68"
         } ${
           mobileOpen
-            ? "translate-x-0 w-72 shadow-2xl"
+            ? "translate-x-0 w-72 shadow-md"
             : "-translate-x-full lg:translate-x-0"
         }`}
       >
         {/* Brand Header */}
-        <div className="h-18 px-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 shrink-0">
+        <div className="h-18 px-5 flex items-center justify-between border-b border-line shrink-0">
           <Link
             href="/"
-            className="flex items-center gap-3 overflow-hidden text-decoration-none group"
+            className="flex items-center gap-3 overflow-hidden text-decoration-none group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand rounded-lg"
           >
-            <div className="w-9 h-9 rounded-xl bg-indigo-50/70 dark:bg-slate-800 flex items-center justify-center p-1 shrink-0 transition-transform duration-200 group-hover:scale-105">
+            <div className="w-9 h-9 rounded-lg bg-surface border border-line flex items-center justify-center p-1 shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={brandLogo}
                 alt="Logo BEM El Rahma"
-                className="w-full h-full object-contain drop-shadow-xs"
+                className="w-full h-full object-contain"
               />
             </div>
             {(!collapsed || mobileOpen) && (
               <div className="flex flex-col min-w-0">
-                <span className="font-extrabold text-base tracking-tight text-slate-800 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                <span className="font-extrabold text-[15px] tracking-tight text-ink truncate group-hover:text-brand-deep transition-colors">
                   {brandTitle}
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-400 leading-tight">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-deep leading-tight">
                   {getRoleLabel(userRole || user?.role)}
                 </span>
               </div>
@@ -121,7 +121,7 @@ export default function Sidebar({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="lg:hidden p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="lg:hidden p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-surface transition-colors focus-visible:outline-2 focus-visible:outline-brand"
             aria-label="Tutup sidebar"
           >
             <i className="bi bi-x-lg text-base" aria-hidden="true" />
@@ -134,7 +134,7 @@ export default function Sidebar({
             type="button"
             onClick={onToggleCollapse}
             aria-label={collapsed ? "Buka sidebar" : "Tutup sidebar"}
-            className="hidden lg:flex absolute -right-3 top-22 w-6 h-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full shadow-xs items-center justify-center text-slate-400 hover:text-indigo-600 hover:border-indigo-300 transition-all z-30 active:scale-95 cursor-pointer"
+            className="hidden lg:flex absolute -right-3 top-22 w-6 h-6 bg-surface border border-line rounded-full items-center justify-center text-ink-muted hover:text-brand-deep hover:border-brand transition-colors z-30 cursor-pointer focus-visible:outline-2 focus-visible:outline-brand"
           >
             <i
               className={`bi ${collapsed ? "bi-chevron-right" : "bi-chevron-left"} text-[10px]`}
@@ -148,7 +148,7 @@ export default function Sidebar({
           {sections.map((sec, sIdx) => (
             <div key={sIdx} className="space-y-1.5">
               {(!collapsed || mobileOpen) && (
-                <p className="px-3 text-[10px] font-bold tracking-[0.15em] text-slate-400 dark:text-slate-500 uppercase mb-2">
+                <p className="px-3 text-[10px] font-bold tracking-[0.15em] text-ink-muted uppercase mb-2">
                   {sec.section}
                 </p>
               )}
@@ -163,21 +163,21 @@ export default function Sidebar({
                         onClick={() => onCloseMobile()}
                         aria-current={isActive ? "page" : undefined}
                         title={collapsed && !mobileOpen ? item.label : undefined}
-                        className={`group relative flex items-center gap-3 py-2.5 rounded-xl text-sm transition-all duration-150 ${
+                        className={`group relative flex items-center gap-3 py-2.5 rounded-lg text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-brand ${
                           collapsed && !mobileOpen
                             ? "px-0 justify-center"
                             : "px-3 justify-start"
                         } ${
                           isActive
-                            ? "bg-indigo-50 text-indigo-700 font-semibold shadow-2xs dark:bg-indigo-950/60 dark:text-indigo-300"
-                            : "text-slate-600 dark:text-slate-400 font-medium hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100"
+                            ? "bg-brand-soft text-brand-deep font-semibold before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-r before:bg-brand"
+                            : "text-ink-2 font-medium hover:bg-surface hover:text-ink"
                         }`}
                       >
                         <div
                           className={`w-5 h-5 shrink-0 flex items-center justify-center transition-colors duration-150 ${
                             isActive
-                              ? "text-indigo-600 dark:text-indigo-400"
-                              : "text-slate-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400"
+                              ? "text-brand-deep"
+                              : "text-ink-muted group-hover:text-brand-deep"
                           }`}
                         >
                           <i className={`bi ${item.icon} text-[17px] leading-none`} aria-hidden="true" />
@@ -191,7 +191,7 @@ export default function Sidebar({
 
                         {isActive && (!collapsed || mobileOpen) && (
                           <i
-                            className="bi bi-chevron-right ml-auto text-[11px] text-indigo-400 transition-transform group-hover:translate-x-0.5"
+                            className="bi bi-chevron-right ml-auto text-[11px] text-brand"
                             aria-hidden="true"
                           />
                         )}
@@ -206,16 +206,16 @@ export default function Sidebar({
 
         {/* User Summary Footer */}
         {(!collapsed || mobileOpen) && user && (
-          <div className="p-3.5 border-t border-slate-100 dark:border-slate-800 shrink-0">
-            <div className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
-              <div className="w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+          <div className="p-3.5 border-t border-line shrink-0">
+            <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-surface border border-line">
+              <div className="w-9 h-9 rounded-full bg-brand text-surface font-extrabold text-xs flex items-center justify-center shrink-0">
                 {user.name ? user.name.charAt(0).toUpperCase() : "U"}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-slate-900 dark:text-white truncate leading-tight">
+                <p className="text-xs font-bold text-ink truncate leading-tight">
                   {user.name}
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                <p className="text-[11px] text-ink-2 truncate mt-0.5">
                   {user.email}
                 </p>
               </div>
@@ -225,7 +225,7 @@ export default function Sidebar({
                   onClick={onLogout}
                   title="Keluar Akun"
                   aria-label="Keluar Akun"
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg text-ink-muted hover:text-bad hover:bg-bad/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-brand"
                 >
                   <i className="bi bi-box-arrow-right text-sm" aria-hidden="true" />
                 </button>

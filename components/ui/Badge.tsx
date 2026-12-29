@@ -14,32 +14,25 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const VARIANT_MAP: Record<ExtendedBadgeVariant, string> = {
-  primary:
-    "bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border-indigo-200/80 dark:border-indigo-800/60",
-  gemini:
-    "bg-violet-50 text-violet-700 border-violet-200/80 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800/60 font-bold",
-  sunrise:
-    "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60 font-bold",
-  success:
-    "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60",
-  info: "bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border-sky-200/80 dark:border-sky-800/60",
-  warning:
-    "bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/60",
-  danger:
-    "bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-800/60",
-  secondary:
-    "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700",
+  primary: "bg-brand-soft text-brand-deep border-brand/25",
+  gemini: "bg-brand-soft text-brand-deep border-brand/30 font-bold",
+  sunrise: "bg-warn/15 text-warn border-warn/30 font-bold",
+  success: "bg-ok/15 text-ok border-ok/30",
+  info: "bg-brand-soft text-brand-deep border-brand/25",
+  warning: "bg-warn/15 text-warn border-warn/30",
+  danger: "bg-bad/15 text-bad border-bad/30",
+  secondary: "bg-surface-muted text-ink-2 border-line",
 };
 
 const DOT_MAP: Record<ExtendedBadgeVariant, string> = {
-  primary: "bg-indigo-600",
-  gemini: "bg-violet-600",
-  sunrise: "bg-amber-500",
-  success: "bg-emerald-500",
-  info: "bg-sky-500",
-  warning: "bg-amber-500",
-  danger: "bg-rose-500",
-  secondary: "bg-slate-400",
+  primary: "bg-brand",
+  gemini: "bg-brand",
+  sunrise: "bg-warn",
+  success: "bg-ok",
+  info: "bg-brand",
+  warning: "bg-warn",
+  danger: "bg-bad",
+  secondary: "bg-ink-muted",
 };
 
 export default function Badge({
@@ -53,7 +46,7 @@ export default function Badge({
   ...props
 }: BadgeProps) {
   const sizeClass = size === "sm" ? "text-[10px] px-2 py-0.5" : "text-xs px-2.5 py-1";
-  const radiusClass = pill ? "rounded-full" : "rounded-lg";
+  const radiusClass = pill ? "rounded-full" : "rounded-md";
 
   return (
     <span

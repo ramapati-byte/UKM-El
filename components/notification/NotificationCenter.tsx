@@ -74,36 +74,36 @@ export default function NotificationCenter() {
   };
 
   const typeConfig: Record<string, { icon: string; color: string }> = {
-    info: { icon: "bi-info-circle-fill", color: "text-[#2563EB]" },
-    success: { icon: "bi-check-circle-fill", color: "text-[#059669]" },
-    warning: { icon: "bi-exclamation-triangle-fill", color: "text-[#D97706]" },
-    danger: { icon: "bi-x-circle-fill", color: "text-[#DC2626]" },
+    info: { icon: "bi-info-circle-fill", color: "text-brand-deep" },
+    success: { icon: "bi-check-circle-fill", color: "text-ok" },
+    warning: { icon: "bi-exclamation-triangle-fill", color: "text-warn" },
+    danger: { icon: "bi-x-circle-fill", color: "text-bad" },
   };
 
   return (
     <div className="relative inline-block" ref={dropdownRef}>
       <button
         onClick={() => setOpen(!open)}
-        className="relative p-2 rounded-xl text-[#475569] dark:text-slate-300 hover:bg-[#F1F5F9] hover:text-[#4F46E5] border border-transparent hover:border-[#94A3B8] dark:hover:bg-slate-800 transition-colors focus:outline-none"
+        className="relative p-2 rounded-lg text-ink-2 hover:bg-surface-muted hover:text-brand-deep transition-colors focus-visible:outline-2 focus-visible:outline-brand cursor-pointer"
         aria-label="Pusat Notifikasi"
       >
-        <i className="bi bi-bell text-lg"></i>
+        <i className="bi bi-bell text-lg" aria-hidden="true"></i>
         {unreadCount > 0 && (
-          <span className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 bg-[#DC2626] text-white text-[10px] font-extrabold rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900 shadow-xs">
+          <span className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 bg-bad text-surface text-[10px] font-extrabold rounded-full flex items-center justify-center border-2 border-header">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-[min(24rem,calc(100vw-2rem))] bg-white dark:bg-slate-900 border border-[#94A3B8] dark:border-slate-800 rounded-2xl shadow-[0_16px_40px_-12px_rgba(15,23,42,0.25)] z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-          <div className="p-4 bg-[#F1F5F9] dark:bg-slate-800/50 border-b border-[#94A3B8] dark:border-slate-800 flex items-center justify-between gap-3">
+        <div className="absolute right-0 mt-2 w-[min(24rem,calc(100vw-2rem))] bg-surface border border-line rounded-xl z-50 overflow-hidden">
+          <div className="p-4 bg-surface-muted border-b border-line flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold text-[#0F172A] dark:text-white">
+              <h3 className="text-sm font-bold text-ink">
                 Notifikasi
               </h3>
               {unreadCount > 0 && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950/70 text-[#DC2626] dark:text-red-400 border border-red-200 dark:border-red-800/60">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-bad/15 text-bad border border-bad/30">
                   {unreadCount} baru
                 </span>
               )}
@@ -111,17 +111,17 @@ export default function NotificationCenter() {
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAllRead}
-                className="text-xs font-semibold text-[#4F46E5] dark:text-indigo-400 hover:text-[#4338CA] hover:underline shrink-0"
+                className="text-xs font-semibold text-brand-deep hover:text-brand hover:underline shrink-0 cursor-pointer"
               >
                 Tandai semua dibaca
               </button>
             )}
           </div>
 
-          <div className="max-h-80 overflow-y-auto divide-y divide-slate-200 dark:divide-slate-800 custom-scrollbar">
+          <div className="max-h-80 overflow-y-auto divide-y divide-line custom-scrollbar">
             {notifications.length === 0 ? (
-              <div className="py-10 px-4 text-center text-xs text-[#475569] dark:text-slate-400">
-                <span className="w-12 h-12 rounded-2xl bg-[#F1F5F9] border border-[#94A3B8] flex items-center justify-center mx-auto mb-3">
+              <div className="py-10 px-4 text-center text-xs text-ink-2">
+                <span className="w-12 h-12 rounded-lg bg-surface-muted border border-line flex items-center justify-center mx-auto mb-3 text-ink-muted">
                   <i className="bi bi-bell-slash text-xl" aria-hidden="true" />
                 </span>
                 Tidak ada notifikasi baru
@@ -133,26 +133,26 @@ export default function NotificationCenter() {
                   <div
                     key={n.id}
                     onClick={() => handleMarkRead(n.id)}
-                    className={`p-4 cursor-pointer hover:bg-[#F8FAFC] dark:hover:bg-slate-800/60 transition-colors flex items-start gap-3 ${
+                    className={`p-4 cursor-pointer hover:bg-surface-muted transition-colors flex items-start gap-3 ${
                       !n.dibaca
-                        ? "bg-indigo-50/70 dark:bg-indigo-950/25 border-l-[3px] border-l-[#4F46E5]"
+                        ? "bg-brand-soft/50 border-l-[3px] border-l-brand"
                         : "border-l-[3px] border-l-transparent"
                     }`}
                   >
                     <i className={`bi ${conf.icon} ${conf.color} text-base mt-0.5 shrink-0`} aria-hidden="true" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-bold text-[#0F172A] dark:text-slate-100 leading-snug">
+                      <p className="text-xs font-bold text-ink leading-snug">
                         {n.judul}
                       </p>
-                      <p className="text-xs text-[#475569] dark:text-slate-400 mt-0.5 leading-relaxed">
+                      <p className="text-xs text-ink-2 mt-0.5 leading-relaxed">
                         {n.pesan}
                       </p>
-                      <p className="text-[10px] text-[#475569] mt-1.5">
+                      <p className="text-[10px] text-ink-muted mt-1.5">
                         {n.dibuatPada}
                       </p>
                     </div>
                     {!n.dibaca && (
-                      <span className="w-2 h-2 bg-[#4F46E5] rounded-full mt-1.5 shrink-0 shadow-xs" aria-hidden="true" />
+                      <span className="w-2 h-2 bg-brand rounded-full mt-1.5 shrink-0" aria-hidden="true" />
                     )}
                   </div>
                 );

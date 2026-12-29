@@ -11,13 +11,13 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const ACCENT_STRIP_MAP: Record<CardOutlineColor, string> = {
-  primary: "before:bg-indigo-600",
-  gemini: "before:bg-gradient-to-r before:from-indigo-600 before:to-violet-600",
-  sunrise: "before:bg-[#ffce31]",
-  success: "before:bg-emerald-500",
-  warning: "before:bg-amber-500",
-  danger: "before:bg-red-500",
-  info: "before:bg-blue-500",
+  primary: "before:bg-brand",
+  gemini: "before:bg-brand",
+  sunrise: "before:bg-warn",
+  success: "before:bg-ok",
+  warning: "before:bg-warn",
+  danger: "before:bg-bad",
+  info: "before:bg-brand",
 };
 
 export function Card({
@@ -34,7 +34,7 @@ export function Card({
 
   return (
     <div
-      className={`bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden transition-all duration-200 ${
+      className={`bg-surface border border-line rounded-xl overflow-hidden transition-all duration-200 ${
         hoverable ? "card-hover-antigravity cursor-pointer" : ""
       } ${accentClass} ${className}`}
       {...props}
@@ -51,7 +51,7 @@ export function CardHeader({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`px-6 py-4 bg-white dark:bg-slate-900/60 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4 ${className}`}
+      className={`px-6 py-4 bg-surface border-b border-line flex items-center justify-between gap-4 ${className}`}
       {...props}
     >
       {children}
@@ -62,17 +62,17 @@ export function CardHeader({
 export function CardTitle({
   children,
   icon,
-  iconBg = "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400",
+  iconBg = "bg-brand-soft text-brand-deep",
   className = "",
   ...props
 }: React.HTMLAttributes<HTMLHeadingElement> & { icon?: string; iconBg?: string }) {
   return (
     <h3
-      className={`text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2.5 m-0 leading-tight tracking-tight ${className}`}
+      className={`text-base font-bold text-ink flex items-center gap-2.5 m-0 leading-tight tracking-tight ${className}`}
       {...props}
     >
       {icon && (
-        <span className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-sm ${iconBg}`}>
+        <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-sm ${iconBg}`}>
           <i className={`bi ${icon}`} aria-hidden="true" />
         </span>
       )}
@@ -112,7 +112,7 @@ export function CardFooter({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`px-6 py-3.5 bg-slate-50/80 dark:bg-slate-950/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 ${className}`}
+      className={`px-6 py-3.5 bg-surface-muted border-t border-line flex items-center justify-between text-xs text-ink-2 ${className}`}
       {...props}
     >
       {children}
