@@ -34,7 +34,7 @@ export function Card({
 
   return (
     <div
-      className={`bg-surface border border-line rounded-xl overflow-hidden transition-all duration-200 ${
+      className={`bg-surface border border-line rounded-2xl overflow-hidden transition-all duration-200 ${
         hoverable ? "card-hover-antigravity cursor-pointer" : ""
       } ${accentClass} ${className}`}
       {...props}
@@ -72,7 +72,7 @@ export function CardTitle({
       {...props}
     >
       {icon && (
-        <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-sm ${iconBg}`}>
+        <span className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-sm ${iconBg}`}>
           <i className={`bi ${icon}`} aria-hidden="true" />
         </span>
       )}

@@ -71,40 +71,36 @@ export default function MahasiswaDashboard() {
   return (
     <MahasiswaLayout>
       <div className="space-y-6 pb-10">
-        <section className="relative overflow-hidden rounded-xl bg-brand-deep text-surface px-6 py-6 sm:px-8 sm:py-7 border border-brand/40">
-          <div
-            className="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full border border-white/10"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute right-16 -bottom-16 w-32 h-32 rounded-full border border-white/10"
-            aria-hidden="true"
-          />
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
-            <div className="space-y-2 min-w-0">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 text-brand-soft text-[11px] font-bold uppercase tracking-wider">
-                <i className="bi bi-stars" aria-hidden="true" />
-                Portal Mahasiswa
+        <section className="relative overflow-hidden rounded-3xl bg-welcome-hero text-surface px-6 py-7 sm:px-8 sm:py-8 border border-brand/30">
+          <span className="pointer-events-none absolute -right-8 -top-10 w-40 h-40 rounded-full bg-pastel-butter/25" aria-hidden="true" />
+          <span className="pointer-events-none absolute right-24 -bottom-14 w-32 h-32 rounded-full bg-pastel-coral/25" aria-hidden="true" />
+          <span className="pointer-events-none absolute right-1/3 top-4 w-5 h-5 rounded-full bg-pastel-mint/50" aria-hidden="true" />
+          <span className="pointer-events-none absolute left-1/2 bottom-5 w-3 h-3 rounded-full bg-pastel-peach/60" aria-hidden="true" />
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div className="space-y-3 min-w-0">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/15 border border-surface/20 text-surface text-[11px] font-bold tracking-wide">
+                <i className="bi bi-stars text-pastel-butter" aria-hidden="true" />
+                Portal Mahasiswa BEM El Rahma
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
-                Hai, <span className="text-brand-soft">{user?.name || "Mahasiswa"}</span>
+              <h2 className="text-3xl sm:text-[2rem] font-extrabold tracking-tight leading-tight">
+                Hai, <span className="text-pastel-butter">{user?.name || "Mahasiswa"}</span>! <span className="inline-block" aria-hidden="true">👋</span>
               </h2>
-              <p className="text-xs sm:text-sm text-brand-soft/90 max-w-xl leading-relaxed">
-                Temukan event BEM El Rahma, buka E-Ticket QR kamu, dan kumpulkan e-sertifikat di satu tempat.
+              <p className="text-sm sm:text-[15px] text-surface/90 max-w-xl leading-relaxed">
+                Yuk, temukan kegiatan seru, simpan tiketmu, dan rayakan setiap langkah di kampus bareng BEM El Rahma.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 href="/mahasiswa/katalog"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface hover:bg-brand-soft text-brand-deep text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-pastel-butter hover:bg-surface text-ink text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
               >
-                <i className="bi bi-compass" aria-hidden="true" />
-                <span>Cari Event</span>
+                <i className="bi bi-compass-fill text-ink-lavender" aria-hidden="true" />
+                <span>Jelajahi Event</span>
               </Link>
               <Link
                 href="/mahasiswa/kartu-anggota"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-white/30 text-surface hover:bg-white/10 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl border border-surface/30 bg-surface/10 text-surface hover:bg-surface/20 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
               >
                 <i className="bi bi-credit-card-2-front" aria-hidden="true" />
                 <span>KTA Digital</span>
@@ -117,16 +113,16 @@ export default function MahasiswaDashboard() {
           <LoadingSkeleton variant="card" count={3} />
         ) : (
           <section aria-label="Ringkasan aktivitas" className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <Link href="/mahasiswa/tiket" className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+            <Link href="/mahasiswa/tiket" className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
               <StatCard
                 title="Event Diikuti"
                 value={stats.event_diikuti}
                 icon="bi-calendar-heart"
                 variant="primary"
-                subtitle="Riwayat pendaftaran"
+                subtitle="Petualangan kamu sejauh ini"
               />
             </Link>
-            <Link href="/mahasiswa/tiket" className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+            <Link href="/mahasiswa/tiket" className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
               <StatCard
                 title="Tiket Aktif"
                 value={stats.tiket_aktif}
@@ -135,13 +131,13 @@ export default function MahasiswaDashboard() {
                 subtitle="Siap untuk check-in"
               />
             </Link>
-            <Link href="/mahasiswa/sertifikat" className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+            <Link href="/mahasiswa/sertifikat" className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
               <StatCard
                 title="E-Sertifikat"
                 value={stats.sertifikat}
                 icon="bi-award"
                 variant="sunrise"
-                subtitle="Klaim sertifikat kamu"
+                subtitle="Pencapaian yang bisa kamu banggakan"
               />
             </Link>
           </section>
@@ -172,7 +168,7 @@ export default function MahasiswaDashboard() {
                     <Link
                       key={row.id}
                       href={isPaid ? `/mahasiswa/tiket/${btoa(row.id.toString())}` : "/mahasiswa/transaksi"}
-                      className="group bg-surface border border-line rounded-xl overflow-hidden flex flex-col hover:border-brand transition-colors focus-visible:outline-2 focus-visible:outline-brand"
+                      className="group bg-surface border border-line rounded-2xl overflow-hidden flex flex-col hover:border-brand/60 transition-all duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-brand"
                     >
                       <EventThumbnail poster={row.poster} alt={row.judul} className="h-36">
                         <div className="absolute top-3 right-3">
@@ -185,22 +181,24 @@ export default function MahasiswaDashboard() {
                         <h3 className="font-bold text-ink text-sm leading-snug line-clamp-2 group-hover:text-brand-deep transition-colors">
                           {row.judul}
                         </h3>
-                        <p className="text-xs text-ink-2 mt-1.5 flex items-center gap-1.5">
-                          <i className="bi bi-calendar3 text-brand-deep" aria-hidden="true" />
+                        <p className="text-xs text-ink-2 mt-2 flex items-center gap-1.5">
+                          <span className="w-6 h-6 rounded-full bg-pastel-lavender text-ink-lavender inline-flex items-center justify-center shrink-0">
+                            <i className="bi bi-calendar3 text-[11px]" aria-hidden="true" />
+                          </span>
                           {new Date(row.tanggal_waktu).toLocaleDateString("id-ID", {
                             day: "numeric",
                             month: "short",
                             year: "numeric",
                           })}
                         </p>
-                        <div className="mt-auto pt-3">
+                        <div className="mt-auto pt-4">
                           {isPaid ? (
-                            <span className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-brand-soft text-brand-deep text-xs font-bold group-hover:bg-brand group-hover:text-surface transition-colors">
+                            <span className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-brand-soft text-brand-deep text-xs font-bold group-hover:bg-brand group-hover:text-surface transition-colors">
                               <i className="bi bi-qr-code" aria-hidden="true" />
                               Buka E-Ticket
                             </span>
                           ) : (
-                            <span className="w-full py-2 rounded-lg bg-warn/15 text-warn border border-warn/30 text-xs font-bold text-center">
+                            <span className="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-pastel-peach text-ink-peach border border-ink-peach/20 text-xs font-bold">
                               Selesaikan Pembayaran
                             </span>
                           )}
@@ -249,9 +247,9 @@ export default function MahasiswaDashboard() {
                 {agendas.map((agenda) => (
                   <article
                     key={agenda.id}
-                    className="group bg-surface border border-line rounded-xl overflow-hidden flex flex-col hover:border-brand transition-colors"
+                    className="group bg-surface border border-line rounded-2xl overflow-hidden flex flex-col hover:border-brand/60 transition-all duration-200 hover:-translate-y-1"
                   >
-                    <EventThumbnail poster={agenda.poster} alt={agenda.judul} className="h-40">
+                    <EventThumbnail poster={agenda.poster} alt={agenda.judul} className="h-44">
                       <div className="absolute top-3 right-3">
                         <Badge
                           variant={agenda.tipe_event === "gratis" || agenda.harga <= 0 ? "success" : "sunrise"}
@@ -264,29 +262,30 @@ export default function MahasiswaDashboard() {
                       </div>
                     </EventThumbnail>
                     <div className="p-4 flex-1 flex flex-col">
-                      <h3 className="font-bold text-ink leading-snug line-clamp-2 mb-2 text-sm">
+                      <p className="text-[11px] font-semibold text-brand-deep mb-1.5">Agenda BEM</p>
+                      <h3 className="font-bold text-ink leading-snug line-clamp-2 mb-3 text-sm group-hover:text-brand-deep transition-colors">
                         {agenda.judul}
                       </h3>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-2 mb-4">
-                        <span className="flex items-center gap-1">
-                          <i className="bi bi-clock text-brand-deep" aria-hidden="true" />
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-ink-2 mb-4">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pastel-lavender/70 text-ink-2">
+                          <i className="bi bi-calendar3 text-ink-lavender" aria-hidden="true" />
                           {new Date(agenda.tanggal_waktu).toLocaleDateString("id-ID", {
                             day: "numeric",
                             month: "short",
                           })}
                         </span>
-                        <span className="flex items-center gap-1 truncate max-w-[160px]">
-                          <i className="bi bi-geo-alt text-warn" aria-hidden="true" />
-                          {agenda.lokasi}
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pastel-peach/70 text-ink-2 max-w-full">
+                          <i className="bi bi-geo-alt text-ink-peach" aria-hidden="true" />
+                          <span className="truncate max-w-[140px]">{agenda.lokasi}</span>
                         </span>
                       </div>
                       <div className="mt-auto">
                         <Link
                           href={`/mahasiswa/katalog/${agenda.id}`}
-                          className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-brand hover:bg-brand-deep text-surface text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                          className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-brand-soft hover:bg-brand text-brand-deep hover:text-surface text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                         >
-                          Ikuti Event
-                          <i className="bi bi-arrow-right" aria-hidden="true" />
+                          Lihat Detail
+                          <i className="bi bi-arrow-right transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                         </Link>
                       </div>
                     </div>

@@ -19,9 +19,9 @@ export default function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
-      className={`text-center py-12 px-6 bg-surface-muted rounded-xl border border-dashed border-line-strong ${className}`}
+      className={`text-center py-12 px-6 bg-pastel-lavender/30 rounded-2xl border border-dashed border-brand/25 ${className}`}
     >
-      <div className="w-14 h-14 rounded-lg bg-brand-soft text-brand-deep border border-brand/25 flex items-center justify-center mx-auto mb-4 text-2xl">
+      <div className="w-14 h-14 rounded-2xl bg-pastel-butter text-ink-lavender border border-warn/20 flex items-center justify-center mx-auto mb-4 text-2xl">
         <i className={`bi ${icon}`} aria-hidden="true" />
       </div>
       <h3 className="text-base font-bold text-ink mb-1.5 tracking-tight">

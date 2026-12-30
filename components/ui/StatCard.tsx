@@ -20,39 +20,63 @@ export interface StatCardProps {
 
 const VARIANT_ACCENT: Record<
   ExtendedBadgeVariant,
-  { iconBg: string; glow: string }
+  { cardBg: string; iconBg: string; iconText: string; glow: string; deco: string }
 > = {
   primary: {
-    iconBg: "bg-brand-soft text-brand-deep",
-    glow: "hover:border-brand",
+    cardBg: "bg-pastel-lavender/45",
+    iconBg: "bg-surface/80",
+    iconText: "text-ink-lavender",
+    glow: "hover:border-brand/50",
+    deco: "bg-brand/10",
   },
   gemini: {
-    iconBg: "bg-brand-soft text-brand-deep",
-    glow: "hover:border-brand",
+    cardBg: "bg-pastel-lavender/45",
+    iconBg: "bg-surface/80",
+    iconText: "text-ink-lavender",
+    glow: "hover:border-brand/50",
+    deco: "bg-brand/10",
   },
   sunrise: {
-    iconBg: "bg-warn/15 text-warn",
-    glow: "hover:border-warn",
+    cardBg: "bg-pastel-butter/55",
+    iconBg: "bg-surface/80",
+    iconText: "text-ink-butter",
+    glow: "hover:border-warn/50",
+    deco: "bg-warn/10",
   },
   success: {
-    iconBg: "bg-ok/15 text-ok",
-    glow: "hover:border-ok",
+    cardBg: "bg-pastel-mint/55",
+    iconBg: "bg-surface/80",
+    iconText: "text-ink-mint",
+    glow: "hover:border-ok/50",
+    deco: "bg-ok/10",
   },
   info: {
-    iconBg: "bg-brand-soft text-brand-deep",
-    glow: "hover:border-brand",
+    cardBg: "bg-pastel-lavender/45",
+    iconBg: "bg-surface/80",
+    iconText: "text-ink-lavender",
+    glow: "hover:border-brand/50",
+    deco: "bg-brand/10",
   },
   warning: {
-    iconBg: "bg-warn/15 text-warn",
-    glow: "hover:border-warn",
+    cardBg: "bg-pastel-peach/55",
+    iconBg: "bg-surface/80",
+    iconText: "text-ink-peach",
+    glow: "hover:border-warn/50",
+    deco: "bg-warn/10",
   },
   danger: {
-    iconBg: "bg-bad/15 text-bad",
-    glow: "hover:border-bad",
+    cardBg: "bg-pastel-coral/55",
+    iconBg: "bg-surface/80",
+    iconText: "text-ink-coral",
+    glow: "hover:border-bad/50",
+    deco: "bg-bad/10",
   },
   secondary: {
-    iconBg: "bg-surface-muted text-ink-2",
+    cardBg: "bg-surface",
+    iconBg: "bg-surface-muted",
+    iconText: "text-ink-2",
     glow: "hover:border-line-strong",
+    deco: "bg-line/30",
   },
 };
 
@@ -88,11 +112,15 @@ export default function StatCard({
   return (
     <div
       onClick={onClick}
-      className={`group relative bg-surface border border-line rounded-xl p-5 card-hover-antigravity flex flex-col justify-between ${
+      className={`group relative overflow-hidden ${accent.cardBg} border border-line rounded-2xl p-5 card-hover-antigravity flex flex-col justify-between ${
         accent.glow
       } ${onClick ? "cursor-pointer" : ""} ${className}`}
     >
-      <div className="flex items-start justify-between gap-4">
+      <span
+        className={`pointer-events-none absolute -right-4 -top-4 w-16 h-16 rounded-full ${accent.deco}`}
+        aria-hidden="true"
+      />
+      <div className="relative flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold text-ink-2 truncate">
             {title}
@@ -103,14 +131,14 @@ export default function StatCard({
         </div>
 
         <div
-          className={`w-11 h-11 rounded-lg flex items-center justify-center shrink-0 text-xl ${accent.iconBg}`}
+          className={`w-11 h-11 rounded-xl border border-line/60 flex items-center justify-center shrink-0 text-xl ${accent.iconBg} ${accent.iconText}`}
         >
           <i className={`bi ${icon}`} aria-hidden="true" />
         </div>
       </div>
 
       {(subtitle || trend) && (
-        <div className="flex items-center gap-2 mt-3.5 text-xs">
+        <div className="relative flex items-center gap-2 mt-3.5 text-xs">
           {trend && (
             <span
               className={`font-semibold inline-flex items-center gap-1 px-2 py-0.5 rounded-md ${
