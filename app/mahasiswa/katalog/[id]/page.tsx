@@ -7,7 +7,13 @@ import Link from "next/link";
 import Swal from "sweetalert2";
 import MahasiswaLayout from "../../../../components/MahasiswaLayout";
 import api from "../../../../lib/api";
-import { getStoredUser, subscribeSessionChange } from "../../../../lib/session";
+import { getStoredUser } from "../../../../lib/session";
+import {
+  buildProfileRedirect,
+  evaluateProfile,
+  formatMissingFields,
+  type ProfileCompleteness,
+} from "../../../../lib/profile";
 import Card, { CardBody } from "../../../../components/ui/Card";
 import Badge from "../../../../components/ui/Badge";
 import Button from "../../../../components/ui/Button";
@@ -25,8 +31,9 @@ export default function DetailEventPage() {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("info");
+  const [profileStatus, setProfileStatus] = useState<ProfileCompleteness | null>(null);
+  const [profile, setProfile] = useState<Record<string, unknown> | null>(null);
 
-  const [user, setUser] = useState<any>(null);
   const [participants, setParticipants] = useState<any[]>([
     {
       nama_peserta: "",
@@ -39,40 +46,76 @@ export default function DetailEventPage() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    setUser(getStoredUser());
-    return subscribeSessionChange(() => setUser(getStoredUser()));
-  }, []);
-
-  useEffect(() => {
-    const fetch = async () => {
-      try {
-        const res = await api.get(`/mahasiswa/katalog/${event_id}`);
+    if (!event_id) return;
+    let active = true;
+    Promise.all([
+      api.get(`/mahasiswa/katalog/${event_id}`),
+      api.get("/mahasiswa/profil").catch(() => null),
+    ])
+      .then(([res, profRes]) => {
+        if (!active) return;
         setData(res.data);
-      } catch (err: any) {
-        Swal.fire("Error", "Event tidak ditemukan", "error").then(() =>
-          router.push("/mahasiswa/katalog")
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-    if (event_id) fetch();
-  }, [event_id]);
 
-  useEffect(() => {
-    if (user && participants.length === 1 && participants[0].nama_peserta === "") {
-      const newParticipants = [...participants];
-      newParticipants[0] = {
-        ...newParticipants[0],
-        nama_peserta: user.name,
-        email_peserta: user.email || "",
-      };
-      setParticipants(newParticipants);
-    }
-  }, [user]);
+        const sessionUser = getStoredUser();
+        const profRow = profRes?.data;
+        const source = profRow || (sessionUser as unknown as Record<string, unknown> | null);
+        if (profRow) {
+          setProfile(profRow);
+          setProfileStatus(
+            typeof profRow.profil_lengkap === "boolean"
+              ? {
+                  profil_lengkap: profRow.profil_lengkap,
+                  missing_fields: profRow.missing_fields || [],
+                }
+              : evaluateProfile(profRow)
+          );
+        } else if (source) {
+          setProfileStatus(evaluateProfile(source));
+        }
+
+        if (source) {
+          setParticipants((prev) =>
+            prev.length === 1 && prev[0].nama_peserta === ""
+              ? [
+                  {
+                    ...prev[0],
+                    nama_peserta: String(
+                      source.nama_lengkap || source.name || sessionUser?.name || ""
+                    ),
+                    email_peserta: String(source.email || sessionUser?.email || ""),
+                    telepon_peserta: String(source.no_hp_mahasiswa || ""),
+                    jenis_kelamin: String(source.jenis_kelamin || ""),
+                  },
+                ]
+              : prev
+          );
+        }
+      })
+      .catch(() => {
+        if (active) {
+          Swal.fire("Error", "Event tidak ditemukan", "error").then(() =>
+            router.push("/mahasiswa/katalog")
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [event_id, router]);
+
+  const goToProfileCompletion = () => {
+    router.push(buildProfileRedirect(`/mahasiswa/katalog/${event_id}`));
+  };
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (profileStatus && !profileStatus.profil_lengkap) {
+      goToProfileCompletion();
+      return;
+    }
     for (let i = 0; i < participants.length; i++) {
       const p = participants[i];
       if (
@@ -109,7 +152,23 @@ export default function DetailEventPage() {
         });
       }
     } catch (err: any) {
-      Swal.fire("Gagal", err.response?.data?.message || "Gagal mendaftar", "error");
+      if (err.response?.data?.code === "PROFIL_BELUM_LENGKAP") {
+        const missing = formatMissingFields(err.response?.data?.missing_fields || []);
+        Swal.fire({
+          icon: "warning",
+          title: "Lengkapi Profil Dulu",
+          text: missing
+            ? `Sebelum mendaftar event, lengkapi data: ${missing}.`
+            : "Sebelum mendaftar event, lengkapi profil Anda terlebih dahulu.",
+          confirmButtonText: "Lengkapi Profil",
+          showCancelButton: true,
+          cancelButtonText: "Nanti",
+        }).then((result) => {
+          if (result.isConfirmed) goToProfileCompletion();
+        });
+      } else {
+        Swal.fire("Gagal", err.response?.data?.message || "Gagal mendaftar", "error");
+      }
     } finally {
       setSubmitting(false);
     }
@@ -176,6 +235,7 @@ export default function DetailEventPage() {
   const event = data.event;
   const isFree = event?.tipe_event === "gratis" || event?.harga <= 0;
   const isRegistered = data?.is_registered;
+  const isProfileIncomplete = Boolean(profileStatus && !profileStatus.profil_lengkap);
 
   return (
     <MahasiswaLayout>
@@ -339,6 +399,27 @@ export default function DetailEventPage() {
 
               {activeTab === "form" && (
                 <CardBody className="space-y-6">
+                  {isProfileIncomplete && (
+                    <Callout variant="warning" title="Lengkapi profil Anda sebelum mendaftar event">
+                      <p>
+                        Akun yang baru login dengan Google belum memiliki data identitas lengkap.
+                        Data yang wajib diisi:{" "}
+                        <strong>{formatMissingFields(profileStatus?.missing_fields || [])}</strong>.
+                      </p>
+                      <div className="pt-1">
+                        <Button
+                          type="button"
+                          variant="primary"
+                          size="sm"
+                          icon="bi-person-check"
+                          onClick={goToProfileCompletion}
+                        >
+                          Lengkapi Profil Sekarang
+                        </Button>
+                      </div>
+                    </Callout>
+                  )}
+
                   {isRegistered && (
                     <Callout variant="success" title="Anda sudah memiliki tiket untuk event ini.">
                       Anda tetap dapat membeli tiket tambahan untuk teman atau kerabat menggunakan
@@ -579,9 +660,14 @@ export default function DetailEventPage() {
                         variant="warning"
                         icon="bi-ticket-perforated"
                         loading={submitting}
+                        disabled={isProfileIncomplete}
                         className="font-extrabold"
                       >
-                        {submitting ? "Memproses..." : "Bayar Sekarang"}
+                        {submitting
+                          ? "Memproses..."
+                          : isProfileIncomplete
+                          ? "Lengkapi Profil Dulu"
+                          : "Bayar Sekarang"}
                       </Button>
                     </div>
                   </form>
@@ -626,14 +712,22 @@ export default function DetailEventPage() {
                     </div>
                   </div>
 
-                  <div className="mt-8">
+                  <div className="mt-8 space-y-2">
+                    {isProfileIncomplete && (
+                      <p className="text-xs font-semibold text-amber-600 dark:text-amber-400">
+                        <i className="bi bi-exclamation-triangle mr-1" aria-hidden="true" />
+                        Profil belum lengkap
+                      </p>
+                    )}
                     <Button
                       variant="primary"
-                      icon="bi-ticket-perforated"
-                      onClick={() => setActiveTab("form")}
+                      icon={isProfileIncomplete ? "bi-person-check" : "bi-ticket-perforated"}
+                      onClick={() =>
+                        isProfileIncomplete ? goToProfileCompletion() : setActiveTab("form")
+                      }
                       className="w-full"
                     >
-                      Daftar / Beli Tiket
+                      {isProfileIncomplete ? "Lengkapi Profil Dulu" : "Daftar / Beli Tiket"}
                     </Button>
                   </div>
                 </CardBody>

@@ -6,6 +6,13 @@ import MahasiswaLayout from "../../../components/MahasiswaLayout";
 import api from "../../../lib/api";
 import { memberService } from "../../../services/member.service";
 import { getStoredUser, subscribeSessionChange, type SessionUser } from "../../../lib/session";
+import {
+  buildProfileRedirect,
+  evaluateProfile,
+  formatMissingFields,
+  type ProfileCompleteness,
+} from "../../../lib/profile";
+import Callout from "../../../components/ui/Callout";
 import StatCard from "../../../components/ui/StatCard";
 import Card, { CardBody, CardHeader, CardTitle } from "../../../components/ui/Card";
 import Badge from "../../../components/ui/Badge";
@@ -48,6 +55,7 @@ export default function MahasiswaDashboard() {
   const [data, setData] = useState<MahasiswaDashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [membershipStatus, setMembershipStatus] = useState<"loading" | "aktif" | "nonaktif" | "alumni" | "pending" | "none">("loading");
+  const [profileStatus, setProfileStatus] = useState<ProfileCompleteness | null>(null);
 
   useEffect(() => subscribeSessionChange(() => setUser(getStoredUser())), []);
 
@@ -70,8 +78,22 @@ export default function MahasiswaDashboard() {
         setMembershipStatus("none");
       }
     };
+    const fetchProfileStatus = async () => {
+      try {
+        const res = await api.get("/mahasiswa/profil");
+        const row = res.data;
+        setProfileStatus(
+          typeof row.profil_lengkap === "boolean"
+            ? { profil_lengkap: row.profil_lengkap, missing_fields: row.missing_fields || [] }
+            : evaluateProfile(row)
+        );
+      } catch {
+        setProfileStatus(null);
+      }
+    };
     fetchDashboard();
     fetchMembership();
+    fetchProfileStatus();
   }, []);
 
   const stats = data?.stats || { event_diikuti: 0, tiket_aktif: 0, sertifikat: 0 };
@@ -81,6 +103,24 @@ export default function MahasiswaDashboard() {
   return (
     <MahasiswaLayout>
       <div className="space-y-6 pb-10">
+        {profileStatus && !profileStatus.profil_lengkap && (
+          <Callout variant="warning" title="Lengkapi profil untuk bisa mendaftar event">
+            <p>
+              Akun Google Anda masih memakai data bawaan. Sebelum mendaftar event, lengkapi:{" "}
+              <strong>{formatMissingFields(profileStatus.missing_fields)}</strong>.
+            </p>
+            <div className="pt-1">
+              <Link
+                href={buildProfileRedirect("/mahasiswa/dashboard")}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors"
+              >
+                <i className="bi bi-person-check" aria-hidden="true" />
+                Lengkapi Profil Sekarang
+              </Link>
+            </div>
+          </Callout>
+        )}
+
         <section className="relative overflow-hidden rounded-3xl bg-welcome-hero text-surface px-6 py-7 sm:px-8 sm:py-8 border border-brand/30">
           <span className="pointer-events-none absolute -right-8 -top-10 w-40 h-40 rounded-full bg-pastel-butter/25" aria-hidden="true" />
           <span className="pointer-events-none absolute right-24 -bottom-14 w-32 h-32 rounded-full bg-pastel-coral/25" aria-hidden="true" />

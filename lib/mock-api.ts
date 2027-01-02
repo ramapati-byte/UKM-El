@@ -328,6 +328,8 @@ const ME = {
   prodi: "Teknik Informatika",
   foto_mahasiswa: null,
   role: "mahasiswa",
+  profil_lengkap: true,
+  missing_fields: [],
 };
 
 // ─── Utilitas ────────────────────────────────────────────
@@ -552,6 +554,18 @@ function handle(config: AxiosRequestConfig): MockResult {
     });
   }
   if (path.match(/^\/mahasiswa\/katalog\/\d+\/daftar$/)) {
+    const storedUser = getStoredUser();
+    if (storedUser && storedUser.profil_lengkap === false) {
+      return ok(
+        {
+          message: "Lengkapi profil Anda terlebih dahulu sebelum mendaftar event.",
+          code: "PROFIL_BELUM_LENGKAP",
+          profil_lengkap: false,
+          missing_fields: storedUser.missing_fields || [],
+        },
+        403
+      );
+    }
     return ok({ message: "Pendaftaran berhasil disimpan (demo).", payment_url: null });
   }
   if (path === "/mahasiswa/tiket") return ok(TICKETS);

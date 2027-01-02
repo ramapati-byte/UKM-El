@@ -1,14 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import MahasiswaLayout from "../../../components/MahasiswaLayout";
 import Card, { CardBody } from "../../../components/ui/Card";
 import Badge from "../../../components/ui/Badge";
 import EmptyState from "../../../components/ui/EmptyState";
 import LoadingSkeleton from "../../../components/ui/LoadingSkeleton";
-import { getBackendBaseUrl, resolveUploadUrl } from "@/lib/axios";
+import { resolveUploadUrl } from "@/lib/axios";
 import api from "../../../lib/api";
+import {
+  buildProfileRedirect,
+  evaluateProfile,
+  formatMissingFields,
+  type ProfileCompleteness,
+} from "../../../lib/profile";
+import Callout from "../../../components/ui/Callout";
+import Button from "../../../components/ui/Button";
 
 interface KatalogEvent {
   id: number;
@@ -25,10 +34,34 @@ interface KatalogEvent {
 }
 
 export default function KatalogEventPage() {
+  const router = useRouter();
   const [events, setEvents] = useState<KatalogEvent[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterTipe, setFilterTipe] = useState("all");
+  const [profileStatus, setProfileStatus] = useState<ProfileCompleteness | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    api
+      .get("/mahasiswa/profil")
+      .then((res) => {
+        if (!active) return;
+        const row = res.data;
+        setProfileStatus(
+          typeof row.profil_lengkap === "boolean"
+            ? {
+                profil_lengkap: row.profil_lengkap,
+                missing_fields: row.missing_fields || [],
+              }
+            : evaluateProfile(row)
+        );
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const fetchEvents = async () => {
@@ -53,6 +86,26 @@ export default function KatalogEventPage() {
   return (
     <MahasiswaLayout>
       <div className="space-y-6 pb-10">
+        {profileStatus && !profileStatus.profil_lengkap && (
+          <Callout variant="warning" title="Lengkapi profil sebelum mendaftar event">
+            <p>
+              Pendaftaran event dibuka setelah data identitas Anda lengkap. Belum diisi:{" "}
+              <strong>{formatMissingFields(profileStatus.missing_fields)}</strong>.
+            </p>
+            <div className="pt-1">
+              <Button
+                type="button"
+                variant="primary"
+                size="sm"
+                icon="bi-person-check"
+                onClick={() => router.push(buildProfileRedirect("/mahasiswa/katalog"))}
+              >
+                Lengkapi Profil
+              </Button>
+            </div>
+          </Callout>
+        )}
+
         <div className="flex flex-col md:flex-row gap-3">
           <div className="flex-grow relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">

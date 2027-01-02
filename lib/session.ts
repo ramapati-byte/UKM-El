@@ -16,6 +16,8 @@ export interface SessionUser {
   ukm_id?: number | null;
   foto_profil?: string;
   foto_mahasiswa?: string;
+  profil_lengkap?: boolean;
+  missing_fields?: { key: string; label: string }[];
 }
 
 export const SESSION_TOKEN_KEY = "token";
@@ -194,6 +196,11 @@ function normalizeSessionUser(raw: Record<string, unknown>): SessionUser {
     ukm: raw.ukm ? String(raw.ukm) : undefined,
     foto_profil: raw.foto_profil ? String(raw.foto_profil) : undefined,
     foto_mahasiswa: raw.foto_mahasiswa ? String(raw.foto_mahasiswa) : undefined,
+    profil_lengkap:
+      typeof raw.profil_lengkap === "boolean" ? raw.profil_lengkap : undefined,
+    missing_fields: Array.isArray(raw.missing_fields)
+      ? (raw.missing_fields as SessionUser["missing_fields"])
+      : undefined,
   };
 }
 

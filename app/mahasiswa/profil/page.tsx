@@ -5,16 +5,24 @@ import { useEffect, useState, useRef } from "react";
 import MahasiswaLayout from "../../../components/MahasiswaLayout";
 import api from "../../../lib/api";
 import { updateStoredUser } from "../../../lib/session";
+import {
+  evaluateProfile,
+  formatMissingFields,
+  isSafeProfileRedirect,
+  type ProfileCompleteness,
+} from "../../../lib/profile";
 import Swal from "sweetalert2";
 import Card, { CardBody, CardFooter, CardHeader, CardTitle } from "../../../components/ui/Card";
 import Input from "../../../components/ui/Input";
 import Select from "../../../components/ui/Select";
 import Button from "../../../components/ui/Button";
 import Badge from "../../../components/ui/Badge";
+import Callout from "../../../components/ui/Callout";
 import LoadingSkeleton from "../../../components/ui/LoadingSkeleton";
 
 export default function ProfilPage() {
   const [profile, setProfile] = useState<any>(null);
+  const [profileStatus, setProfileStatus] = useState<ProfileCompleteness | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -35,6 +43,14 @@ export default function ProfilPage() {
       try {
         const res = await api.get("/mahasiswa/profil");
         setProfile(res.data);
+        setProfileStatus(
+          typeof res.data.profil_lengkap === "boolean"
+            ? {
+                profil_lengkap: res.data.profil_lengkap,
+                missing_fields: res.data.missing_fields || [],
+              }
+            : evaluateProfile(res.data)
+        );
         setForm({
           nama_lengkap: res.data.nama_lengkap || "",
           nim: res.data.nim || "",
@@ -66,14 +82,22 @@ export default function ProfilPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.nama_lengkap.trim()) {
-      Swal.fire("Error", "Nama lengkap wajib diisi", "error");
+    const validationStatus = evaluateProfile(form);
+    if (!validationStatus.profil_lengkap) {
+      Swal.fire(
+        "Error",
+        `Mohon lengkapi: ${formatMissingFields(validationStatus.missing_fields)}`,
+        "error"
+      );
       return;
     }
     if (form.password_baru && form.password_baru !== form.konfirmasi_password) {
       Swal.fire("Error", "Konfirmasi password tidak cocok", "error");
       return;
     }
+
+    const rawRedirect = new URLSearchParams(window.location.search).get("redirect");
+    const redirectTo = isSafeProfileRedirect(rawRedirect) ? rawRedirect : null;
 
     setSaving(true);
     try {
@@ -95,28 +119,45 @@ export default function ProfilPage() {
       const resData = res.data;
 
       const newFoto = resData.foto_mahasiswa;
+      const completeness: ProfileCompleteness =
+        typeof resData.profil_lengkap === "boolean"
+          ? {
+              profil_lengkap: resData.profil_lengkap,
+              missing_fields: resData.missing_fields || [],
+            }
+          : evaluateProfile(form);
       setProfile((prev: any) => ({
         ...prev,
-        nim: form.nim,
-        nama_lengkap: form.nama_lengkap,
+        ...form,
         foto_mahasiswa: newFoto,
       }));
+      setProfileStatus(completeness);
       updateStoredUser({
         name: form.nama_lengkap,
         nama_lengkap: form.nama_lengkap,
         nim: form.nim,
+        prodi: form.prodi,
+        jenis_kelamin: form.jenis_kelamin,
+        no_hp_mahasiswa: form.no_hp_mahasiswa,
         ...(newFoto ? { foto_mahasiswa: newFoto } : {}),
+        ...completeness,
       });
 
       Swal.fire({
         icon: "success",
         title: "Berhasil!",
-        text: "Profil berhasil diperbarui.",
+        text: redirectTo
+          ? "Profil lengkap. Anda dapat melanjutkan pendaftaran event."
+          : "Profil berhasil diperbarui.",
         timer: 1500,
         showConfirmButton: false,
       });
       setTimeout(() => {
-        window.location.reload();
+        if (redirectTo) {
+          window.location.href = redirectTo;
+        } else {
+          window.location.reload();
+        }
       }, 1500);
     } catch (err: any) {
       Swal.fire("Gagal", err.response?.data?.message || "Gagal memperbarui profil", "error");
@@ -138,6 +179,16 @@ export default function ProfilPage() {
   return (
     <MahasiswaLayout>
       <div className="space-y-6 pb-10">
+        {profileStatus && !profileStatus.profil_lengkap && (
+          <Callout variant="warning" title="Lengkapi profil untuk dapat mendaftar event">
+            <p>
+              Data dari Google belum mencakup identitas akademik Anda. Isi semua field wajib di bawah
+              agar dapat mendaftar event:{" "}
+              <strong>{formatMissingFields(profileStatus.missing_fields)}</strong>.
+            </p>
+          </Callout>
+        )}
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
           <Card>
             <CardBody className="text-center">
@@ -249,6 +300,7 @@ export default function ProfilPage() {
                       icon="bi-telephone"
                       value={form.no_hp_mahasiswa}
                       onChange={(e) => setForm({ ...form, no_hp_mahasiswa: e.target.value })}
+                      required
                     />
                   </div>
 
@@ -263,6 +315,7 @@ export default function ProfilPage() {
                       label="Jenis Kelamin"
                       value={form.jenis_kelamin}
                       onChange={(val: string) => setForm({ ...form, jenis_kelamin: val })}
+                      required
                       options={[
                         { value: "", label: "- Pilih -" },
                         { value: "Laki-laki", label: "Laki-laki" },
