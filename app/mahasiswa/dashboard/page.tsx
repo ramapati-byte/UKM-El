@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import MahasiswaLayout from "../../../components/MahasiswaLayout";
 import api from "../../../lib/api";
+import { memberService } from "../../../services/member.service";
 import { getStoredUser, subscribeSessionChange, type SessionUser } from "../../../lib/session";
 import StatCard from "../../../components/ui/StatCard";
 import Card, { CardBody, CardHeader, CardTitle } from "../../../components/ui/Card";
@@ -41,14 +42,14 @@ interface MahasiswaDashboardData {
 }
 
 export default function MahasiswaDashboard() {
-  const [user, setUser] = useState<SessionUser | null>(null);
+  const [user, setUser] = useState<SessionUser | null>(() =>
+    typeof window === "undefined" ? null : getStoredUser()
+  );
   const [data, setData] = useState<MahasiswaDashboardData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [membershipStatus, setMembershipStatus] = useState<"loading" | "aktif" | "nonaktif" | "alumni" | "pending" | "none">("loading");
 
-  useEffect(() => {
-    setUser(getStoredUser());
-    return subscribeSessionChange(() => setUser(getStoredUser()));
-  }, []);
+  useEffect(() => subscribeSessionChange(() => setUser(getStoredUser())), []);
 
   useEffect(() => {
     const fetchDashboard = async () => {
@@ -61,7 +62,16 @@ export default function MahasiswaDashboard() {
         setLoading(false);
       }
     };
+    const fetchMembership = async () => {
+      try {
+        const res = await memberService.getMyMembership();
+        setMembershipStatus(res.membership?.status || "none");
+      } catch {
+        setMembershipStatus("none");
+      }
+    };
     fetchDashboard();
+    fetchMembership();
   }, []);
 
   const stats = data?.stats || { event_diikuti: 0, tiket_aktif: 0, sertifikat: 0 };
@@ -108,6 +118,45 @@ export default function MahasiswaDashboard() {
             </div>
           </div>
         </section>
+
+        <Card>
+          <CardBody className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                membershipStatus === "aktif" ? "bg-emerald-100 text-emerald-700" :
+                membershipStatus === "none" || membershipStatus === "loading" ? "bg-slate-100 text-slate-600" :
+                "bg-amber-100 text-amber-700"
+              }`}>
+                <i className="bi bi-person-badge text-xl" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Status Keanggotaan BEM</p>
+                <p className="text-base font-bold text-slate-800">
+                  {membershipStatus === "loading" && "Memuat status keanggotaan..."}
+                  {membershipStatus === "aktif" && "Anda anggota aktif BEM El Rahma"}
+                  {membershipStatus === "pending" && "Keanggotaan Anda sedang diproses/pending"}
+                  {membershipStatus === "nonaktif" && "Keanggotaan Anda saat ini nonaktif"}
+                  {membershipStatus === "alumni" && "Anda tercatat sebagai alumni anggota"}
+                  {membershipStatus === "none" && "Anda belum terdaftar sebagai anggota"}
+                </p>
+                <p className="text-sm text-slate-500 mt-0.5">
+                  {membershipStatus === "aktif"
+                    ? "Kartu anggota digital dan QR verifikasi Anda tersedia."
+                    : membershipStatus === "none"
+                    ? "Daftar saat open recruitment dibuka, atau cek kembali jika sudah ditambahkan pengurus."
+                    : "Lihat detail status, riwayat, dan kartu keanggotaan Anda."}
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/mahasiswa/kartu-anggota"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-soft text-brand-deep hover:bg-brand hover:text-white text-sm font-bold transition-colors"
+            >
+              <i className={`bi ${membershipStatus === "aktif" ? "bi-qr-code" : "bi-person-vcard"}`} aria-hidden="true" />
+              {membershipStatus === "aktif" ? "Buka Kartu Anggota" : "Lihat Keanggotaan"}
+            </Link>
+          </CardBody>
+        </Card>
 
         {loading ? (
           <LoadingSkeleton variant="card" count={3} />

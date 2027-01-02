@@ -89,10 +89,37 @@ export interface MemberCard {
   ukmLogo?: string;
   jabatan?: string;
   divisi?: string;
+  status?: MemberStatus;
   periodeAktif: string;
   qrData: string;
   issuedAt: string;
   validUntil?: string;
+}
+
+export interface MyMembership {
+  id: string;
+  source?: 'ukm_members' | 'recruitment_applicants';
+  mahasiswaId: string;
+  ukmId: string;
+  ukmNama: string;
+  ukmLogo?: string;
+  namaLengkap: string;
+  nim: string;
+  prodi?: string;
+  fotoUrl?: string;
+  status: MemberStatus;
+  divisi?: string;
+  jabatan?: string;
+  periodeGabung?: string;
+  periodeKeluar?: string | null;
+  periodeAktif?: string;
+  isActive?: boolean;
+}
+
+export interface MyMembershipResponse {
+  membership: MyMembership | null;
+  card: MemberCard | null;
+  riwayat: MemberActivityLog[];
 }
 
 // ─── Form Recruitment ────────────────────────────────────

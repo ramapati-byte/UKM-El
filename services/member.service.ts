@@ -10,6 +10,7 @@ import type {
   MemberHistoryItem,
   MemberActivityLog,
   MemberCard,
+  MyMembershipResponse,
   RecruitmentForm,
   RecruitmentFormCreatePayload,
   RecruitmentFormUpdatePayload,
@@ -44,7 +45,8 @@ export interface MemberService {
   searchMahasiswaForMember(q: string): Promise<Array<{ id: number | string; nim?: string; nama_lengkap: string; email?: string; prodi?: string; sudah_anggota?: boolean }>>;
   addMemberDirect(payload: { mahasiswa_id: number | string; divisi?: string; jabatan?: string; status?: MemberStatus; catatan?: string }): Promise<void>;
 
-  // Kartu anggota
+  // Kartu anggota / keanggotaan saya
+  getMyMembership(): Promise<MyMembershipResponse>;
   getMemberCard(mahasiswaId: string): Promise<MemberCard | null>;
 
   // Recruitment form
@@ -201,6 +203,36 @@ class MemberMockService implements MemberService {
     };
   }
 
+  async getMyMembership(): Promise<MyMembershipResponse> {
+    await delay();
+    const member = this.members[0] || null;
+    if (!member) return { membership: null, card: null, riwayat: [] };
+    const card = (await this.getMemberCard(member.mahasiswaId)) || null;
+    return {
+      membership: {
+        id: member.id,
+        source: 'ukm_members',
+        mahasiswaId: member.mahasiswaId,
+        ukmId: member.ukmId,
+        ukmNama: member.ukmNama,
+        ukmLogo: member.ukmLogo,
+        namaLengkap: member.namaLengkap,
+        nim: member.nim,
+        prodi: member.prodi,
+        fotoUrl: member.fotoUrl,
+        status: member.status,
+        divisi: member.divisi,
+        jabatan: member.jabatan,
+        periodeGabung: member.createdAt,
+        periodeKeluar: member.periodeKeluar || null,
+        periodeAktif: `${formatPeriode(member.periodeGabung)} – ${member.periodeKeluar ? formatPeriode(member.periodeKeluar) : 'Sekarang'}`,
+        isActive: member.status === 'aktif',
+      },
+      card: member.status === 'aktif' ? card : null,
+      riwayat: [],
+    };
+  }
+
   async getMemberCard(mahasiswaId: string): Promise<MemberCard | null> {
     await delay();
     const card = MOCK_MEMBER_CARDS.find((c) => c.mahasiswaId === mahasiswaId);
@@ -219,7 +251,8 @@ class MemberMockService implements MemberService {
       ukmNama: member.ukmNama,
       jabatan: member.jabatan,
       divisi: member.divisi,
-      periodeAktif: `${formatPeriode(member.periodeGabung)} – Sekarang`,
+      status: member.status,
+      periodeAktif: `${formatPeriode(member.periodeGabung)} – ${member.periodeKeluar ? formatPeriode(member.periodeKeluar) : 'Sekarang'}`,
       qrData: `MEMBER:${member.ukmId}:${member.id}:${member.namaLengkap}:${member.nim}`,
       issuedAt: member.createdAt,
     };
@@ -694,13 +727,28 @@ class MemberRealService implements MemberService {
     };
   }
 
-  async getMemberCard(_mahasiswaId: string): Promise<MemberCard | null> {
+  async getMyMembership(): Promise<MyMembershipResponse> {
     try {
-      const res = await api.get<{ card: MemberCard | null }>("/mahasiswa/kartu-anggota");
-      return res.data?.card ?? null;
+      const res = await api.get<MyMembershipResponse>("/mahasiswa/keanggotaan-saya");
+      return {
+        membership: res.data?.membership ?? null,
+        card: res.data?.card ?? null,
+        riwayat: Array.isArray(res.data?.riwayat) ? res.data.riwayat : [],
+      };
     } catch {
-      return null;
+      // Fallback kompatibel endpoint lama
+      try {
+        const res = await api.get<{ card: MemberCard | null; membership?: MyMembershipResponse["membership"] }>("/mahasiswa/kartu-anggota");
+        return { membership: res.data?.membership ?? null, card: res.data?.card ?? null, riwayat: [] };
+      } catch {
+        return { membership: null, card: null, riwayat: [] };
+      }
     }
+  }
+
+  async getMemberCard(_mahasiswaId: string): Promise<MemberCard | null> {
+    const data = await this.getMyMembership();
+    return data.card ?? null;
   }
 
   async listRecruitmentForms(): Promise<RecruitmentForm[]> {

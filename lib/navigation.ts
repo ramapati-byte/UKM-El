@@ -92,7 +92,7 @@ export const MAHASISWA_NAV: NavSection[] = [
   {
     section: "AKUN",
     items: [
-      { href: "/mahasiswa/kartu-anggota", icon: "bi-credit-card-2-front", label: "Kartu Anggota" },
+      { href: "/mahasiswa/kartu-anggota", icon: "bi-credit-card-2-front", label: "Keanggotaan / KTA" },
       { href: "/mahasiswa/profil", icon: "bi-person", label: "Profil Saya" },
     ],
   },
